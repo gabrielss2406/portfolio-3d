@@ -71,10 +71,14 @@ export class CameraController {
     const zoom = Math.min((fill * frustumW) / quadWidth, (fill * frustumH) / quadHeight);
     const position = center.clone().addScaledVector(normal, 10);
     position.y += SCREEN_ELEVATION;
+    const overhead = normal.y > 0.99;
+    // Straight above the sheet the orbit azimuth is atan2(x, z) of rounding noise, which left it turned sideways:
+    // a 1 mm offset toward +Z pins it, so the top of the sheet (-Z) ends up at the top of the screen.
+    if (overhead) position.set(center.x, position.y, center.z + 0.001);
     // Seated: fly straight from the seat to the screen view, no detour through the room view.
     if (this.seated) return this.flyOut(position, center, zoom, true);
     this.setScreenMode(true);
-    return this.moveTo(center, zoom, position);
+    return this.moveTo(center, zoom, position, overhead);
   }
 
   /** The camera the scene is rendered and picked with: the seated perspective view, or the orthographic one. */
@@ -197,16 +201,18 @@ export class CameraController {
   }
 
   /** Resolves when the move finishes; never resolves if another move interrupts it. */
-  private moveTo(target: T.Vector3, zoom: number, position: T.Vector3): Promise<void> {
+  private moveTo(target: T.Vector3, zoom: number, position: T.Vector3, overhead = false): Promise<void> {
     gsap.killTweensOf(this.camera.position);
     gsap.killTweensOf(this.controls.target);
     gsap.killTweensOf(this.camera);
-    const duration = prefersReducedMotion() ? 0 : 0.8;
+    // Looking straight down at a flat sheet: a slower, eased flight, so it visibly turns upright before the reader opens.
+    const duration = prefersReducedMotion() ? 0 : overhead ? 1.4 : 0.8;
+    const ease = overhead ? 'power2.inOut' : 'power1.out';
     return new Promise(resolve => {
       this.tweens.push(
-        gsap.to(this.camera.position, {x: position.x, y: position.y, z: position.z, duration}),
-        gsap.to(this.controls.target, {x: target.x, y: target.y, z: target.z, duration}),
-        gsap.to(this.camera, {zoom, duration, onUpdate: () => this.camera.updateProjectionMatrix(), onComplete: resolve}),
+        gsap.to(this.camera.position, {x: position.x, y: position.y, z: position.z, duration, ease}),
+        gsap.to(this.controls.target, {x: target.x, y: target.y, z: target.z, duration, ease}),
+        gsap.to(this.camera, {zoom, duration, ease, onUpdate: () => this.camera.updateProjectionMatrix(), onComplete: resolve}),
       );
     });
   }
