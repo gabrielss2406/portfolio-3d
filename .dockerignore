@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-alt
+.next-build
+.git
+.env*
+!.env.example
+docs
+tests
+*.tsbuildinfo
+Dockerfile
+.dockerignore

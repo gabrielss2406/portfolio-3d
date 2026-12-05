@@ -31,3 +31,12 @@ Opcional: copie `.env.example` para `.env.local` e preencha GITHUB_USERNAME. Nã
 ## Documentação
 
 Todos os documentos originais estão em `docs/`. Leia `AGENTS.md` antes de usar um agente de código. O projeto é um ponto de partida funcional em código, ainda sem build ou validação visual executados neste ambiente por indisponibilidade de acesso ao npm. Não há necessidade de Blender para rodar a versão procedural inicial.
+
+## Deploy com Docker
+
+```bash
+docker build -t portfolio-3d .
+docker run -p 3000:3000 -e GITHUB_USERNAME=seu_usuario portfolio-3d
+```
+
+O build baixa as fontes do Google (precisa de rede). `GITHUB_TOKEN` é opcional e só vale no servidor (`-e GITHUB_TOKEN=...`); nunca vai para a imagem.
