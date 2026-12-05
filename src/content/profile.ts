@@ -22,6 +22,8 @@ export type Profile = {
   headline: string;
   location: string;
   website: string;
+  /** "MM-DD"; the birthday decorations go up a week before it and stay a week after. */
+  birthday: string;
   about: string;
   /** Personal note kept out of the professional summary. */
   interests: string;
@@ -48,6 +50,7 @@ export const profile: Profile = {
   headline: 'Software Engineer | Backend Engineer | Node.js | TypeScript | Python | Arquitetura de Sistemas',
   location: 'Santa Rita do Sapucaí - MG',
   website: 'https://portfolio.hubproject.space',
+  birthday: '06-24',
   about:
     'Engenheiro de Software com experiência em desenvolvimento backend e arquitetura de sistemas, atuando com Node.js, TypeScript, Python, APIs, microsserviços, bancos SQL/NoSQL e sistemas distribuídos. Experiência na reconstrução e evolução de plataformas com grande base de usuários, definição de arquitetura, BFF, performance, segurança, integrações, automação e soluções com IA. Atuação em decisões técnicas, code review, mentoria, definição de tecnologias e interface com produto. Histórico de redução de aproximadamente 93% na latência de operações críticas (3 s para 200 ms) e de 50% em custos de serviços baseados em IA.',
   interests: 'Fora do código: academia, cultivar plantas, Stardew Valley e torcer pelo Botafogo.',

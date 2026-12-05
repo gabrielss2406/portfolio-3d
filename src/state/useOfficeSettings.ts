@@ -5,7 +5,7 @@ import {clearStored, readStored, writeStored} from './storage';
 
 const KEY = 'office.ambient.v1';
 
-type Toggle = 'main' | 'desk' | 'window' | 'rain' | 'season';
+type Toggle = 'main' | 'desk' | 'window' | 'rain';
 
 /** Scene-facing settings (remembered between visits) plus the set of discovered easter eggs. */
 export function useOfficeSettings() {
@@ -13,11 +13,10 @@ export function useOfficeSettings() {
   const [hydrated, setHydrated] = useState(false);
   const [eggs, setEggs] = useState<string[]>([]);
 
-  // Read after mount so server and client render the same first frame. Without a saved choice the Christmas theme
-  // starts on by date.
+  // Read after mount so server and client render the same first frame.
   useEffect(() => {
     const saved = readStored(KEY);
-    setSettings(saved === undefined ? {...DEFAULT_SETTINGS, season: new Date().getMonth() === 11} : normalizeSettings(saved));
+    setSettings(normalizeSettings(saved));
     setHydrated(true);
   }, []);
   useEffect(() => {
@@ -36,7 +35,7 @@ export function useOfficeSettings() {
     flipTime: () => setSettings(s => ({...s, hour: isDay(s.hour) ? HOUR_NIGHT : HOUR_DAY})),
     reset: () => {
       clearStored(KEY);
-      setSettings({...DEFAULT_SETTINGS, season: new Date().getMonth() === 11});
+      setSettings(DEFAULT_SETTINGS);
     },
     discover: (key: string) => setEggs(old => (old.includes(key) ? old : [...old, key])),
   };

@@ -1,35 +1,53 @@
 import * as T from 'three';
+import type {Theme} from '../../domain/types';
+import {materials} from '../assets/materials';
+import {prefersReducedMotion} from '../core/motion';
+import {aniversario} from './themes/aniversario';
+import {carnaval} from './themes/carnaval';
+import {halloween} from './themes/halloween';
+import {natal} from './themes/natal';
+import {pascoa} from './themes/pascoa';
+import type {Decor} from './themes/parts';
 
-/** Christmas decoration: a three-tier tree with a star. The only theme so far. */
+const BUILDERS: Record<Theme, () => Decor> = {natal, carnaval, pascoa, aniversario, halloween};
+
+/** Decoration for the active holiday theme (see `domain/ambient.ts` for when each one is on). Only one theme at a time. */
 export class Seasonal {
   private readonly group = new T.Group();
+  private theme: Theme | null = null;
+  private decor?: Decor;
+  private animate = true;
 
   constructor(scene: T.Scene) {
     scene.add(this.group);
   }
 
-  set(on: boolean) {
-    for (const child of [...this.group.children]) {
-      this.group.remove(child);
-      if (child instanceof T.Mesh) {
-        child.geometry.dispose();
-        (child.material as T.Material).dispose();
-      }
-    }
-    if (!on) return;
-    for (let i = 0; i < 3; i++) {
-      const tier = new T.Mesh(
-        new T.ConeGeometry(0.22 - i * 0.055, 0.35, 6),
-        new T.MeshStandardMaterial({color: 0x42664a, flatShading: true}),
-      );
-      tier.position.set(2.15, 0.22 + i * 0.22, 1.75);
-      this.group.add(tier);
-    }
-    const star = new T.Mesh(
-      new T.OctahedronGeometry(0.075),
-      new T.MeshStandardMaterial({color: 0xffd46a, emissive: 0xffc44a, emissiveIntensity: 0.6}),
-    );
-    star.position.set(2.15, 0.94, 1.75);
-    this.group.add(star);
+  set(theme: Theme | null) {
+    if (theme === this.theme) return;
+    this.theme = theme;
+    this.clear();
+    if (!theme) return;
+    this.animate = !prefersReducedMotion();
+    this.decor = BUILDERS[theme]();
+    this.group.add(this.decor.group);
+  }
+
+  /** Per-frame animation (lights twinkling, balloons bobbing); static with reduced motion. */
+  update(seconds: number) {
+    if (this.animate) this.decor?.update?.(seconds);
+  }
+
+  /** Frees what the theme created. The shared layout materials stay: other objects and later themes use them. */
+  private clear() {
+    const shared = new Set<T.Material>(Object.values(materials));
+    this.decor?.group.traverse(o => {
+      if (!(o instanceof T.Mesh)) return;
+      o.geometry.dispose();
+      if (shared.has(o.material)) return;
+      o.material.map?.dispose();
+      o.material.dispose();
+    });
+    this.group.clear();
+    this.decor = undefined;
   }
 }

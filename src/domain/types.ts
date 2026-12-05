@@ -23,6 +23,12 @@ export type PanelAction = ContentAction | ServerAction;
 /** Objects in the room that open the ambient panel on the matching section. */
 export type AmbientAction = 'lighting.rgbControls' | 'audio.controls' | 'environment.controls';
 
+/** Holiday decoration themes. */
+export type Theme = 'natal' | 'carnaval' | 'pascoa' | 'aniversario' | 'halloween';
+
+/** 'auto' picks the theme by date (7 days either side of the holiday), 'off' shows none, or a theme is forced. */
+export type SeasonSetting = 'auto' | 'off' | Theme;
+
 /** Everything the 3D scene needs to mirror from the ambient controls. */
 export type SceneSettings = {
   main: boolean;
@@ -39,7 +45,7 @@ export type SceneSettings = {
   /** Hour of day, 0–24; null follows the visitor's clock. */
   hour: number | null;
   rain: boolean;
-  season: boolean;
+  season: SeasonSetting;
   /** Window open: outside light comes in. Closed: the shade is down and the sun stops lighting the room. */
   window: boolean;
 };

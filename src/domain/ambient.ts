@@ -1,4 +1,4 @@
-import type {AmbientAction, SceneSettings} from './types';
+import type {AmbientAction, SceneSettings, SeasonSetting, Theme} from './types';
 
 export type AmbientSection = 'scenes' | 'light' | 'time' | 'sound' | 'rgb';
 
@@ -26,7 +26,7 @@ export const DEFAULT_SETTINGS: SceneSettings = {
   rgbLevel: 1,
   hour: null,
   rain: false,
-  season: false,
+  season: 'auto',
   window: true,
 };
 
@@ -51,6 +51,88 @@ export const formatHour = (hour: number): string => {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 };
 
+export const THEMES: {id: Theme; label: string}[] = [
+  {id: 'natal', label: 'Natal'},
+  {id: 'carnaval', label: 'Carnaval'},
+  {id: 'pascoa', label: 'Páscoa'},
+  {id: 'aniversario', label: 'Aniversário'},
+  {id: 'halloween', label: 'Halloween'},
+];
+
+/** Decorations go up this many days before a holiday and stay this many days after it. */
+export const THEME_WINDOW_DAYS = 7;
+
+const DAY_MS = 86_400_000;
+// Whole days since the epoch for a calendar date, ignoring time zones and daylight saving.
+const dayNumber = (year: number, month: number, day: number) => Math.round(Date.UTC(year, month, day) / DAY_MS);
+
+/** Easter Sunday (Meeus/Jones/Butcher algorithm); month is 0-based. */
+export function easterDate(year: number): {month: number; day: number} {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  return {month: month - 1, day: ((h + l - 7 * m + 114) % 31) + 1};
+}
+
+/** Day number of a theme's holiday in `year`, or null when it has none (no valid birthday given). Carnaval is the Tuesday, 47 days before Easter. */
+function holiday(theme: Theme, year: number, birthday?: string): number | null {
+  switch (theme) {
+    case 'natal':
+      return dayNumber(year, 11, 25);
+    case 'halloween':
+      return dayNumber(year, 9, 31);
+    case 'pascoa': {
+      const {month, day} = easterDate(year);
+      return dayNumber(year, month, day);
+    }
+    case 'carnaval': {
+      const {month, day} = easterDate(year);
+      return dayNumber(year, month, day) - 47;
+    }
+    case 'aniversario': {
+      const match = /^(\d{2})-(\d{2})$/.exec(birthday ?? '');
+      const [month, day] = match ? [+match[1], +match[2]] : [0, 0];
+      return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? dayNumber(year, month - 1, day) : null;
+    }
+  }
+}
+
+/** The theme whose holiday is within THEME_WINDOW_DAYS of `date` (the closest one if two overlap); `birthday` is "MM-DD". */
+export function themeOn(date: Date, birthday?: string): Theme | null {
+  const today = dayNumber(date.getFullYear(), date.getMonth(), date.getDate());
+  let best: Theme | null = null;
+  let bestGap = THEME_WINDOW_DAYS + 1;
+  for (const {id} of THEMES) {
+    // The window around Christmas crosses the new year, so the neighbouring years' holidays count too.
+    for (const year of [date.getFullYear() - 1, date.getFullYear(), date.getFullYear() + 1]) {
+      const day = holiday(id, year, birthday);
+      if (day !== null && Math.abs(today - day) < bestGap) {
+        best = id;
+        bestGap = Math.abs(today - day);
+      }
+    }
+  }
+  return best;
+}
+
+/** What to show for the setting: the theme chosen by hand, the one for today's date, or nothing. */
+export const resolveTheme = (season: SeasonSetting, date: Date, birthday?: string): Theme | null =>
+  season === 'auto' ? themeOn(date, birthday) : season === 'off' ? null : season;
+
+/** Old saves stored a boolean here; both of its values mean "decide by date" now. */
+const normalizeSeason = (v: unknown): SeasonSetting =>
+  v === 'off' || THEMES.some(t => t.id === v) ? (v as SeasonSetting) : 'auto';
+
 const clamp = (n: unknown, min: number, max: number, fallback: number) =>
   typeof n === 'number' && Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 
@@ -69,7 +151,7 @@ export function normalizeSettings(raw: unknown): SceneSettings {
     rgbLevel: clamp(r.rgbLevel, 0, 1, d.rgbLevel),
     hour: typeof r.hour === 'number' ? clamp(r.hour, 0, 24, 0) : d.hour,
     rain: bool(r.rain, d.rain),
-    season: bool(r.season, d.season),
+    season: normalizeSeason(r.season),
     window: bool(r.window, d.window),
   };
 }
