@@ -10,7 +10,7 @@ export const NAV: NavItem[] = [
   {label: 'GitHub', action: 'content.github', assetId: 'wall-display'},
   {label: 'Sobre', action: 'content.about', assetId: 'photo-frame'},
   {label: 'Formação', action: 'content.education', assetId: 'diploma'},
-  {label: 'Contato', action: 'content.contact', assetId: 'phone'},
+  {label: 'Contato', action: 'content.contact', assetId: 'business-card'},
   {label: 'Terminal', action: 'content.terminal', assetId: 'small-monitor'},
 ];
 

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {ball, cyl, label} from '../primitives';
 import {materials, rgb} from '../materials';
+import {cardTexture} from '../cardTexture';
 import {resumeTexture} from '../resumeTexture';
 import type {Builder} from './types';
 
@@ -20,6 +21,17 @@ export const resumeFolder: Builder = ({g, b, w, h, d}) => {
   const view = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshStandardMaterial({map: resumeTexture(w / d), roughness: 0.95}));
   view.rotation.x = -Math.PI / 2;
   view.position.y = h + 0.0015;
+  view.receiveShadow = true;
+  view.name = 'screen-top';
+  g.add(view);
+};
+
+/** Contact: a business card lying on the desk, its front drawn on top. It is also the plane the camera looks straight down onto. */
+export const businessCard: Builder = ({g, b, w, h, d}) => {
+  b(w, h, d, 0, h / 2, 0, 'white');
+  const view = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshStandardMaterial({map: cardTexture(), roughness: 0.6}));
+  view.rotation.x = -Math.PI / 2;
+  view.position.y = h + 0.0008;
   view.receiveShadow = true;
   view.name = 'screen-top';
   g.add(view);

@@ -4,7 +4,7 @@ import type {PanelAction, ServerKey} from '../domain/types';
 import {ServerScreen} from '../features/architecture/ServerScreen';
 import {Overlay} from './Overlay';
 import {Panel} from './Panel';
-import {ResumeReader} from './ResumeReader';
+import {Reader} from './Reader';
 import {PanelContent, type ContentProps} from './PanelContent';
 import {ScreenWindow} from './ScreenWindow';
 
@@ -18,7 +18,8 @@ type Props = ContentProps & {
   zoomed?: boolean;
 };
 
-const RESUME_LOOK_MS = 800;
+/** Pause on the object, seen straight from above, before its reader opens. */
+const LOOK_MS = 800;
 
 /** Picks how a clicked object shows its content: drawer, computer screen or rack server. */
 export function Dialog({action, onClose, onOpen, hold, zoomed, ...content}: Props) {
@@ -26,11 +27,15 @@ export function Dialog({action, onClose, onOpen, hold, zoomed, ...content}: Prop
   const title = panelTitle(action);
   const body = <PanelContent action={action} {...content} />;
 
-  if (action === 'content.resume') return hold ? null : (
-      <ResumeReader onClose={onClose} delay={zoomed ? RESUME_LOOK_MS : 0}>
+  if (action === 'content.resume' || action === 'content.contact') {
+    if (hold) return null;
+    const resume = action === 'content.resume';
+    return (
+      <Reader label={title} className={resume ? 'resume-reader' : 'contact-reader'} onClose={onClose} delay={zoomed ? LOOK_MS : 0}>
         {body}
-      </ResumeReader>
+      </Reader>
     );
+  }
 
   switch (presentation.kind) {
     case 'screen':

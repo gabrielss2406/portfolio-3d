@@ -50,9 +50,10 @@ export type ScreenTarget = {
 /** The main monitor runs a whole desktop, so the camera comes in closer than for the other screens. */
 const MAIN_MONITOR_FILL = 0.94;
 
-/** Drawers get a straight-on view: a close-up of the diploma, the whole shelf for Sobre (many references), the résumé sheet from above filling the screen. */
+/** Drawers get a straight-on view: a close-up of the diploma, the whole shelf for Sobre (many references), the résumé sheet and the contact card from above filling the screen. */
 const SHELF_ZOOM: Partial<Record<PanelAction, {assetId: string; mesh: string; fill: number}>> = {
   'content.resume': {assetId: 'resume-folder', mesh: 'screen-top', fill: 0.94},
+  'content.contact': {assetId: 'business-card', mesh: 'screen-top', fill: 0.94},
   'content.education': {assetId: 'diploma', mesh: 'screen', fill: 0.3},
   'content.about': {assetId: 'shelf', mesh: 'screen-shelf', fill: 0.74},
 };

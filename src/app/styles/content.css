@@ -167,3 +167,195 @@
 .timeline li + li {
   margin-top: 6px;
 }
+
+/* contact reader: the card, big, over the dimmed table once the camera is straight above it */
+.contact-reader {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  outline: none;
+  animation: reader-in 0.5s var(--ease);
+}
+.contact-reader .rr-bar {
+  justify-self: stretch;
+}
+.contact-reader .contact {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.contact-reader .bizcard {
+  width: min(100%, 680px);
+}
+.contact-reader .bc-actions {
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .overlay:has(> .contact-reader) {
+    padding: 0;
+    background: var(--bg);
+  }
+  .contact-reader {
+    width: 100%;
+    height: 100%;
+    align-content: center;
+    padding: 16px;
+    animation-duration: 0.3s;
+  }
+  .contact-reader .bizcard {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-reader {
+    animation: none;
+  }
+}
+
+/* contact: a business card, dark front and paper back */
+.bizcard {
+  width: min(100%, 420px);
+  aspect-ratio: 7 / 4;
+  margin: 8px 0 22px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.bizcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+}
+.bizcard[data-flipped] .bizcard-inner {
+  transform: rotateY(180deg);
+}
+.bizcard:hover .bizcard-inner {
+  transform: rotateY(-6deg) rotateX(3deg);
+}
+.bizcard[data-flipped]:hover .bizcard-inner {
+  transform: rotateY(174deg) rotateX(3deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7% 8%;
+  border-radius: 12px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 22px 44px #000a,
+    inset 0 1px 0 #ffffff1f;
+}
+.face-front {
+  color: var(--text);
+  background:
+    radial-gradient(110% 85% at 100% 0, #3b1f7e 0, transparent 58%),
+    repeating-linear-gradient(135deg, #ffffff06 0 1px, transparent 1px 7px),
+    linear-gradient(160deg, #211a33, #0e0b14);
+  border: 1px solid var(--line);
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+  font: 800 18px var(--display);
+  letter-spacing: 0.04em;
+  color: #fff;
+  box-shadow: 0 6px 16px #7c3aed66;
+}
+.face-front .bc-name {
+  margin: 0;
+  max-width: none;
+  font: 800 clamp(24px, 7vw, 32px) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.face-front .bc-role {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  max-width: none;
+  border-top: 2px solid var(--accent-strong);
+  font: 12px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: fit-content;
+}
+.face-front .bc-foot {
+  margin: 0;
+  max-width: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.face-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  color: #1b1822;
+  background:
+    repeating-linear-gradient(0deg, #00000006 0 1px, transparent 1px 3px),
+    #f7f3ea;
+}
+.face-back ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.face-back li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: clamp(13px, 3.6vw, 15px);
+}
+.face-back li a,
+.face-back li > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1b1822;
+  text-decoration: none;
+}
+.face-back li a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+.bc-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  color: #fff;
+}
+.bc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bizcard-inner {
+    transition: none;
+  }
+  .bizcard:hover .bizcard-inner,
+  .bizcard[data-flipped]:hover .bizcard-inner {
+    transform: none;
+  }
+  .bizcard[data-flipped]:hover .bizcard-inner {
+    transform: rotateY(180deg);
+  }
+}
