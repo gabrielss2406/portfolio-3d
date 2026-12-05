@@ -1,9 +1,9 @@
-import {profile} from '../content/profile';
 import type {PanelAction} from '../domain/types';
 import {ProjectsOS} from '../features/os/ProjectsOS';
 import Github from '../features/github/Github';
 import {Contact, Resume} from '../features/contact/Contact';
 import {Terminal} from '../features/terminal/Terminal';
+import {About, Education, Experience} from '../features/profile/Profile';
 
 export type ContentProps = {
   terminal: React.ComponentProps<typeof Terminal>;
@@ -15,13 +15,13 @@ export function PanelContent({action, embedded = false, terminal}: ContentProps 
     case 'content.projects':
       return <ProjectsOS embedded={embedded} terminal={terminal} />;
     case 'content.experience':
-      return <p>{profile.experience}</p>;
+      return <Experience />;
     case 'content.github':
       return <Github />;
     case 'content.about':
-      return <p>{profile.about}</p>;
+      return <About />;
     case 'content.education':
-      return <p>{profile.education}</p>;
+      return <Education />;
     case 'content.contact':
       return <Contact />;
     case 'content.resume':

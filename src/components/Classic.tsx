@@ -3,6 +3,7 @@ import {Projects} from '../features/projects/Projects';
 import {Stack} from '../features/architecture/Stack';
 import Github from '../features/github/Github';
 import {Contact, Resume} from '../features/contact/Contact';
+import {Education, Experience} from '../features/profile/Profile';
 
 const SECTIONS = [
   ['sobre', 'Sobre'],
@@ -48,7 +49,7 @@ export default function Classic({onExit}: {onExit: () => void}) {
       <section id="experiencia">
         <h2>Experiência</h2>
         <div>
-          <p>{profile.experience}</p>
+          <Experience />
         </div>
       </section>
       <section id="stack">
@@ -66,7 +67,7 @@ export default function Classic({onExit}: {onExit: () => void}) {
       <section id="formacao">
         <h2>Formação</h2>
         <div>
-          <p>{profile.education}</p>
+          <Education />
         </div>
       </section>
       <section id="contato">

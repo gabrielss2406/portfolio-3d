@@ -8,12 +8,21 @@ export type Project = {
   icon?: string;
 };
 
+export type Job = {company: string; role: string; period: string; bullets: string[]};
+export type Degree = {school: string; course: string; period: string};
+export type Highlight = {label: string; items: string[]};
+
 export type Profile = {
   name: string;
   role: string;
   about: string;
-  education: string;
-  experience: string;
+  /** Personal note kept out of the professional summary. */
+  interests: string;
+  languages: string[];
+  experience: Job[];
+  education: Degree[];
+  /** Certifications, academic recognitions and events. */
+  highlights: Highlight[];
   /** Technologies grouped by the rack server that represents them. */
   stack: Record<ServerKey, string[]>;
   github: string;
@@ -23,26 +32,136 @@ export type Profile = {
   projects: Project[];
 };
 
-// Empty links/contacts are placeholders: the UI shows an explicit "not configured" state for them.
+// Source: Curriculo_Gabriel_Siqueira_ATS_v4.pdf. Empty links/contacts show an explicit "not configured" state.
 export const profile: Profile = {
   name: 'Gabriel Siqueira',
-  role: 'Engenheiro de software',
+  role: 'Engenheiro de Software Sênior · Backend',
   about:
-    'Desenvolvo produtos digitais, sistemas backend e experiências full stack. Fora do código, gosto de academia, cultivar plantas, Stardew Valley e torcer pelo Botafogo.',
-  education: 'Engenharia de Software — Inatel',
-  experience: 'Desenvolvimento de sistemas web, mobile e desktop, arquitetura de software, integrações e infraestrutura.',
+    'Engenheiro de Software com experiência em desenvolvimento backend e arquitetura de sistemas, atuando com Node.js, TypeScript, Python, APIs, microsserviços, bancos SQL/NoSQL e sistemas distribuídos. Experiência na reconstrução e evolução de plataformas com grande base de usuários, definição de arquitetura, BFF, performance, segurança, integrações, automação e soluções com IA. Atuação em decisões técnicas, code review, mentoria, definição de tecnologias e interface com produto. Histórico de redução de aproximadamente 93% na latência de operações críticas (3 s para 200 ms) e de 50% em custos de serviços baseados em IA.',
+  interests: 'Fora do código: academia, cultivar plantas, Stardew Valley e torcer pelo Botafogo.',
+  languages: ['Inglês: Avançado'],
+  experience: [
+    {
+      company: 'Mulher em Forma',
+      role: 'Engenheiro de Software Sênior',
+      period: 'set/2026 - atual',
+      bullets: [
+        'Responsável por decisões de arquitetura, definição de tecnologias, priorização e planejamento técnico, code review e mentoria de 1 desenvolvedor, mantendo interface direta com produto.',
+        'Lidero tecnicamente a evolução do backend de uma plataforma com aproximadamente 800 mil usuárias históricas e 15 mil usuárias ativas por mês.',
+      ],
+    },
+    {
+      company: 'Upvox',
+      role: 'Desenvolvedor Backend Sênior',
+      period: 'ago/2026 - atual',
+      bullets: [
+        'Atuo na transformação de uma plataforma originalmente single-tenant para arquitetura multi-tenant, permitindo que múltiplos experts operem e comercializem cursos de forma independente.',
+        'Realizo organização e refatoração do backend, buscando maior padronização, escalabilidade e manutenibilidade.',
+      ],
+    },
+    {
+      company: 'Mulher em Forma',
+      role: 'Desenvolvedor Backend Pleno',
+      period: 'mai/2025 - set/2026',
+      bullets: [
+        'Reconstruí a arquitetura de backend da plataforma e implementei o padrão BFF, com foco em escalabilidade, manutenibilidade, segurança e integração entre serviços.',
+        'Otimizei operações críticas, reduzindo a latência de aproximadamente 3 s para 200 ms - melhoria de cerca de 93%.',
+        'Desenvolvi um backoffice completo para a equipe de Customer Success, centralizando operações antes distribuídas entre Monday, Jira e a gestão da plataforma legada, reduzindo dependência de ferramentas externas.',
+        'Reduzi em 50% os custos de serviços baseados em IA por meio de seleção de modelos, redução de tokens e desenvolvimento de algoritmos próprios.',
+        'Atuei com análise de dados, automações e otimização contínua do fluxo de desenvolvimento.',
+      ],
+    },
+    {
+      company: 'Mulher em Forma',
+      role: 'Estagiário Full-stack',
+      period: 'ago/2024 - abr/2025',
+      bullets: [
+        'Desenvolvi funcionalidades do aplicativo em React Native e participei da implantação de arquitetura de microsserviços com BFF.',
+        'Criei agentes de IA com n8n e serviços de notificações e rede social, contribuindo para escalabilidade e evolução da plataforma.',
+      ],
+    },
+    {
+      company: 'Fluxo',
+      role: 'Estagiário de Desenvolvimento',
+      period: 'jan/2024 - jul/2024',
+      bullets: [
+        'Atuei como desenvolvedor full-stack em diferentes frentes do projeto, incluindo o desenvolvimento de uma API de análise de dados em Python com FastAPI, frontend em React/Next.js e apoio em implantação, configuração de ambientes e operação da aplicação.',
+      ],
+    },
+    {
+      company: 'Instituto Nacional de Telecomunicações - Inatel',
+      role: 'Monitor de Graduação',
+      period: 'ago/2022 - dez/2025',
+      bullets: [
+        'Atuei como monitor nas disciplinas Banco de Dados 2, Cálculo Numérico, Paradigmas de Programação e Algoritmos e Estruturas de Dados 1 e 2, apoiando estudantes em conceitos de programação, dados e resolução de problemas.',
+      ],
+    },
+    {
+      company: 'Instituto Nacional de Telecomunicações - Inatel',
+      role: 'Estagiário - NMAA',
+      period: 'dez/2021 - dez/2023',
+      bullets: ['Atuei no desenvolvimento, implementação, manutenção e suporte de métodos de aprendizagem ativa.'],
+    },
+  ],
+  education: [
+    {school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025'},
+    {school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019'},
+  ],
+  highlights: [
+    {
+      label: 'IA & Engenharia',
+      items: [
+        'Claude Academy: Claude Code in Action (Anthropic, 2026)',
+        'Claude Academy: Claude Code 101 (Anthropic, 2026)',
+        'Claude Academy: Claude 101 (Anthropic, 2026)',
+        'Generative AI Fundamentals (Databricks, 2025)',
+        'Python - Advanced Module (Huawei, 2025)',
+        'Mastering Prometheus and Grafana Stack (Udemy, 2026)',
+      ],
+    },
+    {
+      label: 'Reconhecimentos acadêmicos',
+      items: [
+        'Certificado de Mérito Acadêmico - 1º Lugar do Curso (Inatel, 2026)',
+        'Excelência de Desempenho Acadêmico da Graduação - 2º/2025',
+        'Excelência de Desempenho Acadêmico da Graduação - 1º/2025',
+        'Excelência de Desempenho Acadêmico - 2º/2024',
+        'Excelência de Desempenho Acadêmico - 2º/2022',
+      ],
+    },
+    {
+      label: 'Eventos',
+      items: ['Hacktown Speaker 2026 - palestra “A IA te ajudou a construir a coisa errada duas vezes mais rápido”', 'Campus Mobile 2025 - Participação'],
+    },
+  ],
   stack: {
-    front: ['TypeScript', 'React', 'Next.js'],
-    back: ['Node.js', 'Python', 'TypeScript'],
-    data: ['PostgreSQL', 'Redis'],
-    infra: ['Docker'],
+    front: ['React', 'Next.js', 'React Native', 'Flutter', 'Dart', 'Electron', 'PWA', 'HTML', 'CSS'],
+    back: ['Node.js', 'TypeScript', 'JavaScript', 'Python', 'Fastify', 'Express', 'FastAPI', 'REST', 'GraphQL', 'BFF', 'Microsserviços'],
+    data: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Neo4j', 'SQLite'],
+    infra: ['Docker', 'AWS', 'Cloudflare', 'CI/CD', 'Linux', 'VPS', 'Mensageria e filas', 'Multi-tenant'],
   },
-  github: '',
-  linkedin: '',
-  email: '',
-  resume: '',
+  github: 'https://github.com/gabrielss2406',
+  linkedin: 'https://www.linkedin.com/in/gabriel-siqueira-75889a195',
+  email: 'gabrielss2406@gmail.com',
+  resume: '/curriculo-gabriel-siqueira.pdf',
   projects: [
-    {name: 'TremBão', description: 'Cardápio digital e gestão de pedidos.', url: 'https://trembao.app/landing'},
+    {
+      name: 'TremBão',
+      description:
+        'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Next.js e Fastify, arquitetura multi-tenant e PWA individualizada para cada cliente. Em operação com 5 clientes reais.',
+      url: 'https://trembao.app/landing',
+    },
+    {
+      name: 'Gestão Dezem Transportes',
+      description: 'Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.',
+      url: '',
+    },
+    {
+      name: 'TCC: otimização de consultas MySQL com IA',
+      description:
+        'Abordagem baseada em IA para propor índices e reescritas de consultas MySQL, com execução comparativa e análise de métricas de performance.',
+      url: '',
+    },
     {name: 'PlugMusic', description: 'Gerenciamento de músicas em pendrives.', url: ''},
     {name: 'Heart Rate Collective Monitor', description: 'Monitoramento coletivo de frequência cardíaca.', url: ''},
   ],

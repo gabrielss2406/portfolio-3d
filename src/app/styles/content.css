@@ -138,3 +138,32 @@
 .terminal .btn {
   white-space: nowrap;
 }
+
+/* experience / education timeline */
+.timeline {
+  display: grid;
+  gap: 22px;
+}
+.timeline h3 {
+  margin: 0;
+  font: 700 18px var(--display);
+}
+.timeline h3 span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.timeline .period {
+  margin: 2px 0 8px;
+  font: 12px var(--mono, monospace);
+  color: var(--accent);
+}
+.timeline ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+.timeline li + li {
+  margin-top: 6px;
+}
