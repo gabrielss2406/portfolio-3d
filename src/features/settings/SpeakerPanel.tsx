@@ -17,7 +17,7 @@ const METER_SEGMENTS = 8;
 export function SpeakerPanel({audio, rainOn, onClose, onMore}: Props) {
   const power = useRef<HTMLButtonElement>(null);
   useEffect(() => power.current?.focus({preventScroll: true}), []);
-  const lit = audio.playing ? Math.round(audio.ambient * METER_SEGMENTS) : 0;
+  const lit = audio.playing ? Math.round(audio.music * METER_SEGMENTS) : 0;
 
   return (
     <section className="solo speaker" role="group" aria-label="Controle de som">
@@ -38,7 +38,8 @@ export function SpeakerPanel({audio, rainOn, onClose, onMore}: Props) {
             <i />
             {audio.playing ? 'Pausar' : 'Ligar'}
           </button>
-          <Fader label="Volume" value={audio.ambient} onChange={audio.setAmbient} />
+          <Fader label="Música" value={audio.music} onChange={audio.setMusic} />
+          <Fader label="Ambiente" value={audio.ambient} onChange={audio.setAmbient} />
           <Fader label="Chuva" value={audio.rain} onChange={audio.setRain} disabled={!rainOn} />
         </div>
       </div>
