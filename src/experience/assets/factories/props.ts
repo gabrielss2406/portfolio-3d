@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {ball, cyl, label} from '../primitives';
 import {materials, rgb} from '../materials';
+import {resumeTexture} from '../resumeTexture';
 import type {Builder} from './types';
 
 /** Mug (with handle), water bottle and rolled mat: a single cylinder in the asset's first material. */
@@ -13,12 +14,13 @@ export const cylinderProp: Builder = ({g, asset, id, w, h}) => {
   }
 };
 
-/** Document folder plus an invisible plane on its cover that the camera looks straight down onto (Currículo). */
+/** Résumé: a stack of paper whose top sheet looks like page 1 of the PDF. It is also the plane the camera looks straight down onto. */
 export const resumeFolder: Builder = ({g, b, w, h, d}) => {
-  b(w, h, d);
-  const view = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({visible: false}));
+  b(w, h, d, 0, h / 2, 0, 'white');
+  const view = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshStandardMaterial({map: resumeTexture(w / d), roughness: 0.95}));
   view.rotation.x = -Math.PI / 2;
-  view.position.y = h + 0.003;
+  view.position.y = h + 0.0015;
+  view.receiveShadow = true;
   view.name = 'screen-top';
   g.add(view);
 };

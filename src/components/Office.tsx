@@ -217,6 +217,8 @@ export default function Office() {
             onClose={closePanel}
             onOpen={setPanel}
             terminal={terminal}
+            hold={screen.focused && !screen.arrived}
+            zoomed={screen.focused}
           />
         ))}
       {toast && (

@@ -4,6 +4,7 @@ import Github from '../features/github/Github';
 import {Contact, Resume} from '../features/contact/Contact';
 import {Terminal} from '../features/terminal/Terminal';
 import {About, Education, Experience} from '../features/profile/Profile';
+import {ResumePaper} from '../features/profile/ResumePaper';
 
 export type ContentProps = {
   terminal: React.ComponentProps<typeof Terminal>;
@@ -25,7 +26,12 @@ export function PanelContent({action, embedded = false, terminal}: ContentProps 
     case 'content.contact':
       return <Contact />;
     case 'content.resume':
-      return <Resume />;
+      return (
+        <>
+          <ResumePaper />
+          <Resume />
+        </>
+      );
     case 'content.terminal':
       return <Terminal {...terminal} />;
     default:
