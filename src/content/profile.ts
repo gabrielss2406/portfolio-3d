@@ -2,6 +2,8 @@ import type {ServerKey} from '../domain/types';
 
 export type Project = {
   name: string;
+  /** Exact heading and bullets of the project in the résumé PDF; only the projects listed there have it. */
+  resume?: {title: string; bullets: string[]};
   description: string;
   url: string;
   /** Optional icon, e.g. '/images/projects/trembao.png'. Without it the UI falls back to a generic folder. */
@@ -11,10 +13,15 @@ export type Project = {
 export type Job = {company: string; role: string; period: string; bullets: string[]};
 export type Degree = {school: string; course: string; period: string};
 export type Highlight = {label: string; items: string[]};
+export type SkillGroup = {label: string; items: string};
 
 export type Profile = {
   name: string;
   role: string;
+  /** Line under the name in the résumé. */
+  headline: string;
+  location: string;
+  website: string;
   about: string;
   /** Personal note kept out of the professional summary. */
   interests: string;
@@ -23,6 +30,8 @@ export type Profile = {
   education: Degree[];
   /** Certifications, academic recognitions and events. */
   highlights: Highlight[];
+  /** "Competências técnicas" as written in the résumé. */
+  skills: SkillGroup[];
   /** Technologies grouped by the rack server that represents them. */
   stack: Record<ServerKey, string[]>;
   github: string;
@@ -36,6 +45,9 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Gabriel Siqueira',
   role: 'Engenheiro de Software Sênior · Backend',
+  headline: 'Software Engineer | Backend Engineer | Node.js | TypeScript | Python | Arquitetura de Sistemas',
+  location: 'Santa Rita do Sapucaí - MG',
+  website: 'https://portfolio.hubproject.space',
   about:
     'Engenheiro de Software com experiência em desenvolvimento backend e arquitetura de sistemas, atuando com Node.js, TypeScript, Python, APIs, microsserviços, bancos SQL/NoSQL e sistemas distribuídos. Experiência na reconstrução e evolução de plataformas com grande base de usuários, definição de arquitetura, BFF, performance, segurança, integrações, automação e soluções com IA. Atuação em decisões técnicas, code review, mentoria, definição de tecnologias e interface com produto. Histórico de redução de aproximadamente 93% na latência de operações críticas (3 s para 200 ms) e de 50% em custos de serviços baseados em IA.',
   interests: 'Fora do código: academia, cultivar plantas, Stardew Valley e torcer pelo Botafogo.',
@@ -48,15 +60,6 @@ export const profile: Profile = {
       bullets: [
         'Responsável por decisões de arquitetura, definição de tecnologias, priorização e planejamento técnico, code review e mentoria de 1 desenvolvedor, mantendo interface direta com produto.',
         'Lidero tecnicamente a evolução do backend de uma plataforma com aproximadamente 800 mil usuárias históricas e 15 mil usuárias ativas por mês.',
-      ],
-    },
-    {
-      company: 'Upvox',
-      role: 'Desenvolvedor Backend Sênior',
-      period: 'ago/2026 - atual',
-      bullets: [
-        'Atuo na transformação de uma plataforma originalmente single-tenant para arquitetura multi-tenant, permitindo que múltiplos experts operem e comercializem cursos de forma independente.',
-        'Realizo organização e refatoração do backend, buscando maior padronização, escalabilidade e manutenibilidade.',
       ],
     },
     {
@@ -78,6 +81,15 @@ export const profile: Profile = {
       bullets: [
         'Desenvolvi funcionalidades do aplicativo em React Native e participei da implantação de arquitetura de microsserviços com BFF.',
         'Criei agentes de IA com n8n e serviços de notificações e rede social, contribuindo para escalabilidade e evolução da plataforma.',
+      ],
+    },
+    {
+      company: 'Upvox',
+      role: 'Desenvolvedor Backend Sênior',
+      period: 'ago/2026 - atual',
+      bullets: [
+        'Atuo na transformação de uma plataforma originalmente single-tenant para arquitetura multi-tenant, permitindo que múltiplos experts operem e comercializem cursos de forma independente.',
+        'Realizo organização e refatoração do backend, buscando maior padronização, escalabilidade e manutenibilidade.',
       ],
     },
     {
@@ -134,6 +146,13 @@ export const profile: Profile = {
       items: ['Hacktown Speaker 2026 - palestra “A IA te ajudou a construir a coisa errada duas vezes mais rápido”', 'Campus Mobile 2025 - Participação'],
     },
   ],
+  skills: [
+    {label: 'Backend', items: 'Node.js, TypeScript, JavaScript, Python, Fastify, Express, FastAPI, REST APIs, GraphQL, BFF, microsserviços'},
+    {label: 'Frontend & Mobile', items: 'React, Next.js, React Native, Flutter, Dart, HTML, CSS, Electron, PWA'},
+    {label: 'Dados', items: 'MySQL, PostgreSQL, SQL, MongoDB, Redis, Neo4j, SQLite, NoSQL, modelagem e otimização de consultas'},
+    {label: 'Arquitetura & Infra', items: 'Sistemas distribuídos, mensageria, filas, arquitetura orientada a eventos, multi-tenant, Docker, AWS, Cloudflare, CI/CD, Linux, VPS'},
+    {label: 'Engenharia', items: 'Design patterns, testes automatizados, performance, segurança, criptografia, hashing, integrações, automação, n8n, IA generativa'},
+  ],
   stack: {
     front: ['React', 'Next.js', 'React Native', 'Flutter', 'Dart', 'Electron', 'PWA', 'HTML', 'CSS'],
     back: ['Node.js', 'TypeScript', 'JavaScript', 'Python', 'Fastify', 'Express', 'FastAPI', 'REST', 'GraphQL', 'BFF', 'Microsserviços'],
@@ -150,17 +169,34 @@ export const profile: Profile = {
       description:
         'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Next.js e Fastify, arquitetura multi-tenant e PWA individualizada para cada cliente. Em operação com 5 clientes reais.',
       url: 'https://trembao.app/landing',
+      resume: {
+        title: 'TremBão - Plataforma SaaS de cardápio e gestão de pedidos',
+        bullets: [
+          'Plataforma desenvolvida com Next.js e Fastify, utilizando arquitetura multi-tenant e PWA individualizada para cada cliente.',
+          'Produto em operação com 5 clientes reais, oferecendo cardápio digital e gestão de pedidos sem comissão por venda.',
+        ],
+      },
     },
     {
       name: 'Gestão Dezem Transportes',
       description: 'Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.',
       url: '',
+      resume: {
+        title: 'Gestão Dezem Transportes - Aplicação desktop para gestão de frota',
+        bullets: ['Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.'],
+      },
     },
     {
       name: 'TCC: otimização de consultas MySQL com IA',
       description:
         'Abordagem baseada em IA para propor índices e reescritas de consultas MySQL, com execução comparativa e análise de métricas de performance.',
       url: '',
+      resume: {
+        title: 'TCC - Otimização de consultas MySQL com Inteligência Artificial',
+        bullets: [
+          'Desenvolvimento de abordagem baseada em IA para propor índices e reescritas de consultas MySQL, com execução comparativa e análise de métricas de performance.',
+        ],
+      },
     },
     {name: 'PlugMusic', description: 'Gerenciamento de músicas em pendrives.', url: ''},
     {name: 'Heart Rate Collective Monitor', description: 'Monitoramento coletivo de frequência cardíaca.', url: ''},
