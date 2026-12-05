@@ -104,3 +104,17 @@
     opacity: 0;
   }
 }
+
+/* controls (light, sound, window...) show a glyph instead of the plain dot */
+.spot.icon i,
+.spot.icon.quiet i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -2px;
+  color: #fff;
+}
+.spot.icon i::before {
+  display: none;
+}

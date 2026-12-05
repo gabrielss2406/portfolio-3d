@@ -1,5 +1,6 @@
 import type {RefObject} from 'react';
 import {SPOTS, type Spot} from '../domain/sections';
+import {SPOT_ICONS} from './icons';
 
 type Props = {
   layerRef: RefObject<HTMLDivElement | null>;
@@ -20,7 +21,7 @@ export function Hotspots({layerRef, hidden, scope, onSelect, onGlow}: Props) {
           hidden={s.scope !== scope}
           data-id={s.assetId}
           data-anchor={s.anchor?.join(',')}
-          className={'spot' + (s.alwaysLabeled ? '' : ' quiet')}
+          className={'spot' + (s.alwaysLabeled ? '' : ' quiet') + (s.icon ? ' icon' : '')}
           aria-label={s.label}
           onClick={() => onSelect(s)}
           onPointerEnter={() => onGlow(s.assetId)}
@@ -29,7 +30,7 @@ export function Hotspots({layerRef, hidden, scope, onSelect, onGlow}: Props) {
           onBlur={() => onGlow(null)}
         >
           <span className="spot-in">
-            <i />
+            <i>{s.icon && SPOT_ICONS[s.icon]()}</i>
             <b>{s.label}</b>
           </span>
         </button>

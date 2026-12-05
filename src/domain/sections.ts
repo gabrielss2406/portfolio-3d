@@ -21,11 +21,15 @@ export const SERVERS: {key: ServerKey; label: string; host: string}[] = [
   {key: 'infra', label: 'Infra', host: 'srv-infra'},
 ];
 
+export type SpotIconName = 'bulb' | 'lamp' | 'palette' | 'window' | 'sound';
+
 export type Spot = {
   key: string;
   assetId: string;
   label: string;
   alwaysLabeled: boolean;
+  /** Glyph shown in the marker instead of the plain dot; used by the room's controls. */
+  icon?: SpotIconName;
   /** room: visible in the overview. rack: visible only while the camera is on the rack. */
   scope: 'room' | 'rack';
   /** Overrides the asset's own interaction. */
@@ -47,11 +51,11 @@ export const SPOTS: Spot[] = [
     anchor: [0, rackUnitY(RACK_SERVER_UNIT[s.key]), RACK_FRONT_Z] as Vec3,
   })),
   {key: 'resume-folder', assetId: 'resume-folder', label: 'Currículo', alwaysLabeled: true, scope: 'room'},
-  {key: 'pc', assetId: 'pc', label: 'Luz RGB', alwaysLabeled: false, scope: 'room'},
-  {key: 'lamp', assetId: 'lamp', label: 'Luminária', alwaysLabeled: false, scope: 'room'},
-  {key: 'switch', assetId: 'switch', label: 'Luz', alwaysLabeled: false, scope: 'room'},
-  {key: 'window', assetId: 'window', label: 'Janela', alwaysLabeled: false, scope: 'room'},
-  {key: 'speaker-left', assetId: 'speaker-left', label: 'Som', alwaysLabeled: false, scope: 'room'},
+  {key: 'pc', assetId: 'pc', label: 'Luz RGB', icon: 'palette', alwaysLabeled: false, scope: 'room'},
+  {key: 'lamp', assetId: 'lamp', label: 'Luminária', icon: 'lamp', alwaysLabeled: false, scope: 'room'},
+  {key: 'switch', assetId: 'switch', label: 'Luz', icon: 'bulb', alwaysLabeled: false, scope: 'room'},
+  {key: 'window', assetId: 'window', label: 'Janela', icon: 'window', alwaysLabeled: false, scope: 'room'},
+  {key: 'speaker-left', assetId: 'speaker-left', label: 'Som', icon: 'sound', alwaysLabeled: false, scope: 'room'},
 ];
 
 const EXTRA_TITLES: Partial<Record<PanelAction, string>> = {
