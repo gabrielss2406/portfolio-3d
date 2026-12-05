@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {profile} from '../../content/profile';
+import {resolveTheme} from '../../domain/ambient';
 import type {SceneSettings} from '../../domain/types';
 import {setRgbColor, setRgbLevel} from '../assets/materials';
 import {CameraController} from '../camera/CameraController';
@@ -14,6 +16,9 @@ import {buildOffice, type OfficeWorld} from '../world/buildOffice';
 import {SHADE_OPEN} from '../assets/factories/nature';
 import {gsap} from 'gsap';
 import {prefersReducedMotion} from './motion';
+
+/** Screens at the PC: looking at any of them turns the chair toward the desk. */
+const DESK_SCREENS = new Set(['main-monitor', 'small-monitor', 'laptop', 'wall-display']);
 
 /** Where the seated camera looks from the sofa (toward the desk) and from the desk chair (at the main monitor). */
 const SOFA_LOOK = new T.Vector3(0.1, 0.9, -1.5);
@@ -56,7 +61,6 @@ export class OfficeEngine {
 
     this.cameraCtl = new CameraController(r.domElement);
     this.world = buildOffice(this.scene, prefersReducedMotion());
-    this.seasonal.set(new Date().getMonth() === 11);
     const mug = this.world.objects.get('coffee-mug');
     this.mugPush = mug && new MugPush(mug, this.world.tweens);
 
@@ -81,7 +85,7 @@ export class OfficeEngine {
     setRgbColor(s.rgb);
     setRgbLevel(s.rgbLevel);
     this.rain.setActive(s.rain);
-    this.seasonal.set(s.season);
+    this.seasonal.set(resolveTheme(s.season, new Date(), profile.birthday));
     this.setWindow(s.window);
   }
 
@@ -139,7 +143,8 @@ export class OfficeEngine {
     const root = this.object(assetId);
     const focus = root && this.stage.focus(root, meshName, opts);
     if (!focus) return null;
-    this.turnChair(false);
+    // Working at the PC (any of its screens) the chair faces the desk; elsewhere it rests turned away.
+    this.turnChair(DESK_SCREENS.has(assetId));
     this.picking.enabled = false;
     return {aspect: focus.width / focus.height, done: this.cameraCtl.focusScreen(focus.center, focus.normal, focus.width, focus.height, opts.fill)};
   }
@@ -199,6 +204,7 @@ export class OfficeEngine {
     this.frame = requestAnimationFrame(this.loop);
     this.lighting.update(this.object('window')?.getObjectByName('sky') as T.Mesh | undefined);
     this.rain.update();
+    this.seasonal.update(performance.now() / 1000);
     this.cameraCtl.update();
     const camera = this.cameraCtl.active;
     camera.updateMatrixWorld();
