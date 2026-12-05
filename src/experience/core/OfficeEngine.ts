@@ -121,13 +121,13 @@ export class OfficeEngine {
     this.world.tweens.push(gsap.to(chair.rotation, {y: towardDesk ? 0 : Math.PI, duration: prefersReducedMotion() ? 0 : 0.9, ease: 'power2.inOut', overwrite: true}));
   }
 
-  focus(id: string) {
+  focus(id: string, zoom?: number) {
     const g = this.object(id);
     if (!g) return;
     const center = new T.Box3().setFromObject(g).getCenter(new T.Vector3());
     if (Number.isFinite(center.x)) {
       this.turnChair(false);
-      this.cameraCtl.focusOn(center);
+      this.cameraCtl.focusOn(center, zoom);
     }
   }
 

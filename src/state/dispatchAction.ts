@@ -1,6 +1,6 @@
 import type {OfficeEngine} from '../experience/core/OfficeEngine';
 import {presentationOf, screenTargetOf} from '../domain/presentation';
-import {SECTION_OF_ACTION, type AmbientSection} from '../domain/ambient';
+import {SECTION_OF_ACTION, SOLO_SECTIONS, SOLO_ZOOM, type AmbientSection} from '../domain/ambient';
 import {isAmbientAction, isPanelAction, type PanelAction} from '../domain/types';
 import type {OfficeSettings} from './useOfficeSettings';
 
@@ -25,7 +25,9 @@ const EGG_MESSAGES: Record<string, string> = {
 /** Single dispatcher shared by 3D picking, hotspots, quick nav, terminal and classic mode. */
 export function dispatchAction({engine, classic, openPanel, openAmbient, settings, notify}: ActionContext, action: string, id: string) {
   if (isAmbientAction(action)) {
-    openAmbient(SECTION_OF_ACTION[action]);
+    const section = SECTION_OF_ACTION[action];
+    openAmbient(section);
+    if (SOLO_SECTIONS.includes(section) && !classic) engine?.focus(id, SOLO_ZOOM);
     return;
   }
   if (isPanelAction(action)) {

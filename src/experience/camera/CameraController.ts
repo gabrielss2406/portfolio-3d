@@ -58,10 +58,10 @@ export class CameraController {
     this.eye.updateProjectionMatrix();
   }
 
-  focusOn(center: T.Vector3) {
+  focusOn(center: T.Vector3, zoom = 2.1) {
     const position = center.clone().add(FOCUS_OFFSET);
-    if (this.seated) void this.flyOut(position, center, 2.1, false);
-    else this.moveTo(center, 2.1, position);
+    if (this.seated) void this.flyOut(position, center, zoom, false);
+    else this.moveTo(center, zoom, position);
   }
 
   /** Straight-on view of a screen quad (centre + outward normal), zoomed so it fills most of the viewport. */

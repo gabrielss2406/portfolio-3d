@@ -3,6 +3,8 @@ import type {AmbientSection} from '../domain/ambient';
 import {LightSection} from '../features/settings/LightSection';
 import {ScenesSection} from '../features/settings/ScenesSection';
 import {SoundSection} from '../features/settings/SoundSection';
+import {RgbPanel} from '../features/settings/RgbPanel';
+import {SpeakerPanel} from '../features/settings/SpeakerPanel';
 import {TimeSection} from '../features/settings/TimeSection';
 import type {AmbientAudio} from '../state/useAmbientAudio';
 import type {OfficeSettings} from '../state/useOfficeSettings';
@@ -13,17 +15,23 @@ type Props = {
   /** Section the panel was opened on (from an object in the room); scrolled into view. */
   section?: AmbientSection;
   onOpenChange: (open: boolean) => void;
+  /** Opens the full panel (undefined) or a single section. */
+  onSection: (section?: AmbientSection) => void;
   office: OfficeSettings;
   audio: AmbientAudio;
   onOverview: () => void;
 };
 
-const TITLES: Record<AmbientSection, string> = {scenes: 'Cenas', light: 'Luz', time: 'Janela, horário e clima', sound: 'Som'};
+const TITLES: Record<AmbientSection, string> = {scenes: 'Cenas', light: 'Luz', time: 'Janela, horário e clima', sound: 'Som', rgb: 'Luz RGB'};
 
 /** Compact, always-reachable control panel for the room's light, window, time, weather and sound. */
-export function AmbientPanel({open, section, onOpenChange, office, audio, onOverview}: Props) {
+export function AmbientPanel({open, section, onOpenChange, onSection, office, audio, onOverview}: Props) {
   const body = useRef<HTMLDivElement>(null);
   const {settings, set, toggle} = office;
+  // The speaker and the RGB strip open only their own control; "Ambiente" opens everything.
+  const speaker = open && section === 'sound';
+  const rgb = open && section === 'rgb';
+  const full = open && !speaker && !rgb;
 
   useEffect(() => {
     if (!open || !section) return;
@@ -34,7 +42,9 @@ export function AmbientPanel({open, section, onOpenChange, office, audio, onOver
 
   return (
     <div className="ambient">
-      {open && (
+      {speaker && <SpeakerPanel audio={audio} rainOn={settings.rain} onClose={() => onOpenChange(false)} onMore={() => onSection()} />}
+      {rgb && <RgbPanel office={office} onClose={() => onOpenChange(false)} onMore={() => onSection()} />}
+      {full && (
         <section className="ambient-panel" role="group" aria-label="Controles de ambiente">
           <div className="ambient-head">
             <h2>Ambiente</h2>
@@ -69,7 +79,7 @@ export function AmbientPanel({open, section, onOpenChange, office, audio, onOver
         <button className="btn" onClick={onOverview}>
           Visão geral
         </button>
-        <button className="btn" aria-expanded={open} onClick={() => onOpenChange(!open)}>
+        <button className="btn" aria-expanded={full} onClick={() => (full ? onOpenChange(false) : onSection())}>
           Ambiente
         </button>
       </div>

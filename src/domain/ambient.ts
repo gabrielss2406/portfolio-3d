@@ -1,10 +1,14 @@
 import type {AmbientAction, SceneSettings} from './types';
 
-export type AmbientSection = 'scenes' | 'light' | 'time' | 'sound';
+export type AmbientSection = 'scenes' | 'light' | 'time' | 'sound' | 'rgb';
+
+/** Sections that open as their own small control, with the camera zoomed onto the object, instead of the full panel. */
+export const SOLO_SECTIONS: AmbientSection[] = ['sound', 'rgb'];
+export const SOLO_ZOOM = 3.4;
 
 /** Which section of the ambient panel each object in the room opens. */
 export const SECTION_OF_ACTION: Record<AmbientAction, AmbientSection> = {
-  'lighting.rgbControls': 'light',
+  'lighting.rgbControls': 'rgb',
   'environment.controls': 'time',
   'audio.controls': 'sound',
 };

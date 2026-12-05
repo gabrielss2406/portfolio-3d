@@ -8,6 +8,7 @@ import './styles/panel.css';
 import './styles/dialogs.css';
 import './styles/os.css';
 import './styles/ambient.css';
+import './styles/speaker.css';
 import './styles/content.css';
 import './styles/classic.css';
 import './styles/responsive.css';

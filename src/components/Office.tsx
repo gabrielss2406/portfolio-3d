@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {profile} from '../content/profile';
-import {HOUR_DAY, HOUR_NIGHT, type AmbientSection} from '../domain/ambient';
+import {HOUR_DAY, HOUR_NIGHT, SOLO_SECTIONS, type AmbientSection} from '../domain/ambient';
 import {parentOf, presentationOf} from '../domain/presentation';
 import type {Spot} from '../domain/sections';
 import type {PanelAction, ServerKey} from '../domain/types';
@@ -88,9 +88,15 @@ export default function Office() {
     engineRef.current?.home();
   }
 
+  /** A solo control (sound, RGB) has the camera zoomed onto its object: leaving it brings the camera back. */
+  function leaveSolo() {
+    if (ambient.open && ambient.section && SOLO_SECTIONS.includes(ambient.section)) engineRef.current?.home();
+  }
+
   /** One step back: close the ambient panel first, then from a server to the rack, from anything else to the room. */
   function back() {
     if (ambient.open) {
+      leaveSolo();
       setAmbient({open: false});
       return;
     }
@@ -171,7 +177,14 @@ export default function Office() {
       <AmbientPanel
         open={ambient.open}
         section={ambient.section}
-        onOpenChange={open => setAmbient(a => ({open, section: open ? a.section : undefined}))}
+        onOpenChange={open => {
+          if (!open) leaveSolo();
+          setAmbient(a => ({open, section: open ? a.section : undefined}));
+        }}
+        onSection={section => {
+          if (!section) leaveSolo();
+          setAmbient({open: true, section});
+        }}
         office={office}
         audio={audio}
         onOverview={closePanel}
