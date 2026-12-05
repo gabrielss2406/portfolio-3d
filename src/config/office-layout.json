@@ -1,0 +1,2213 @@
+{
+  "schemaVersion": "1.0.1",
+  "status": "proposed-production-blockout",
+  "units": "meters",
+  "coordinateSystem": {
+    "handedness": "right",
+    "up": "+Y",
+    "right": "+X",
+    "front": "+Z",
+    "origin": "center of floor at bottom surface",
+    "rotations": "degrees around local Y; positive per Three.js right-hand convention",
+    "positions": "local to parent, otherwise world; bottom-center pivot unless noted",
+    "dimensions": "local width(X), height(Y), depth(Z), approximate bounding box; not scale multipliers",
+    "modelForward": "+Z",
+    "hierarchy": "parent transforms inherited; no implicit scale from dimensions"
+  },
+  "room": {
+    "width": 5.4,
+    "depth": 4.2,
+    "wallHeight": 2.8,
+    "baseThickness": 0.18,
+    "floorThickness": 0.04,
+    "closedWalls": [
+      "back",
+      "right"
+    ],
+    "openSides": [
+      "front",
+      "left"
+    ],
+    "windowOpening": {
+      "wall": "right-wall",
+      "zRange": [
+        -0.805,
+        0.845
+      ],
+      "yRange": [
+        1.05,
+        2.4
+      ]
+    }
+  },
+  "camera": {
+    "type": "orthographic",
+    "position": [
+      -7.8,
+      6.2,
+      9.5
+    ],
+    "target": [
+      0,
+      1.15,
+      0
+    ],
+    "verticalSpan": 7.5,
+    "notes": "Initial framing proposal; adapt to aspect ratio and test occlusion."
+  },
+  "defaults": {
+    "mainLightOn": true,
+    "deskLightOn": true,
+    "rgbColor": "#7C3AED",
+    "audioEnabled": false,
+    "timeMode": "local-auto",
+    "weatherMode": "simulated",
+    "seasonalEnabled": true
+  },
+  "materials": {
+    "coffee": {
+      "color": "#3b2417",
+      "roughness": 0.35,
+      "metalness": 0
+    },
+    "black": {
+      "color": "#101014",
+      "roughness": 0.65,
+      "metalness": 0.1
+    },
+    "graphite": {
+      "color": "#27272E",
+      "roughness": 0.8,
+      "metalness": 0.05
+    },
+    "wood": {
+      "color": "#6e4630",
+      "roughness": 0.75,
+      "metalness": 0
+    },
+    "purple": {
+      "color": "#7C3AED",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "lavender": {
+      "color": "#A78BFA",
+      "roughness": 0.6,
+      "metalness": 0
+    },
+    "white": {
+      "color": "#EDEDED",
+      "roughness": 0.6,
+      "metalness": 0
+    },
+    "leaf": {
+      "color": "#5a9a2e",
+      "roughness": 0.85,
+      "metalness": 0
+    },
+    "leafLight": {
+      "color": "#8fc83c",
+      "roughness": 0.85,
+      "metalness": 0
+    },
+    "metal": {
+      "color": "#555560",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "glass": {
+      "color": "#8CA9BE",
+      "roughness": 0.2,
+      "metalness": 0,
+      "opacity": 0.25,
+      "transparent": true,
+      "depthWrite": false
+    },
+    "fabric": {
+      "color": "#2e2a35",
+      "roughness": 0.95,
+      "metalness": 0
+    },
+    "warm": {
+      "color": "#FFD5A1",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "screen": {
+      "color": "#171525",
+      "roughness": 0.35,
+      "metalness": 0
+    },
+    "soil": {
+      "color": "#443327",
+      "roughness": 1,
+      "metalness": 0
+    },
+    "gold": {
+      "color": "#B68A49",
+      "roughness": 0.4,
+      "metalness": 0.6
+    },
+    "wall": {
+      "color": "#2b2236",
+      "roughness": 0.9,
+      "metalness": 0
+    }
+  },
+  "assets": [
+    {
+      "id": "base",
+      "name": "Base do diorama",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        0,
+        -0.18,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        5.76,
+        0.18,
+        4.56
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "graphite",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "assembly",
+        "rgb-edge"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "floor",
+      "name": "Piso de madeira",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        5.4,
+        0.04,
+        4.2
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Tábuas instanciadas; superfície em y=0.04."
+    },
+    {
+      "id": "back-wall",
+      "name": "Parede de fundo",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        0,
+        0.04,
+        -2.16
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        5.4,
+        2.8,
+        0.12
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wall"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "right-wall",
+      "name": "Parede direita",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        2.76,
+        0.04,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.12,
+        2.8,
+        4.2
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wall"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Construir com abertura real para janela; não sobrepor uma parede sólida."
+    },
+    {
+      "id": "back-baseboard",
+      "name": "Rodapé fundo",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        0,
+        0.04,
+        -2.075
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        5.4,
+        0.08,
+        0.025
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "right-baseboard",
+      "name": "Rodapé direito",
+      "zone": "structure",
+      "parent": null,
+      "position": [
+        2.675,
+        0.04,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.025,
+        0.08,
+        4.2
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "shelf",
+      "name": "Estante alta",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -2.03,
+        0.04,
+        -1.85
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        1.15,
+        2.15,
+        0.36
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "wood"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Prateleiras em alturas locais 0.50, 0.92, 1.34, 1.76; nichos inferiores fechados."
+    },
+    {
+      "id": "switch",
+      "name": "Interruptor",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -2.63,
+        1.12,
+        -2.06
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.09,
+        0.13,
+        0.035
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "white",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "lighting.toggleMain",
+      "animations": [
+        "toggle"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "desk",
+      "name": "Mesa com gaveteiros",
+      "zone": "setup",
+      "parent": null,
+      "position": [
+        -0.17,
+        0.04,
+        -1.665
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        2.2,
+        0.75,
+        0.75
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "wood"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Tampo superior em y local 0.75; gaveteiros integrados."
+    },
+    {
+      "id": "chair",
+      "name": "Cadeira ergonômica",
+      "zone": "setup",
+      "parent": null,
+      "position": [
+        -0.17,
+        0.04,
+        -0.65
+      ],
+      "rotationYDegrees": 180,
+      "dimensions": [
+        0.65,
+        1.15,
+        0.65
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "fabric",
+        "metal"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/chair.glb",
+        "status": "planned"
+      },
+      "interaction": "seat.chair",
+      "animations": [
+        "idle-swivel"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "main-monitor",
+      "name": "Monitor principal",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0.03,
+        0.75,
+        -0.23
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.87,
+        0.5,
+        0.19
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "screen"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.projects",
+      "animations": [
+        "screen-idle"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "small-monitor",
+      "name": "Monitor secundário",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0.72,
+        0.75,
+        -0.21
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.39,
+        0.31,
+        0.15
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "screen"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.terminal",
+      "animations": [
+        "screen-idle"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "laptop",
+      "name": "Notebook",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        -0.76,
+        0.75,
+        -0.06
+      ],
+      "rotationYDegrees": 12,
+      "dimensions": [
+        0.34,
+        0.26,
+        0.25
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "metal",
+        "black",
+        "screen"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/laptop.glb",
+        "status": "planned"
+      },
+      "interaction": "content.experience",
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "wall-display",
+      "name": "Tela suspensa",
+      "zone": "setup",
+      "parent": null,
+      "position": [
+        -0.17,
+        1.62,
+        -2.06
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        1.45,
+        0.82,
+        0.055
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "screen"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.github",
+      "animations": [
+        "screen-cycle"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "speaker-left",
+      "name": "Caixa de som left",
+      "zone": "setup",
+      "parent": null,
+      "position": [
+        -1.03,
+        1.88,
+        -2.02
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.16,
+        0.28,
+        0.13
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "audio.controls",
+      "animations": [
+        "audio-reactive"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "speaker-right",
+      "name": "Caixa de som right",
+      "zone": "setup",
+      "parent": null,
+      "position": [
+        0.69,
+        1.88,
+        -2.02
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.16,
+        0.28,
+        0.13
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "audio.controls",
+      "animations": [
+        "audio-reactive"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "keyboard",
+      "name": "Teclado",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0.04,
+        0.75,
+        0.13
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.43,
+        0.035,
+        0.15
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "rgb"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "mousepad",
+      "name": "Mousepad",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0.19,
+        0.75,
+        0.15
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.75,
+        0.005,
+        0.31
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "fabric"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "mouse",
+      "name": "Mouse",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0.49,
+        0.755,
+        0.17
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.07,
+        0.045,
+        0.11
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/mouse.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "lamp",
+      "name": "Luminária articulada",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        -0.96,
+        0.75,
+        -0.26
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.18,
+        0.55,
+        0.2
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "warm"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/lamp.glb",
+        "status": "planned"
+      },
+      "interaction": "lighting.toggleDesk",
+      "animations": [
+        "lamp-glow"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "mug",
+      "name": "Caneca",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        -0.48,
+        0.75,
+        0.23
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.09,
+        0.1,
+        0.09
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "steam"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "phone",
+      "name": "Celular",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        -0.75,
+        0.75,
+        0.25
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.08,
+        0.012,
+        0.15
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "screen"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.contact",
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "resume-folder",
+      "name": "Pasta de documentos",
+      "zone": "lounge",
+      "parent": "coffee-table",
+      "position": [
+        -0.3,
+        0.38,
+        -0.08
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.23,
+        0.035,
+        0.3
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.resume",
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "usb",
+      "name": "Pendrive",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        -0.35,
+        0.75,
+        0.25
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.018,
+        0.009,
+        0.06
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "metal",
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P2",
+      "notes": "Referência opcional ao PlugMusic."
+    },
+    {
+      "id": "desk-led",
+      "name": "LED traseiro da mesa",
+      "zone": "setup",
+      "parent": "desk",
+      "position": [
+        0,
+        0.7,
+        -0.35
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        2.06,
+        0.02,
+        0.02
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "rgb"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "rack",
+      "name": "Rack de servidores",
+      "zone": "tech",
+      "parent": null,
+      "position": [
+        1.85,
+        0.04,
+        -1.72
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.6,
+        2.08,
+        0.6
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "metal"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.architecture",
+      "animations": [
+        "leds",
+        "fans"
+      ],
+      "priority": "P1",
+      "notes": "Gerar unidades internas como instâncias; frente +Z."
+    },
+    {
+      "id": "router",
+      "name": "Roteador",
+      "zone": "tech",
+      "parent": "rack",
+      "position": [
+        0,
+        2.08,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.32,
+        0.12,
+        0.23
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "leds"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "pc",
+      "name": "Gabinete RGB",
+      "zone": "tech",
+      "parent": null,
+      "position": [
+        1.28,
+        0.04,
+        -1.65
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.28,
+        0.55,
+        0.5
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "glass",
+        "purple"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "lighting.rgbControls",
+      "animations": [
+        "fans",
+        "rgb"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "window",
+      "name": "Janela e moldura",
+      "zone": "nature",
+      "parent": null,
+      "position": [
+        2.69,
+        1.05,
+        0.02
+      ],
+      "rotationYDegrees": -90,
+      "dimensions": [
+        1.65,
+        1.35,
+        0.08
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "glass"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "window.toggle",
+      "animations": [
+        "sky",
+        "clouds",
+        "rain"
+      ],
+      "priority": "P1",
+      "notes": "Abertura na parede direita: z=[-0.805,0.845], y=[1.05,2.40]. Fundo externo sem geometria bloqueando visão."
+    },
+    {
+      "id": "blinds",
+      "name": "Persiana",
+      "zone": "nature",
+      "parent": "window",
+      "position": [
+        0,
+        0.92,
+        0.055
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        1.65,
+        0.43,
+        0.1
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Lâminas instanciadas; frente local +Z."
+    },
+    {
+      "id": "herb-planter",
+      "name": "Jardineira",
+      "zone": "nature",
+      "parent": "window",
+      "position": [
+        0,
+        -0.23,
+        0.17
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        1.44,
+        0.19,
+        0.23
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "soil"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "plants.water",
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "herb-1",
+      "name": "Hortelã",
+      "zone": "nature",
+      "parent": "herb-planter",
+      "position": [
+        -0.48,
+        0.17,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.35,
+        0.32,
+        0.22
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/herb-1.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway",
+        "growth"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "herb-2",
+      "name": "Manjericão",
+      "zone": "nature",
+      "parent": "herb-planter",
+      "position": [
+        0,
+        0.17,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.35,
+        0.32,
+        0.22
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/herb-2.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway",
+        "growth"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "herb-3",
+      "name": "Cebolinha",
+      "zone": "nature",
+      "parent": "herb-planter",
+      "position": [
+        0.48,
+        0.17,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.35,
+        0.32,
+        0.22
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/herb-3.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway",
+        "growth"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "plant-window",
+      "name": "Planta grande junto à janela",
+      "zone": "nature",
+      "parent": null,
+      "position": [
+        2.3,
+        0.04,
+        1.48
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.52,
+        1.22,
+        0.52
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/plant-window.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "plant-front",
+      "name": "Planta frontal",
+      "zone": "nature",
+      "parent": null,
+      "position": [
+        -1.84,
+        0.04,
+        1.6
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.48,
+        0.85,
+        0.48
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/plant-front.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "plant-shelf",
+      "name": "Planta pendente da estante",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        -0.32,
+        2.15,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.43,
+        0.68,
+        0.34
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "leafLight",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/plant-shelf.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway"
+      ],
+      "priority": "P1",
+      "notes": "Folhagem pode descer abaixo do pivô; vaso assenta no topo."
+    },
+    {
+      "id": "plant-rack",
+      "name": "Planta do rack",
+      "zone": "tech",
+      "parent": "rack",
+      "position": [
+        0.2,
+        2.08,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.28,
+        0.38,
+        0.28
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/plant-rack.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "diploma",
+      "name": "Diploma Inatel",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        -0.29,
+        1.76,
+        -0.09
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.36,
+        0.26,
+        0.035
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.education",
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "botafogo-frame",
+      "name": "Camisa do Botafogo emoldurada",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.27,
+        1.76,
+        -0.09
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.39,
+        0.32,
+        0.045
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "egg.botafogo",
+      "animations": [
+        "black-white-mode"
+      ],
+      "priority": "P1",
+      "notes": "Arte do escudo/camisa como textura; verificar direitos de uso."
+    },
+    {
+      "id": "books",
+      "name": "Conjunto de livros",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        -0.3,
+        1.34,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.44,
+        0.23,
+        0.18
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple",
+        "wood",
+        "graphite",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Volumes individuais instanciados."
+    },
+    {
+      "id": "clock",
+      "name": "Relógio retrô",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.17,
+        1.34,
+        0.035
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.19,
+        0.22,
+        0.09
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "gold",
+        "white",
+        "wood"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/clock.glb",
+        "status": "planned"
+      },
+      "interaction": "egg.timeTravel",
+      "animations": [
+        "clock-hands"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "hourglass",
+      "name": "Ampulheta",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.39,
+        1.34,
+        0.025
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.12,
+        0.23,
+        0.12
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "glass",
+        "gold"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/hourglass.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "time-device",
+      "name": "Dispositivo de viagem no tempo",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        -0.3,
+        0.92,
+        0.025
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.3,
+        0.27,
+        0.23
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "metal",
+        "gold",
+        "purple"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/time-device.glb",
+        "status": "planned"
+      },
+      "interaction": "egg.timeTravel",
+      "animations": [
+        "pulse",
+        "spin"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "photo-frame",
+      "name": "Porta-retrato",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.08,
+        0.92,
+        0.06
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.24,
+        0.2,
+        0.055
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "content.about",
+      "animations": [],
+      "priority": "P1",
+      "notes": "Imagem neutra até disponibilizar foto pessoal."
+    },
+    {
+      "id": "shelf-pot",
+      "name": "Vaso pequeno",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.4,
+        0.92,
+        0.02
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/shelf-pot.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "junimo",
+      "name": "Referência Junimo",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        -0.34,
+        0.5,
+        0.065
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.18,
+        0.19,
+        0.15
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leafLight",
+        "black"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/junimo.glb",
+        "status": "planned"
+      },
+      "interaction": "egg.junimo",
+      "animations": [
+        "hop"
+      ],
+      "priority": "P1",
+      "notes": "Modelo original estilizado; verificar licença de personagem antes da publicação."
+    },
+    {
+      "id": "chicken",
+      "name": "Galinha decorativa",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0.34,
+        0.5,
+        0.04
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.15,
+        0.18,
+        0.15
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "white",
+        "warm"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/chicken.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P2",
+      "notes": ""
+    },
+    {
+      "id": "lower-books",
+      "name": "Livros inferiores",
+      "zone": "personal",
+      "parent": "shelf",
+      "position": [
+        0,
+        0.5,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.36,
+        0.2,
+        0.17
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "purple",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "mat",
+      "name": "Colchonete enrolado",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -2.49,
+        0.04,
+        -1.37
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.19,
+        0.62,
+        0.19
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple",
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Cilindro vertical com cinta."
+    },
+    {
+      "id": "dumbbell-1",
+      "name": "Halter",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -2.14,
+        0.04,
+        -1.3
+      ],
+      "rotationYDegrees": 20,
+      "dimensions": [
+        0.28,
+        0.14,
+        0.14
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "metal"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/dumbbell-1.glb",
+        "status": "planned"
+      },
+      "interaction": "egg.gym",
+      "animations": [
+        "gym-egg"
+      ],
+      "priority": "P2",
+      "notes": ""
+    },
+    {
+      "id": "dumbbell-2",
+      "name": "Halter",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -1.81,
+        0.04,
+        -1.21
+      ],
+      "rotationYDegrees": -25,
+      "dimensions": [
+        0.28,
+        0.14,
+        0.14
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "metal"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/dumbbell-2.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P2",
+      "notes": ""
+    },
+    {
+      "id": "bottle",
+      "name": "Garrafa de água",
+      "zone": "personal",
+      "parent": null,
+      "position": [
+        -1.58,
+        0.04,
+        -1.36
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.09,
+        0.27,
+        0.09
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "metal"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P2",
+      "notes": ""
+    },
+    {
+      "id": "rug",
+      "name": "Tapete",
+      "zone": "lounge",
+      "parent": null,
+      "position": [
+        0.2,
+        0.04,
+        0.79
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        2.2,
+        0.018,
+        1.45
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "fabric"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Sob mesa de centro; sem colisão com objetos sobrepostos."
+    },
+    {
+      "id": "sofa",
+      "name": "Sofá",
+      "zone": "lounge",
+      "parent": null,
+      "position": [
+        0.83,
+        0.04,
+        1.58
+      ],
+      "rotationYDegrees": 180,
+      "dimensions": [
+        1.85,
+        0.85,
+        0.88
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "fabric",
+        "black"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/sofa.glb",
+        "status": "planned"
+      },
+      "interaction": "seat.sofa",
+      "animations": [],
+      "priority": "P1",
+      "notes": "Modelo canônico com assento voltado +Z; rotação 180 orienta para setup. Clique: câmera senta (Esc levanta)."
+    },
+    {
+      "id": "blanket",
+      "name": "Manta roxa",
+      "zone": "lounge",
+      "parent": "sofa",
+      "position": [
+        0.52,
+        0.3,
+        -0.35
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.42,
+        0.54,
+        0.35
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/blanket.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Ajustar à geometria do encosto após exportação."
+    },
+    {
+      "id": "pillow",
+      "name": "Almofada",
+      "zone": "lounge",
+      "parent": "sofa",
+      "position": [
+        -0.56,
+        0.38,
+        -0.2
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.35,
+        0.35,
+        0.16
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/pillow.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "coffee-table",
+      "name": "Mesa de centro",
+      "zone": "lounge",
+      "parent": null,
+      "position": [
+        0.42,
+        0.058,
+        0.65
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.9,
+        0.38,
+        0.5
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "wood",
+        "black"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": "Sobre tapete; manter distância da cadeira e sofá."
+    },
+    {
+      "id": "table-books",
+      "name": "Livros da mesa de centro",
+      "zone": "lounge",
+      "parent": "coffee-table",
+      "position": [
+        -0.02,
+        0.38,
+        0.02
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.22,
+        0.055,
+        0.18
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "graphite",
+        "wood"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "table-plant",
+      "name": "Planta da mesa de centro",
+      "zone": "lounge",
+      "parent": "coffee-table",
+      "position": [
+        0.22,
+        0.38,
+        -0.02
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.19,
+        0.25,
+        0.19
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "leaf",
+        "graphite"
+      ],
+      "model": {
+        "strategy": "blender-script",
+        "path": "/models/table-plant.glb",
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "sway"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "coffee-mug",
+      "name": "Caneca de café",
+      "zone": "lounge",
+      "parent": "coffee-table",
+      "position": [
+        0.12,
+        0.38,
+        0.18
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.09,
+        0.1,
+        0.09
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "black",
+        "white"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": "egg.mug",
+      "animations": [],
+      "priority": "P1",
+      "notes": "Easter egg: cada clique empurra rumo à borda +X; no último cai no tapete e derrama café."
+    },
+    {
+      "id": "main-light",
+      "name": "Luz principal (sem teto)",
+      "zone": "environment",
+      "parent": null,
+      "position": [
+        0,
+        2.72,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0,
+        0,
+        0
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "warm"
+      ],
+      "model": {
+        "strategy": "light",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "main-light-state"
+      ],
+      "priority": "P1",
+      "notes": "Luz virtual, sem luminária suspensa que obstrua a câmera."
+    },
+    {
+      "id": "sun",
+      "name": "Luz natural",
+      "zone": "environment",
+      "parent": null,
+      "position": [
+        5,
+        5,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0,
+        0,
+        0
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "warm"
+      ],
+      "model": {
+        "strategy": "light",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "day-night"
+      ],
+      "priority": "P1",
+      "notes": ""
+    },
+    {
+      "id": "seasonal-props",
+      "name": "Decoração temática",
+      "zone": "environment",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0,
+        0,
+        0
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "purple",
+        "warm"
+      ],
+      "model": {
+        "strategy": "system",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "seasonal"
+      ],
+      "priority": "P2",
+      "notes": "Slots no topo da estante, mesa e parede; sem bloquear pontos interativos."
+    }
+  ]
+}

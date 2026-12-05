@@ -1,0 +1,120 @@
+/* Ambient control panel: bottom-right, compact, never dims the scene. */
+.ambient {
+  position: fixed;
+  right: 28px;
+  bottom: 96px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - 20px);
+  transition: right 0.45s var(--ease);
+}
+.ambient-row {
+  display: flex;
+  gap: 8px;
+}
+.ambient .btn[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.ambient-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(330px, calc(100vw - 20px));
+  max-height: min(68dvh, 640px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px #000b;
+  animation: ambient-in 0.3s var(--ease);
+}
+.ambient-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ambient-head h2 {
+  margin: 0;
+  font: 800 22px var(--display);
+  letter-spacing: -0.02em;
+}
+.ambient-head button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.ambient-head button:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.ambient-body {
+  overflow: auto;
+  padding: 4px 20px 20px;
+}
+.ambient-body > section {
+  padding: 14px 0 6px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 4px;
+}
+.ambient-body h3 {
+  margin: 0 0 8px;
+  font: 700 15px var(--display);
+}
+.ambient-body .reset {
+  margin-top: 16px;
+  width: 100%;
+  color: var(--muted);
+}
+.scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+/* labelled range */
+.slider {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 12px;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+.slider output {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent-strong);
+}
+.slider input:disabled {
+  opacity: 0.4;
+}
+
+@keyframes ambient-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-panel {
+    animation: none;
+  }
+}

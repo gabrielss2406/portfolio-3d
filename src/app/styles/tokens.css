@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e0b14;
+  --surface: #171121;
+  --surface-2: #20182d;
+  --line: #33284a;
+  --text: #f0ebf9;
+  --muted: #b7aecb;
+  --accent: #a78bfa;
+  --accent-strong: #7c3aed;
+  --warm: #ffb067;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --panel-w: min(480px, 100vw);
+}

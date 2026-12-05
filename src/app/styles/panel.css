@@ -1,0 +1,84 @@
+/* detail panel */
+.panel {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: -24px 0 64px #000a;
+  animation: slide-in 0.55s var(--ease);
+  outline: none;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 32px 8px;
+}
+.panel-head h2 {
+  margin: 0;
+  font: 800 clamp(36px, 5vw, 52px)/0.98 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.panel-head button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.panel-head button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.panel-body {
+  padding: 20px 32px 40px;
+  overflow: auto;
+  flex: 1;
+}
+.panel p,
+.classic p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 65ch;
+  margin: 0 0 1em;
+}
+.panel-body > p:first-child {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.55;
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.has-panel .ambient {
+  right: calc(min(480px, 100vw) + 24px);
+}
+.has-panel nav {
+  left: calc((100vw - min(480px, 100vw)) / 2);
+}
+.has-panel .top-actions {
+  opacity: 0;
+  pointer-events: none;
+}
