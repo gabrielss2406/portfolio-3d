@@ -17,7 +17,6 @@ export type ActionContext = {
 
 const EGG_MESSAGES: Record<string, string> = {
   'egg.botafogo': 'Glorioso!',
-  'egg.timeTravel': 'Viagem no tempo!',
   'egg.junimo': 'Você encontrou um Junimo!',
   'egg.gym': 'Dia de treino!',
 };
@@ -58,7 +57,6 @@ export function dispatchAction({engine, classic, openPanel, openAmbient, setting
   } else if (action.startsWith('egg.')) {
     settings.discover(action);
     if (action === 'egg.botafogo') settings.set({rgb: '#eeeeee'});
-    if (action === 'egg.timeTravel') settings.flipTime();
     if (action === 'egg.junimo') {
       const junimo = engine?.object('junimo');
       if (junimo) {

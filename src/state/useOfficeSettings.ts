@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {DEFAULT_SETTINGS, HOUR_DAY, HOUR_NIGHT, isDay, normalizeSettings, SCENES} from '../domain/ambient';
+import {DEFAULT_SETTINGS, normalizeSettings, SCENES} from '../domain/ambient';
 import type {SceneSettings} from '../domain/types';
 import {clearStored, readStored, writeStored} from './storage';
 
@@ -32,7 +32,6 @@ export function useOfficeSettings() {
     toggle: (key: Toggle) => setSettings(s => ({...s, [key]: !s[key]})),
     scene: (id: string) => set(SCENES.find(s => s.id === id)?.settings ?? {}),
     /** Jumps between day and night (time-travel egg). */
-    flipTime: () => setSettings(s => ({...s, hour: isDay(s.hour) ? HOUR_NIGHT : HOUR_DAY})),
     reset: () => {
       clearStored(KEY);
       setSettings(DEFAULT_SETTINGS);

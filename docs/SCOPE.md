@@ -134,7 +134,6 @@ A tela grande acima do monitor apresenta contribuições, repositórios público
 | Academia | Halteres e garrafa de água | Pequena animação surpresa |
 | Plantas | Horta na janela e vasos | Rega e crescimento estilizado |
 | Stardew Valley | Junimo, galinha ou referência pixel art | Descoberta de animação escondida |
-| Viagem no tempo | Relógio retrô ou ampulheta | Alterar horário simulado do escritório |
 
 As representações finais deverão respeitar licenças e direitos de terceiros. Não haverá dependência de imagens pessoais ou fotografias não fornecidas.
 

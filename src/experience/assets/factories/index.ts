@@ -6,8 +6,8 @@ import {base, deskLed, floor, rightWall} from './structure';
 import {chair, shelf, sofa, table} from './furniture';
 import {keyboard, lamp, laptop, monitor, pc, rack, speaker} from './tech';
 import {blinds, herbPlanter, plant, windowFrame} from './nature';
-import {basil, cactus, fern, ivy, mint, peperomia, rosemary, snakePlant, treePlant, zzPlant} from './plants';
-import {books, chicken, clock, cylinderProp, dumbbell, frame, hourglass, junimo, lightSwitch, resumeFolder, timeDevice, businessCard} from './props';
+import {basil, cactus, fern, mint, peperomia, rosemary, snakePlant, treePlant, zzPlant} from './plants';
+import {books, chicken, clock, cylinderProp, dumbbell, frame, hourglass, junimo, lightSwitch, resumeFolder, timeDevice, businessCard, yogaMat} from './props';
 
 /** Builders looked up by exact asset id. */
 const byId: Record<string, Builder> = {
@@ -37,7 +37,6 @@ const byId: Record<string, Builder> = {
   'plant-rack': peperomia,
   'shelf-pot': cactus,
   'table-plant': fern,
-  'shelf-ivy': ivy,
   'herb-1': basil,
   'herb-2': rosemary,
   'herb-3': mint,
@@ -46,7 +45,7 @@ const byId: Record<string, Builder> = {
   'resume-folder': resumeFolder,
   'business-card': businessCard,
   bottle: cylinderProp,
-  mat: cylinderProp,
+  mat: yogaMat,
   junimo,
   chicken,
   diploma: frame,

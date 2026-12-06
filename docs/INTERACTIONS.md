@@ -25,7 +25,6 @@ O escopo RF-01–RF-20 continua obrigatório. `office-layout.json` é a fonte de
 | `herb-planter` | `plants.water` | Rega e crescimento temporário | Nenhum |
 | `diploma` | `content.education` | Formação e conhecimentos | Estante |
 | `botafogo-frame` | `egg.botafogo` | Preset alvinegro reversível | Nenhum |
-| `clock`, `time-device` | `egg.timeTravel` | Simular outro período do dia | Nenhum |
 | `photo-frame` | `content.about` | Apresentação e hobbies | Estante |
 | `dumbbell-1` | `egg.gym` | Animação breve | Nenhum |
 | `junimo` | `egg.junimo` | Animação surpresa | Nenhum |
@@ -74,7 +73,6 @@ Preferências locais: RGB, luz principal, luminária, volume, tema e qualidade. 
 | Ação | Resultado | Encerramento |
 |---|---|---|
 | `egg.botafogo` | RGB preto/branco (luz branca visível, preto representado por desligamento de emissores) | Novo clique ou alteração manual |
-| `egg.timeTravel` | Avança entre manhã, tarde, noite | Voltar ao automático |
 | `egg.junimo` | Pequena criatura percorre caminho curto na estante | Termina automaticamente |
 | `plants.water` | Efeito de rega e crescimento estilizado, sem simulação botânica real | Retorna suavemente; cooldown |
 | `egg.gym` | Halter faz breve animação e mostra mensagem discreta | Termina automaticamente |

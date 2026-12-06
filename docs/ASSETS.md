@@ -64,9 +64,9 @@ As coordenadas são uma proposta de blockout, não medidas extraídas da imagem.
 | `diploma` | Diploma Inatel | personal | 0.36 × 0.26 × 0.035 | procedural | `content.education` | P1 |
 | `botafogo-frame` | Camisa do Botafogo emoldurada | personal | 0.39 × 0.32 × 0.045 | procedural | `egg.botafogo` | P1 |
 | `books` | Conjunto de livros | personal | 0.44 × 0.23 × 0.18 | procedural | — | P1 |
-| `clock` | Relógio retrô | personal | 0.19 × 0.22 × 0.09 | blender-script | `egg.timeTravel` | P1 |
+| `clock` | Relógio retrô | personal | 0.19 × 0.22 × 0.09 | blender-script | — | P1 |
 | `hourglass` | Ampulheta | personal | 0.12 × 0.23 × 0.12 | blender-script | — | P1 |
-| `time-device` | Dispositivo de viagem no tempo | personal | 0.3 × 0.27 × 0.23 | blender-script | `egg.timeTravel` | P1 |
+| `time-device` | Dispositivo de viagem no tempo | personal | 0.3 × 0.27 × 0.23 | blender-script | — | P1 |
 | `photo-frame` | Porta-retrato | personal | 0.24 × 0.2 × 0.055 | procedural | `content.about` | P1 |
 | `shelf-pot` | Vaso pequeno | personal | 0.14 × 0.24 × 0.14 | blender-script | — | P1 |
 | `junimo` | Referência Junimo | personal | 0.18 × 0.19 × 0.15 | blender-script | `egg.junimo` | P1 |
@@ -127,7 +127,6 @@ Vidro com transparência controlada; testar ordenação e desempenho. Telas e LE
 | `plants.water` | Rega e crescimento visual |
 | `content.education` | Formação |
 | `egg.botafogo` | Modo alvinegro |
-| `egg.timeTravel` | Alterar horário simulado e voltar ao automático |
 | `content.about` | Sobre mim |
 | `egg.junimo` | Animação surpresa |
 | `lighting.toggleMain` | Alternar luz principal independente do RGB e do sol |

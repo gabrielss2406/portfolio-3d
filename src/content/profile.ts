@@ -1,19 +1,19 @@
-import type {ServerKey} from '../domain/types';
+import type { ServerKey } from '../domain/types';
 
 export type Project = {
   name: string;
   /** Exact heading and bullets of the project in the résumé PDF; only the projects listed there have it. */
-  resume?: {title: string; bullets: string[]};
+  resume?: { title: string; bullets: string[] };
   description: string;
   url: string;
   /** Optional icon, e.g. '/images/projects/trembao.png'. Without it the UI falls back to a generic folder. */
   icon?: string;
 };
 
-export type Job = {company: string; role: string; period: string; bullets: string[]};
-export type Degree = {school: string; course: string; period: string};
-export type Highlight = {label: string; items: string[]};
-export type SkillGroup = {label: string; items: string};
+export type Job = { company: string; role: string; period: string; bullets: string[] };
+export type Degree = { school: string; course: string; period: string };
+export type Highlight = { label: string; items: string[] };
+export type SkillGroup = { label: string; items: string };
 
 export type Profile = {
   name: string;
@@ -46,8 +46,8 @@ export type Profile = {
 // Source: Curriculo_Gabriel_Siqueira_ATS_v4.pdf. Empty links/contacts show an explicit "not configured" state.
 export const profile: Profile = {
   name: 'Gabriel Siqueira',
-  role: 'Engenheiro de Software Sênior · Backend',
-  headline: 'Software Engineer | Backend Engineer | Node.js | TypeScript | Python | Arquitetura de Sistemas',
+  role: 'Engenheiro de Software · Fullstack',
+  headline: 'Software Engineer | Fullstack Engineer | Node.js | TypeScript | Python | Arquitetura de Sistemas',
   location: 'Santa Rita do Sapucaí - MG',
   website: 'https://portfolio.hubproject.space',
   birthday: '06-24',
@@ -119,8 +119,8 @@ export const profile: Profile = {
     },
   ],
   education: [
-    {school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025'},
-    {school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019'},
+    { school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025' },
+    { school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019' },
   ],
   highlights: [
     {
@@ -150,11 +150,11 @@ export const profile: Profile = {
     },
   ],
   skills: [
-    {label: 'Backend', items: 'Node.js, TypeScript, JavaScript, Python, Fastify, Express, FastAPI, REST APIs, GraphQL, BFF, microsserviços'},
-    {label: 'Frontend & Mobile', items: 'React, Next.js, React Native, Flutter, Dart, HTML, CSS, Electron, PWA'},
-    {label: 'Dados', items: 'MySQL, PostgreSQL, SQL, MongoDB, Redis, Neo4j, SQLite, NoSQL, modelagem e otimização de consultas'},
-    {label: 'Arquitetura & Infra', items: 'Sistemas distribuídos, mensageria, filas, arquitetura orientada a eventos, multi-tenant, Docker, AWS, Cloudflare, CI/CD, Linux, VPS'},
-    {label: 'Engenharia', items: 'Design patterns, testes automatizados, performance, segurança, criptografia, hashing, integrações, automação, n8n, IA generativa'},
+    { label: 'Backend', items: 'Node.js, TypeScript, JavaScript, Python, Fastify, Express, FastAPI, REST APIs, GraphQL, BFF, microsserviços' },
+    { label: 'Frontend & Mobile', items: 'React, Next.js, React Native, Flutter, Dart, HTML, CSS, Electron, PWA' },
+    { label: 'Dados', items: 'MySQL, PostgreSQL, SQL, MongoDB, Redis, Neo4j, SQLite, NoSQL, modelagem e otimização de consultas' },
+    { label: 'Arquitetura & Infra', items: 'Sistemas distribuídos, mensageria, filas, arquitetura orientada a eventos, multi-tenant, Docker, AWS, Cloudflare, CI/CD, Linux, VPS' },
+    { label: 'Engenharia', items: 'Design patterns, testes automatizados, performance, segurança, criptografia, hashing, integrações, automação, n8n, IA generativa' },
   ],
   stack: {
     front: ['React', 'Next.js', 'React Native', 'Flutter', 'Dart', 'Electron', 'PWA', 'HTML', 'CSS'],
@@ -201,7 +201,7 @@ export const profile: Profile = {
         ],
       },
     },
-    {name: 'PlugMusic', description: 'Gerenciamento de músicas em pendrives.', url: ''},
-    {name: 'Heart Rate Collective Monitor', description: 'Monitoramento coletivo de frequência cardíaca.', url: ''},
+    { name: 'PlugMusic', description: 'Gerenciamento de músicas em pendrives.', url: '' },
+    { name: 'Heart Rate Collective Monitor', description: 'Monitoramento coletivo de frequência cardíaca.', url: '' },
   ],
 };

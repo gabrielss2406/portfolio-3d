@@ -4,11 +4,6 @@ import {profile} from '../../content/profile';
 import {ArrowIcon, CONTACT_ICONS, type ContactIconName} from '../../components/icons';
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-const initials = profile.name
-  .split(' ')
-  .filter(Boolean)
-  .map((w, i, all) => (i === 0 || i === all.length - 1 ? w[0] : ''))
-  .join('');
 
 type Entry = {icon: ContactIconName; label: string; text: string; href?: string};
 
@@ -18,7 +13,6 @@ const entries = (): Entry[] => {
   if (profile.linkedin) list.push({icon: 'linkedin', label: 'LinkedIn', text: bare(profile.linkedin), href: profile.linkedin});
   if (profile.github) list.push({icon: 'github', label: 'GitHub', text: bare(profile.github), href: profile.github});
   if (profile.website) list.push({icon: 'site', label: 'Site', text: bare(profile.website), href: profile.website});
-  if (profile.location) list.push({icon: 'pin', label: 'Cidade', text: profile.location});
   return list;
 };
 
@@ -46,9 +40,11 @@ function saveContact() {
   URL.revokeObjectURL(url);
 }
 
-/** A business card: dark front with the name and role, paper back with the contacts. Click (or the button) turns it over. */
+/** A business card: dark front with the name and role, terminal-style back with the contacts. Click (or the button) turns it over. */
 export function Contact() {
   const [flipped, setFlipped] = useState(false);
+  // Set after the first turn: the card rests on its front until then, so opening it plays no flip.
+  const [turned, setTurned] = useState(false);
   const [copied, setCopied] = useState(false);
   const list = entries();
   if (!list.length) return <p className="soon">Contatos ainda não configurados.</p>;
@@ -63,44 +59,80 @@ export function Contact() {
     }
   };
   const keep = (e: MouseEvent) => e.stopPropagation();
+  const flip = () => {
+    setTurned(true);
+    setFlipped(f => !f);
+  };
 
   return (
     <div className="contact">
-      <div className="bizcard" data-flipped={flipped || undefined} onClick={() => setFlipped(f => !f)}>
-        <div className="bizcard-inner">
-          <div className="face face-front" inert={flipped}>
-            <span className="monogram">{initials}</span>
-            <div>
-              <p className="bc-name">{profile.name}</p>
-              <p className="bc-role">{profile.role}</p>
+      <div className="bizcard" data-flipped={flipped || undefined} data-turn={turned ? (flipped ? 'back' : 'front') : undefined} onClick={flip}>
+        <div className="bizcard-tilt">
+          <div className="bizcard-inner">
+            <div className="face face-front" inert={flipped}>
+              <span className="bc-prompt" aria-hidden>
+                &gt;_
+              </span>
+              <span className="bc-kicker">Software Engineer</span>
+              <svg className="bc-swoosh" aria-hidden viewBox="0 0 100 60" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="bc-fade" x1="1" x2="0" y1="0" y2="0">
+                    <stop offset="0" stopColor="#7c3aed" />
+                    <stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path className="bc-swoosh-fill" d="M100 0 L72 42 Q64 54 48 54 L0 54 L0 60 L100 60Z" />
+                <path className="bc-swoosh-line" d="M100 0 L72 42 Q64 54 48 54 L0 54" />
+              </svg>
+              <div className="bc-main">
+                <p className="bc-name">
+                  {profile.name}
+                  <span>.</span>
+                </p>
+                <p className="bc-role">{profile.role}</p>
+              </div>
+              <p className="bc-foot">build · solve · evolve</p>
             </div>
-            <p className="bc-foot">{profile.location}</p>
-          </div>
-          <div className="face face-back" inert={!flipped}>
-            <ul>
-              {list.map(e => {
-                const Icon = CONTACT_ICONS[e.icon];
-                return (
-                  <li key={e.label}>
-                    <span className="bc-icon">
-                      <Icon />
-                    </span>
-                    {e.href ? (
-                      <a href={e.href} target={e.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" onClick={keep}>
-                        {e.text}
-                      </a>
-                    ) : (
-                      <span>{e.text}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="face face-back" inert={!flipped}>
+              <div className="bc-bar">
+                <span className="bc-dots" aria-hidden>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>contact.sh</span>
+              </div>
+              <p className="bc-cmd">
+                <b>$</b> ./contact.sh
+              </p>
+              <ul>
+                {list.map(e => {
+                  const Icon = CONTACT_ICONS[e.icon];
+                  return (
+                    <li key={e.label}>
+                      <span className="bc-icon">
+                        <Icon />
+                      </span>
+                      {e.href ? (
+                        <a href={e.href} target={e.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" onClick={keep}>
+                          {e.text}
+                        </a>
+                      ) : (
+                        <span>{e.text}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="bc-cmd">
+                <b>$</b> <span className="bc-cursor" aria-hidden />
+              </p>
+            </div>
           </div>
         </div>
       </div>
       <div className="bc-actions">
-        <button className="btn" onClick={() => setFlipped(f => !f)} aria-pressed={flipped}>
+        <button className="btn" onClick={flip} aria-pressed={flipped}>
           {flipped ? 'Ver frente' : 'Virar cartão'}
         </button>
         {profile.email && (

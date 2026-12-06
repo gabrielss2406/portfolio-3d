@@ -2,6 +2,7 @@ import * as T from 'three';
 import {ball, box, cyl, label} from '../primitives';
 import {materials, rgb} from '../materials';
 import {cardTexture} from '../cardTexture';
+import {jerseyTexture} from '../jerseyTexture';
 import {resumeTexture} from '../resumeTexture';
 import type {Builder} from './types';
 
@@ -37,13 +38,27 @@ export const businessCard: Builder = ({g, b, w, h, d}) => {
   g.add(view);
 };
 
+/** Hex dumbbell lying on the floor: two hexagonal rubber heads with metal end caps on a metal handle. */
 export const dumbbell: Builder = ({g, w, h}) => {
-  const bar = cyl(g, 0.019, 0.019, w, 0, h / 2, 0, 'metal');
-  bar.rotation.z = Math.PI / 2;
-  for (const x of [-w * 0.35, w * 0.35]) {
-    const plate = cyl(g, h * 0.48, h * 0.48, 0.065, x, h / 2, 0, 'black');
-    plate.rotation.z = Math.PI / 2;
+  cyl(g, 0.017, 0.017, w * 0.8, 0, h / 2, 0, 'metal').rotation.z = Math.PI / 2;
+  const r = h * 0.577;
+  for (const s of [-1, 1]) {
+    const head = new T.Mesh(new T.CylinderGeometry(r, r, 0.07, 6), materials.black);
+    head.rotation.z = Math.PI / 2;
+    head.position.set(s * w * 0.36, h / 2, 0);
+    head.castShadow = true;
+    head.receiveShadow = true;
+    g.add(head);
+    cyl(g, r * 0.45, r * 0.45, 0.012, s * (w * 0.36 + 0.036), h / 2, 0, 'metal').rotation.z = Math.PI / 2;
+    cyl(g, r * 0.6, r * 0.6, 0.016, s * (w * 0.36 - 0.04), h / 2, 0, 'graphite').rotation.z = Math.PI / 2;
   }
+};
+
+/** Rolled yoga mat standing on end: alternating coil layers and two black straps. */
+export const yogaMat: Builder = ({g, w, h}) => {
+  const coils = 26;
+  for (let i = 0; i < coils; i++) cyl(g, w * 0.47 + (i % 2) * 0.006, w * 0.47 + (i % 2) * 0.006, h / coils, 0, (i + 0.5) * (h / coils), 0, i % 2 ? 'bookViolet' : 'purple');
+  for (const y of [h * 0.3, h * 0.72]) cyl(g, w * 0.5, w * 0.5, 0.03, 0, y, 0, 'black');
 };
 
 /** Stardew junimo: a leaf-sprouted green blob with big shiny eyes and pink cheeks. */
@@ -54,7 +69,7 @@ export const junimo: Builder = ({g, w, h, d}) => {
     ball(g, 0.017, x, body * 1.25, d * 0.41, 'black');
     ball(g, 0.005, x + 0.005, body * 1.25 + 0.007, d * 0.41 + 0.013, 'white');
   }
-  for (const x of [-0.055, 0.055]) ball(g, 0.013, x, body * 0.95, d * 0.34, 'partyPink', 1, 0.6, 0.3);
+  for (const x of [-1, 1]) ball(g, 0.016, x * body * 0.98, body * 1.05, 0, 'partyPink', 0.5, 1, 1);
   const top = body * 2.1;
   cyl(g, 0.006, 0.008, 0.03, 0, top + 0.01, 0, 'leaf');
   for (const side of [-1, 1]) ball(g, 0.03, side * 0.022, top + 0.035, 0, 'leaf', 1, 0.35, 0.2).rotation.z = side * 0.6;
@@ -79,79 +94,54 @@ export const chicken: Builder = ({g, h}) => {
   }
 };
 
-const BOOK_MATERIALS = ['bookViolet', 'bookIndigo', 'purple', 'graphite', 'bookViolet', 'wood', 'bookIndigo'];
-const BOOK_WIDTHS = [0.032, 0.04, 0.028, 0.036, 0.044, 0.03, 0.038];
-const BOOK_HEIGHTS = [0.92, 0.78, 1, 0.85, 0.95, 0.72, 0.88];
+const BOOK_MATERIALS = ['black', 'bookViolet', 'graphite', 'black', 'purple', 'bookIndigo', 'black', 'graphite'];
+const BOOK_WIDTHS = [0.036, 0.03, 0.04, 0.032, 0.036, 0.028, 0.04, 0.034];
+const BOOK_HEIGHTS = [1, 0.9, 0.96, 0.84, 0.92, 0.8, 0.97, 0.86];
 
-/** A row of spines of different widths and heights, some with a gold band, and the last one leaning on its neighbour. */
+/** A row of dark spines with purple accents and pale title labels; the last one leans on its neighbour. */
 export const books: Builder = ({g, b, w, h, d}) => {
   const leanRoom = 0.075;
   let x = -w / 2;
-  for (let i = 0; x + BOOK_WIDTHS[i % 7] <= w / 2 - leanRoom; i++) {
-    const bw = BOOK_WIDTHS[i % 7];
-    const bh = h * BOOK_HEIGHTS[i % 7];
-    const depth = d * (0.88 + (i % 3) * 0.06);
-    b(bw - 0.003, bh, depth, x + bw / 2, bh / 2, 0, BOOK_MATERIALS[i % 7]);
-    if (i % 2 === 0) b(bw - 0.002, 0.012, 0.004, x + bw / 2, bh * 0.76, depth / 2, 'gold');
+  for (let i = 0; x + BOOK_WIDTHS[i % 8] <= w / 2 - leanRoom; i++) {
+    const bw = BOOK_WIDTHS[i % 8];
+    const bh = h * BOOK_HEIGHTS[i % 8];
+    const depth = d * (0.9 + (i % 3) * 0.05);
+    b(bw - 0.003, bh, depth, x + bw / 2, bh / 2, 0, BOOK_MATERIALS[i % 8]);
+    b(bw * 0.5, 0.05, 0.003, x + bw / 2, bh * 0.68, depth / 2 + 0.0008, i % 2 ? 'lavender' : 'gold');
+    b(bw - 0.003, 0.006, 0.004, x + bw / 2, bh * 0.1, depth / 2, 'gold');
     x += bw;
   }
   const lean = new T.Group();
   lean.position.set(w / 2 - 0.005, 0, 0);
   lean.rotation.z = 0.18;
-  box(lean, 0.034, h * 0.78, d * 0.9, -0.017, h * 0.39, 0, 'bookIndigo');
-  box(lean, 0.032, 0.012, 0.004, -0.017, h * 0.6, d * 0.45, 'gold');
+  box(lean, 0.034, h * 0.78, d * 0.9, -0.017, h * 0.39, 0, 'bookViolet');
+  box(lean, 0.018, 0.05, 0.003, -0.017, h * 0.56, d * 0.45, 'lavender');
   g.add(lean);
 };
 
-type Point = [number, number];
-
-/** Sutherland–Hodgman: keeps the part of a polygon with x between `min` and `max`. */
-function clipX(poly: Point[], min: number, max: number): Point[] {
-  const clip = (points: Point[], inside: (p: Point) => boolean, edge: number) =>
-    points.flatMap((p, i) => {
-      const q = points[(i + 1) % points.length];
-      const cut: Point = [edge, p[1] + ((q[1] - p[1]) * (edge - p[0])) / (q[0] - p[0] || 1)];
-      if (inside(p)) return inside(q) ? [q] : [cut];
-      return inside(q) ? [cut, q] : [];
-    });
-  return clip(clip(poly, p => p[0] >= min, min), p => p[0] <= max, max);
-}
-
-/** Flat polygon (in meters) placed on the frame front. */
-function polygon(g: T.Object3D, points: Point[], m: string, y: number, z: number) {
-  if (points.length < 3) return;
-  const mesh = new T.Mesh(new T.ShapeGeometry(new T.Shape(points.map(([x, py]) => new T.Vector2(x, py)))), materials[m]);
-  mesh.position.set(0, y, z);
-  g.add(mesh);
-}
-
-/** Wooden frame with a mat; the Botafogo frame holds a striped black-and-white jersey. */
+/** Frames: bronze diploma on a dark mat, black screen-style photo-frame, black frame with a striped jersey. */
 export const frame: Builder = ({g, id, b, w, h, d}) => {
-  const botafogo = id === 'botafogo-frame';
-  b(w, h, d, 0, h / 2, 0, 'wood');
-  b(w * 0.95, h * 0.95, 0.008, 0, h / 2, d / 2 + 0.001, 'black');
-  b(w * 0.88, h * 0.88, 0.012, 0, h / 2, d / 2 + 0.005, botafogo ? 'paper' : 'white');
-  if (!botafogo) {
+  const outer = id === 'diploma' ? 'bronze' : 'black';
+  b(w, h, d, 0, h / 2, 0, outer);
+  if (id === 'diploma') {
+    b(w * 0.94, h * 0.92, 0.008, 0, h / 2, d / 2 + 0.001, 'black');
     // Named so a click can zoom straight onto the framed picture.
-    label(g, id === 'diploma' ? 'INATEL' : 'ABOUT', w * 0.82, h * 0.77, h / 2, d / 2 + 0.018).name = 'screen';
-    if (id === 'diploma') {
-      ball(g, 0.02, w * 0.3, h * 0.2, d / 2 + 0.024, 'gold', 1, 1, 0.3);
-      b(0.012, 0.03, 0.004, w * 0.3 - 0.007, h * 0.2 - 0.025, d / 2 + 0.022, 'red');
-      b(0.012, 0.03, 0.004, w * 0.3 + 0.007, h * 0.2 - 0.025, d / 2 + 0.022, 'red');
-    }
+    label(g, 'INATEL', w * 0.78, h * 0.73, h / 2, d / 2 + 0.01, '#3a2f1c', {bg: '#e9dcb9', lines: ['#a8966a', '#b7a77d']}).name = 'screen';
+    ball(g, 0.02, w * 0.3, h * 0.2, d / 2 + 0.016, 'gold', 1, 1, 0.3);
+    b(0.012, 0.03, 0.004, w * 0.3 - 0.007, h * 0.2 - 0.025, d / 2 + 0.014, 'red');
+    b(0.012, 0.03, 0.004, w * 0.3 + 0.007, h * 0.2 - 0.025, d / 2 + 0.014, 'red');
     return;
   }
-  // Jersey (no crest: usage rights are still unchecked): black shirt with sleeves, seven torso stripes clipped to its outline.
-  const jw = w * 0.74;
-  const jh = h * 0.72;
-  const shape: Point[] = [[-0.3, -0.5], [0.3, -0.5], [0.3, 0.12], [0.5, 0.02], [0.5, 0.22], [0.3, 0.42], [0.12, 0.5], [0, 0.4], [-0.12, 0.5], [-0.3, 0.42], [-0.5, 0.22], [-0.5, 0.02], [-0.3, 0.12]];
-  const outline = shape.map(([x, y]): Point => [x * jw, y * jh]);
-  const cy = h / 2;
-  polygon(g, outline, 'black', cy, d / 2 + 0.012);
-  for (const i of [1, 3, 5]) {
-    const x0 = -0.3 + (0.6 / 7) * i;
-    polygon(g, clipX(outline, x0 * jw, (x0 + 0.6 / 7) * jw), 'white', cy, d / 2 + 0.0135);
+  if (id !== 'botafogo-frame') {
+    b(w * 0.96, h * 0.94, 0.008, 0, h / 2, d / 2 + 0.001, 'graphite');
+    label(g, 'ABOUT', w * 0.9, h * 0.84, h / 2, d / 2 + 0.008).name = 'screen';
+    return;
   }
+  b(w * 0.95, h * 0.95, 0.008, 0, h / 2, d / 2 + 0.001, 'white');
+  const art = new T.Mesh(new T.PlaneGeometry(w * 0.93, h * 0.93), new T.MeshStandardMaterial({map: jerseyTexture(), roughness: 0.85}));
+  art.position.set(0, h / 2, d / 2 + 0.006);
+  art.receiveShadow = true;
+  g.add(art);
 };
 
 export const lightSwitch: Builder = ({b, w, h, d}) => {
@@ -159,39 +149,41 @@ export const lightSwitch: Builder = ({b, w, h, d}) => {
   b(w * 0.45, h * 0.48, d, 0, h / 2, d * 0.55, 'graphite');
 };
 
-/** Retro mantel clock: wooden case, brass bezel, white face with hour ticks and hands set to 10:10, on a small foot. */
-export const clock: Builder = ({g, b, w, h, d}) => {
+/** Round dark desk clock: thin brass ring, black face, white ticks and hands set to 10:10, on two little legs. */
+export const clock: Builder = ({g, w, h, d}) => {
   const r = w * 0.48;
-  const cy = h / 2 + 0.008;
+  const cy = h / 2 + 0.012;
   const disc = (radius: number, depth: number, z: number, m: string) => (cyl(g, radius, radius, depth, 0, cy, z, m).rotation.x = Math.PI / 2);
-  b(w * 0.7, 0.016, d * 0.9, 0, 0.008, 0, 'wood');
-  disc(r, d * 0.85, -d * 0.05, 'wood');
-  disc(r * 0.93, 0.012, d * 0.37, 'gold');
-  disc(r * 0.8, 0.008, d * 0.4, 'white');
+  disc(r, d * 0.8, -d * 0.1, 'gold');
+  disc(r * 0.92, d * 0.2, d * 0.31, 'black');
   for (let i = 0; i < 12; i++) {
     const t = (i / 12) * Math.PI * 2;
     const len = i % 3 === 0 ? 0.014 : 0.008;
-    b(0.004, len, 0.003, Math.sin(t) * r * 0.66, cy + Math.cos(t) * r * 0.66, d * 0.42, 'black').rotation.z = -t;
+    box(g, 0.004, len, 0.003, Math.sin(t) * r * 0.74, cy + Math.cos(t) * r * 0.74, d * 0.42, 'white').rotation.z = -t;
   }
-  for (const [len, turns, wid] of [[r * 0.45, 10.17 / 12, 0.006], [r * 0.65, 10 / 60, 0.004]]) {
+  for (const [len, turns, wid] of [[r * 0.45, 10.17 / 12, 0.006], [r * 0.7, 10 / 60, 0.004]]) {
     const hand = new T.Group();
     hand.position.set(0, cy, d * 0.435);
     hand.rotation.z = -turns * Math.PI * 2;
-    box(hand, wid, len, 0.003, 0, len / 2, 0, 'black');
+    box(hand, wid, len, 0.003, 0, len / 2, 0, 'white');
     g.add(hand);
   }
   ball(g, 0.007, 0, cy, d * 0.45, 'gold');
+  for (const s of [-1, 1]) cyl(g, 0.004, 0.004, 0.032, s * r * 0.55, 0.014, 0, 'gold').rotation.z = s * 0.45;
 };
 
-/** Hourglass: wooden plates joined by three brass posts, two glass cones with amber sand and a thin stream. */
+/** Hourglass: bronze plates joined by three posts, two glass cones with amber sand and a thin stream. */
 export const hourglass: Builder = ({g, h}) => {
   const plate = 0.018;
   const half = (h - plate * 2) / 2;
   const mid = h / 2;
-  for (const y of [plate / 2, h - plate / 2]) cyl(g, 0.06, 0.06, plate, 0, y, 0, 'wood');
+  for (const y of [plate / 2, h - plate / 2]) {
+    cyl(g, 0.06, 0.06, plate, 0, y, 0, 'wood');
+    cyl(g, 0.064, 0.064, 0.006, 0, y + (y < mid ? -0.006 : 0.006), 0, 'bronze');
+  }
   for (let i = 0; i < 3; i++) {
     const t = (i / 3) * Math.PI * 2 + 0.5;
-    cyl(g, 0.004, 0.004, h - plate, Math.sin(t) * 0.048, h / 2, Math.cos(t) * 0.048, 'gold');
+    cyl(g, 0.004, 0.004, h - plate, Math.sin(t) * 0.048, h / 2, Math.cos(t) * 0.048, 'bronze');
   }
   cyl(g, 0.006, 0.026, half * 0.5, 0, plate + half * 0.25, 0, 'sand');
   cyl(g, 0.02, 0.006, half * 0.4, 0, mid + half * 0.2, 0, 'sand');
@@ -200,22 +192,28 @@ export const hourglass: Builder = ({g, h}) => {
   cyl(g, 0.04, 0.008, half, 0, mid + half / 2, 0, 'glass');
 };
 
-/** Steampunk time machine: brass drum with a gear ring around a glowing purple core, on a dark base with a little chimney. */
+/** Steampunk portal: bronze ring with glowing yellow cubes around a purple core, pipe legs, on a dark plate. */
 export const timeDevice: Builder = ({g, b, w, d}) => {
-  const cy = 0.03 + 0.105 + 0.005;
-  b(w, 0.03, d, 0, 0.015, 0, 'graphite');
-  cyl(g, 0.105, 0.105, d * 0.6, 0, cy, 0, 'gold').rotation.x = Math.PI / 2;
-  const ring = new T.Mesh(new T.TorusGeometry(0.098, 0.011, 6, 16), materials.metal);
-  ring.position.set(0, cy, d * 0.3);
+  const cy = 0.05 + 0.1;
+  b(w, 0.02, d, 0, 0.01, 0, 'black');
+  b(w * 0.85, 0.02, d * 0.85, 0, 0.03, 0, 'graphite');
+  cyl(g, 0.1, 0.1, d * 0.5, 0, cy, 0, 'bronze').rotation.x = Math.PI / 2;
+  const ring = new T.Mesh(new T.TorusGeometry(0.094, 0.012, 6, 18), materials.bronze);
+  ring.position.set(0, cy, d * 0.25);
   g.add(ring);
-  for (let i = 0; i < 12; i++) {
-    const t = (i / 12) * Math.PI * 2;
-    b(0.024, 0.024, 0.03, Math.sin(t) * 0.118, cy + Math.cos(t) * 0.118, 0, 'gold').rotation.z = -t;
+  for (let i = 0; i < 8; i++) {
+    const t = (i / 8) * Math.PI * 2;
+    b(0.026, 0.026, 0.026, Math.sin(t) * 0.118, cy + Math.cos(t) * 0.118, 0, 'bulbWarm').rotation.z = -t + 0.3;
   }
-  const core = new T.Mesh(new T.CylinderGeometry(0.062, 0.062, 0.02, 14), rgb);
+  const core = new T.Mesh(new T.CylinderGeometry(0.075, 0.075, 0.02, 16), rgb);
   core.rotation.x = Math.PI / 2;
-  core.position.set(0, cy, d * 0.3 + 0.003);
+  core.position.set(0, cy, d * 0.25 + 0.003);
   g.add(core);
-  cyl(g, 0.022, 0.026, 0.045, 0, cy + 0.125, 0, 'metal');
-  for (const x of [-w * 0.44, w * 0.44]) for (const z of [-d * 0.4, d * 0.4]) ball(g, 0.012, x, 0.034, z, 'gold');
+  const swirl = new T.Mesh(new T.TorusGeometry(0.038, 0.006, 5, 14), materials.lavender);
+  swirl.position.set(0, cy, d * 0.25 + 0.015);
+  g.add(swirl);
+  for (const s of [-1, 1]) {
+    cyl(g, 0.014, 0.014, 0.09, s * 0.085, 0.085, -0.02, 'bronze').rotation.z = s * 0.35;
+    ball(g, 0.02, s * 0.1, 0.06, -0.02, 'metal');
+  }
 };

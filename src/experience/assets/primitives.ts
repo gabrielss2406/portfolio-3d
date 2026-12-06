@@ -33,18 +33,19 @@ export function ball(g: T.Object3D, r: number, x: number, y: number, z: number, 
 }
 
 /** Flat canvas "screen" with fake code lines; used for monitors, frames and the laptop. */
-export function label(g: T.Object3D, text: string, w: number, h: number, y: number, z: number, color = '#b9a6ff'): T.Mesh {
+export function label(g: T.Object3D, text: string, w: number, h: number, y: number, z: number, color = '#b9a6ff', style: {bg?: string; lines?: [string, string]} = {}): T.Mesh {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#151322';
+  ctx.fillStyle = style.bg ?? '#151322';
   ctx.fillRect(0, 0, 512, 256);
   ctx.fillStyle = color;
   ctx.font = 'bold 29px monospace';
   ctx.fillText(text, 22, 48);
   for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = i % 2 ? '#6347a5' : '#65b59e';
+    const [even, odd] = style.lines ?? ['#65b59e', '#6347a5'];
+    ctx.fillStyle = i % 2 ? odd : even;
     ctx.fillRect(24, 75 + i * 24, 70 + ((i * 67) % 300), 5);
   }
   const texture = new T.CanvasTexture(canvas);
