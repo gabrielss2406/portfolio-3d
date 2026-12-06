@@ -24,7 +24,7 @@ export type PanelAction = ContentAction | ServerAction;
 export type AmbientAction = 'lighting.rgbControls' | 'audio.controls' | 'environment.controls';
 
 /** Holiday decoration themes. */
-export type Theme = 'natal' | 'carnaval' | 'pascoa' | 'aniversario' | 'halloween';
+export type Theme = 'natal' | 'carnaval' | 'pascoa' | 'aniversario' | 'halloween' | 'junina' | 'reveillon' | 'programador';
 
 /** 'auto' picks the theme by date (7 days either side of the holiday), 'off' shows none, or a theme is forced. */
 export type SeasonSetting = 'auto' | 'off' | Theme;

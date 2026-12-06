@@ -7,9 +7,12 @@ import {carnaval} from './themes/carnaval';
 import {halloween} from './themes/halloween';
 import {natal} from './themes/natal';
 import {pascoa} from './themes/pascoa';
+import {junina} from './themes/junina';
+import {programador} from './themes/programador';
+import {reveillon} from './themes/reveillon';
 import type {Decor} from './themes/parts';
 
-const BUILDERS: Record<Theme, () => Decor> = {natal, carnaval, pascoa, aniversario, halloween};
+const BUILDERS: Record<Theme, () => Decor> = {natal, carnaval, pascoa, aniversario, halloween, junina, reveillon, programador};
 
 /** Decoration for the active holiday theme (see `domain/ambient.ts` for when each one is on). Only one theme at a time. */
 export class Seasonal {
@@ -29,7 +32,7 @@ export class Seasonal {
     if (!theme) return;
     this.animate = !prefersReducedMotion();
     this.decor = BUILDERS[theme]();
-    this.group.add(this.decor.group);
+    this.group.add(this.decor.group, ...(this.decor.lights ?? []));
   }
 
   /** Per-frame animation (lights twinkling, balloons bobbing); static with reduced motion. */

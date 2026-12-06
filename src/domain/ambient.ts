@@ -51,12 +51,16 @@ export const formatHour = (hour: number): string => {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 };
 
+/** Order matters on a tie: the first theme wins when two holidays are equally close (the birthday beats Festa Junina, Natal beats Réveillon on 28/12). */
 export const THEMES: {id: Theme; label: string}[] = [
+  {id: 'aniversario', label: 'Aniversário'},
   {id: 'natal', label: 'Natal'},
+  {id: 'reveillon', label: 'Réveillon'},
   {id: 'carnaval', label: 'Carnaval'},
   {id: 'pascoa', label: 'Páscoa'},
-  {id: 'aniversario', label: 'Aniversário'},
+  {id: 'junina', label: 'Festa Junina'},
   {id: 'halloween', label: 'Halloween'},
+  {id: 'programador', label: 'Dia do Programador'},
 ];
 
 /** Decorations go up this many days before a holiday and stay this many days after it. */
@@ -91,6 +95,13 @@ function holiday(theme: Theme, year: number, birthday?: string): number | null {
       return dayNumber(year, 11, 25);
     case 'halloween':
       return dayNumber(year, 9, 31);
+    case 'reveillon':
+      return dayNumber(year, 11, 31);
+    case 'junina':
+      return dayNumber(year, 5, 24);
+    // The 256th day of the year: 13 September, or 12 September in leap years.
+    case 'programador':
+      return dayNumber(year, 0, 256);
     case 'pascoa': {
       const {month, day} = easterDate(year);
       return dayNumber(year, month, day);
@@ -102,7 +113,9 @@ function holiday(theme: Theme, year: number, birthday?: string): number | null {
     case 'aniversario': {
       const match = /^(\d{2})-(\d{2})$/.exec(birthday ?? '');
       const [month, day] = match ? [+match[1], +match[2]] : [0, 0];
-      return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? dayNumber(year, month - 1, day) : null;
+      // A real calendar day (29 February counts; 30 February and 31 April do not).
+      const probe = new Date(Date.UTC(2000, month - 1, day));
+      return month >= 1 && probe.getUTCMonth() === month - 1 && probe.getUTCDate() === day ? dayNumber(year, month - 1, day) : null;
     }
   }
 }

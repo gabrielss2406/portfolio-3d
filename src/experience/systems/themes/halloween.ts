@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {ballGeo, boxGeo, line, part, type Decor} from './parts';
+import {ballGeo, boxGeo, canvasPlane, glow, part, type Decor} from './parts';
 
 const FLOOR = 0.04;
 
@@ -22,44 +22,77 @@ function pumpkin(g: T.Object3D, x: number, z: number, r: number) {
   g.add(p);
 }
 
+/** A bat with swept-back wings that fold up and down; returns its animation. */
 function bat(g: T.Object3D, x: number, y: number, flip: number) {
   const b = new T.Group();
-  b.position.set(x, y, -2.1);
+  b.position.set(x, y, -2.08);
+  b.scale.setScalar(2.4);
   part(b, ballGeo(0.025), 'black', 0, 0, 0.01);
-  const wings: T.Mesh[] = [];
+  for (const side of [-1, 1]) part(b, boxGeo(0.012, 0.024, 0.006), 'black', side * 0.012, 0.03, 0.01);
+  const wings: T.Group[] = [];
   for (const side of [-1, 1]) {
-    const wing = part(b, boxGeo(0.11, 0.045, 0.006), 'black', side * 0.07, 0.005, 0.01);
-    wing.geometry.translate(side * 0.045, 0, 0);
-    wing.position.x = side * 0.02;
+    const wing = new T.Group();
+    wing.position.set(side * 0.018, 0.005, 0.01);
+    const inner = part(wing, boxGeo(0.07, 0.05, 0.006), 'black', side * 0.035, 0, 0);
+    inner.castShadow = false;
+    const outer = part(wing, boxGeo(0.07, 0.03, 0.006), 'black', side * 0.1, -0.012, 0);
+    outer.rotation.z = side * -0.25;
+    outer.castShadow = false;
+    b.add(wing);
     wings.push(wing);
-    part(b, boxGeo(0.012, 0.02, 0.006), 'black', side * 0.012, 0.03, 0.01);
   }
   g.add(b);
-  return (t: number) => wings.forEach((wing, i) => (wing.rotation.z = (i ? -1 : 1) * Math.sin(t * 6 + flip) * 0.35));
+  return (t: number) => wings.forEach((wing, i) => (wing.rotation.z = (i ? -1 : 1) * Math.sin(t * 6 + flip) * 0.45));
 }
 
-/** Halloween: pumpkins with glowing faces, a cobweb in the back corner, bats on the wall and a ghost floating by the rack. */
+/** A quarter cobweb (radial threads and sagging arcs) drawn on a transparent card, anchored at the top-left corner of the picture. */
+function web() {
+  return canvasPlane(1, 1, 512, (ctx, w, h) => {
+    ctx.strokeStyle = 'rgba(245, 245, 250, 0.95)';
+    ctx.lineWidth = 3;
+    const spokes = 6;
+    const reach = w * 0.98;
+    ctx.beginPath();
+    for (let i = 0; i < spokes; i++) {
+      const a = (i / (spokes - 1)) * (Math.PI / 2);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * reach, Math.sin(a) * reach);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 2.2;
+    for (const f of [0.2, 0.38, 0.58, 0.8, 0.98]) {
+      ctx.beginPath();
+      for (let i = 0; i < spokes; i++) {
+        const a = (i / (spokes - 1)) * (Math.PI / 2);
+        const x = Math.cos(a) * reach * f;
+        const y = Math.sin(a) * reach * f;
+        if (!i) ctx.moveTo(x, y);
+        else {
+          const mid = ((i - 0.5) / (spokes - 1)) * (Math.PI / 2);
+          ctx.quadraticCurveTo(Math.cos(mid) * reach * f * 0.86, Math.sin(mid) * reach * f * 0.86, x, y);
+        }
+      }
+      ctx.stroke();
+    }
+    void h;
+  });
+}
+
+/** Halloween: glowing pumpkins, a visible cobweb in the back corner, big bats on the wall and a ghost floating by the rack, lit orange and green. */
 export function halloween(): Decor {
   const group = new T.Group();
 
-  pumpkin(group, -2.3, 0.45, 0.16);
-  pumpkin(group, -2.0, 0.8, 0.1);
-  pumpkin(group, 2.35, 0.35, 0.13);
+  pumpkin(group, -2.3, 0.45, 0.2);
+  pumpkin(group, -1.95, 0.85, 0.12);
+  pumpkin(group, 2.35, 0.35, 0.15);
 
-  // cobweb in the back-left corner above the shelf: threads from the corner and rings across them
-  const corner = new T.Vector3(-2.64, 2.72, -2.12);
-  const threads = [0, 1, 2, 3, 4].map(i => {
-    const a = (i / 4) * (Math.PI / 2);
-    return new T.Vector3(corner.x + Math.cos(a) * 0.5, corner.y - Math.sin(a) * 0.5, corner.z);
-  });
-  threads.forEach(end => line(group, corner, end, 'paper', 0.004));
-  [0.45, 0.7, 0.95].forEach(f => {
-    for (let i = 0; i < threads.length - 1; i++) {
-      line(group, corner.clone().lerp(threads[i], f), corner.clone().lerp(threads[i + 1], f), 'paper', 0.003);
-    }
-  });
+  // cobweb in the back-left corner above the shelf: the picture's top-left is the corner
+  const cobweb = web();
+  cobweb.scale.set(1.2, 1.2, 1);
+  cobweb.position.set(-2.64 + 0.6, 2.8 - 0.6, -2.09);
+  group.add(cobweb);
 
-  const flap = [bat(group, 0.45, 2.45, 0), bat(group, 0.95, 2.58, 1.3), bat(group, 1.3, 2.38, 2.6), bat(group, -0.85, 2.6, 3.9)];
+  const flap = [bat(group, 0.45, 2.4, 0), bat(group, 1.0, 2.55, 1.3), bat(group, 1.4, 2.35, 2.6), bat(group, -0.85, 2.58, 3.9)];
 
   const ghost = new T.Group();
   ghost.position.set(2.25, 1.25, -0.95);
@@ -74,11 +107,17 @@ export function halloween(): Decor {
   ghost.rotation.y = -0.55;
   group.add(ghost);
 
+  const orange = glow(0xff7a1c, 2.2, 2.8, -2.25, 0.4, 0.55);
+  const green = glow(0x7dffb0, 1.2, 1.9, 2.2, 1.3, -0.8);
+
   return {
     group,
+    lights: [orange, green],
     update: t => {
       flap.forEach(f => f(t));
       ghost.position.y = 1.25 + Math.sin(t * 1.2) * 0.05;
+      orange.intensity = 2.0 + Math.sin(t * 9) * 0.25 + Math.sin(t * 5.3) * 0.2;
+      green.intensity = 1.1 + Math.sin(t * 1.2) * 0.3;
     },
   };
 }

@@ -48,6 +48,8 @@ export class OfficeEngine {
   private frame = 0;
   private disposed = false;
   private paused = false;
+  private season: SceneSettings['season'] = 'auto';
+  private nextThemeCheck = 0;
 
   constructor(
     private readonly host: HTMLElement,
@@ -90,6 +92,7 @@ export class OfficeEngine {
     setRgbLevel(s.rgbLevel);
     this.rain.setActive(s.rain);
     this.lighting.rainy = s.rain;
+    this.season = s.season;
     this.seasonal.set(resolveTheme(s.season, new Date(), profile.birthday));
     this.setWindow(s.window);
   }
@@ -229,6 +232,11 @@ export class OfficeEngine {
     this.rain.update();
     this.seasonal.update(performance.now() / 1000);
     this.garden.update(performance.now());
+    // A tab left open past midnight (or past the edge of a holiday window) switches to the right decoration without a reload.
+    if (performance.now() > this.nextThemeCheck) {
+      this.nextThemeCheck = performance.now() + 60_000;
+      this.seasonal.set(resolveTheme(this.season, new Date(), profile.birthday));
+    }
     this.cameraCtl.update();
     const camera = this.cameraCtl.active;
     camera.updateMatrixWorld();

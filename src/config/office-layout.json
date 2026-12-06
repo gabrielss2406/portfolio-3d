@@ -185,6 +185,11 @@
       "roughness": 0.85,
       "metalness": 0
     },
+    "silver": {
+      "color": "#CFD2DC",
+      "roughness": 0.3,
+      "metalness": 0.8
+    },
     "shelfLed": {
       "color": "#FFB866",
       "emissive": "#FF9A3C",
