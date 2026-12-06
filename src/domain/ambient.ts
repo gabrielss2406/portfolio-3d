@@ -30,14 +30,14 @@ export const DEFAULT_SETTINGS: SceneSettings = {
   window: true,
 };
 
-export type Scene = {id: string; label: string; settings: Partial<SceneSettings>};
+export type Scene = {id: string; label: string; hint: string; settings: Partial<SceneSettings>};
 
 /** One-click moods: each applies on top of the current settings. */
 export const SCENES: Scene[] = [
-  {id: 'day', label: 'Dia', settings: {hour: HOUR_DAY, window: true, main: true, mainLevel: 0.45, warmth: 0.5, desk: false, rgbLevel: 0.6}},
-  {id: 'night', label: 'Noite', settings: {hour: HOUR_NIGHT, window: true, main: true, mainLevel: 1, warmth: 0, desk: true, deskLevel: 1, rgbLevel: 1}},
-  {id: 'focus', label: 'Foco', settings: {window: false, main: false, desk: true, deskLevel: 1, rgbLevel: 0.25, rain: false}},
-  {id: 'cinema', label: 'Cinema', settings: {hour: HOUR_NIGHT, window: false, main: false, desk: false, rgbLevel: 1}},
+  {id: 'day', label: 'Dia', hint: 'Janela aberta, luz suave', settings: {hour: HOUR_DAY, window: true, main: true, mainLevel: 0.45, warmth: 0.5, desk: false, rgbLevel: 0.6}},
+  {id: 'night', label: 'Noite', hint: 'Luminária e RGB acesos', settings: {hour: HOUR_NIGHT, window: true, main: true, mainLevel: 1, warmth: 0, desk: true, deskLevel: 1, rgbLevel: 1}},
+  {id: 'focus', label: 'Foco', hint: 'Só a luminária', settings: {window: false, main: false, desk: true, deskLevel: 1, rgbLevel: 0.25, rain: false}},
+  {id: 'cinema', label: 'Cinema', hint: 'Luzes apagadas, só o RGB', settings: {hour: HOUR_NIGHT, window: false, main: false, desk: false, rgbLevel: 1}},
 ];
 
 export const isDay = (hour: number | null): boolean => {

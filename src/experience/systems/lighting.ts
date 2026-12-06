@@ -8,6 +8,7 @@ const WARM_LIGHT = new T.Color(0xffd5a1);
 const COOL_LIGHT = new T.Color(0xcfe0ff);
 const NIGHT_SKY = new T.Color(0x17172e);
 const DAY_SKY = new T.Color(0xd9806e);
+const OVERCAST = new T.Color(0x56607a);
 
 /** Room lights plus the day/night cycle that drives sun, ambient and the window sky. */
 export class Lighting {
@@ -19,6 +20,8 @@ export class Lighting {
   private hour: number | null = null;
   /** 1 = window open (outside light fully in), 0 = closed; eases between the two. */
   private outside = 1;
+  /** Rain turns the sky outside the window a flat grey-blue. */
+  rainy = false;
 
   constructor(scene: T.Scene) {
     this.main.position.set(0, 2.72, 0.3);
@@ -70,6 +73,6 @@ export class Lighting {
     this.sun.position.set(Math.cos(angle) * 6, 1.5 + Math.sin(angle) * 5, 2);
     this.sun.intensity = (0.25 + day * 1.6) * this.outside;
     this.ambient.intensity = 0.6 + day * this.outside;
-    if (sky) (sky.material as T.MeshBasicMaterial).color.copy(NIGHT_SKY).lerp(DAY_SKY, day);
+    if (sky) (sky.material as T.MeshBasicMaterial).color.copy(NIGHT_SKY).lerp(DAY_SKY, day).lerp(OVERCAST, this.rainy ? 0.6 : 0);
   }
 }

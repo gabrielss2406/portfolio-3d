@@ -1,5 +1,6 @@
 import type {SceneSettings} from '../../domain/types';
 import {percent, Slider} from './Slider';
+import {Switch} from './Switch';
 
 type Props = {
   settings: SceneSettings;
@@ -7,25 +8,15 @@ type Props = {
   toggle: (key: 'main' | 'desk') => void;
 };
 
-/** Main light, desk lamp and the RGB strip: on/off, brightness, colour temperature. */
-export function LightSection({settings: s, set, toggle}: Props) {
+/** Main light and desk lamp: on/off and brightness. The RGB strip has its own control (click it in the room). */
+export function LightSection({settings: s, toggle, set}: Props) {
   return (
     <>
-      <label className="field">
-        <input type="checkbox" checked={s.main} onChange={() => toggle('main')} /> Luz principal
-      </label>
+      <Switch label="Luz principal" checked={s.main} onChange={() => toggle('main')} />
       <Slider label="Brilho" value={s.mainLevel} display={percent(s.mainLevel)} disabled={!s.main} onChange={v => set({mainLevel: v})} />
-      <Slider label="Temperatura" value={s.warmth} display={s.warmth < 0.34 ? 'quente' : s.warmth < 0.67 ? 'neutra' : 'fria'} disabled={!s.main} onChange={v => set({warmth: v})} />
-
-      <label className="field">
-        <input type="checkbox" checked={s.desk} onChange={() => toggle('desk')} /> Luminária
-      </label>
+      <Switch label="Luminária" checked={s.desk} onChange={() => toggle('desk')} />
       <Slider label="Brilho" value={s.deskLevel} display={percent(s.deskLevel)} disabled={!s.desk} onChange={v => set({deskLevel: v})} />
-
-      <label className="field">
-        Cor RGB <input type="color" value={s.rgb} onChange={e => set({rgb: e.target.value})} />
-      </label>
-      <Slider label="Brilho" value={s.rgbLevel} display={percent(s.rgbLevel)} onChange={v => set({rgbLevel: v})} />
+      <p className="note">A cor da fita de LED muda clicando nela no escritório.</p>
     </>
   );
 }

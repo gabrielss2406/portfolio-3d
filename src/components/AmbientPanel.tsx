@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState, type KeyboardEvent} from 'react';
 import type {AmbientSection} from '../domain/ambient';
 import {LightSection} from '../features/settings/LightSection';
 import {ScenesSection} from '../features/settings/ScenesSection';
@@ -12,7 +12,7 @@ import {CloseIcon} from './icons';
 
 type Props = {
   open: boolean;
-  /** Section the panel was opened on (from an object in the room); scrolled into view. */
+  /** Section the panel was opened on (from an object in the room); its tab is selected. */
   section?: AmbientSection;
   onOpenChange: (open: boolean) => void;
   /** Opens the full panel (undefined) or a single section. */
@@ -22,23 +22,38 @@ type Props = {
   onOverview: () => void;
 };
 
-const TITLES: Record<AmbientSection, string> = {scenes: 'Cenas', light: 'Luz', time: 'Janela, horário e clima', sound: 'Som', rgb: 'Luz RGB'};
+type Tab = Exclude<AmbientSection, 'rgb'>;
+const TABS: {id: Tab; label: string}[] = [
+  {id: 'scenes', label: 'Cenas'},
+  {id: 'light', label: 'Luz'},
+  {id: 'time', label: 'Tempo'},
+  {id: 'sound', label: 'Som'},
+];
 
-/** Compact, always-reachable control panel for the room's light, window, time, weather and sound. */
+/** Compact, always-reachable control panel for the room's scenes, light, time/weather and sound, one tab at a time. */
 export function AmbientPanel({open, section, onOpenChange, onSection, office, audio, onOverview}: Props) {
-  const body = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState<Tab>('scenes');
+  const tabs = useRef<HTMLDivElement>(null);
   const {settings, set, toggle} = office;
-  // The speaker and the RGB strip open only their own control; "Ambiente" opens everything.
+  // The speaker and the RGB strip open only their own control; "Ambiente" opens the tabbed panel.
   const speaker = open && section === 'sound';
   const rgb = open && section === 'rgb';
   const full = open && !speaker && !rgb;
 
   useEffect(() => {
-    if (!open || !section) return;
-    const el = body.current?.querySelector<HTMLElement>(`[data-section="${section}"]`);
-    el?.scrollIntoView({block: 'start'});
-    el?.querySelector<HTMLElement>('input, button')?.focus({preventScroll: true});
+    if (!open || !section || section === 'rgb') return;
+    setTab(section);
+    tabs.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus({preventScroll: true});
   }, [open, section]);
+
+  const onKeys = (e: KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = TABS[(TABS.findIndex(t => t.id === tab) + step + TABS.length) % TABS.length].id;
+    setTab(next);
+    requestAnimationFrame(() => tabs.current?.querySelector<HTMLElement>(`#ambient-tab-${next}`)?.focus());
+  };
 
   return (
     <div className="ambient">
@@ -52,27 +67,22 @@ export function AmbientPanel({open, section, onOpenChange, onSection, office, au
               <CloseIcon />
             </button>
           </div>
-          <div className="ambient-body" ref={body}>
-            <section data-section="scenes">
-              <h3>{TITLES.scenes}</h3>
-              <ScenesSection onScene={office.scene} />
-            </section>
-            <section data-section="light">
-              <h3>{TITLES.light}</h3>
-              <LightSection settings={settings} set={set} toggle={toggle} />
-            </section>
-            <section data-section="time">
-              <h3>{TITLES.time}</h3>
-              <TimeSection settings={settings} set={set} toggle={toggle} />
-            </section>
-            <section data-section="sound">
-              <h3>{TITLES.sound}</h3>
-              <SoundSection audio={audio} />
-            </section>
-            <button className="btn reset" onClick={office.reset}>
-              Restaurar padrão
-            </button>
+          <div className="ambient-tabs" role="tablist" aria-label="Seções do ambiente" ref={tabs} onKeyDown={onKeys}>
+            {TABS.map(t => (
+              <button key={t.id} id={`ambient-tab-${t.id}`} role="tab" aria-selected={tab === t.id} aria-controls="ambient-tabpanel" tabIndex={tab === t.id ? 0 : -1} onClick={() => setTab(t.id)}>
+                {t.label}
+              </button>
+            ))}
           </div>
+          <div className="ambient-body" id="ambient-tabpanel" role="tabpanel" aria-labelledby={`ambient-tab-${tab}`}>
+            {tab === 'scenes' && <ScenesSection onScene={office.scene} />}
+            {tab === 'light' && <LightSection settings={settings} set={set} toggle={toggle} />}
+            {tab === 'time' && <TimeSection settings={settings} set={set} toggle={toggle} />}
+            {tab === 'sound' && <SoundSection audio={audio} />}
+          </div>
+          <button className="ambient-reset" onClick={office.reset}>
+            Restaurar padrão
+          </button>
         </section>
       )}
       <div className="ambient-row">

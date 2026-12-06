@@ -85,6 +85,7 @@ export class OfficeEngine {
     setRgbColor(s.rgb);
     setRgbLevel(s.rgbLevel);
     this.rain.setActive(s.rain);
+    this.lighting.rainy = s.rain;
     this.seasonal.set(resolveTheme(s.season, new Date(), profile.birthday));
     this.setWindow(s.window);
   }
