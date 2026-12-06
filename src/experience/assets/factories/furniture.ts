@@ -17,8 +17,19 @@ export const shelf: Builder = ({g, b, w, h, d}) => {
   view.name = 'screen-shelf';
   g.add(view);
   for (const x of [-w / 2 + 0.025, w / 2 - 0.025]) b(0.05, h, d, x, h / 2);
-  b(w, h, 0.035, 0, h / 2, -d / 2 + 0.02);
-  for (const y of [0.04, 0.47, 0.89, 1.31, 1.73, 2.12]) b(w, 0.05, d, 0, y, 0, 'wood');
+  b(w, h, 0.035, 0, h / 2, -d / 2 + 0.02, 'graphite');
+  // Board tops sit exactly at the child heights in the layout (0.50, 0.92, 1.34, 1.76, 2.15).
+  for (const y of [0.475, 0.895, 1.315, 1.735, 2.125]) b(w, 0.05, d, 0, y, 0, 'wood');
+  b(w, 0.05, d, 0, 0.04, 0, 'graphite');
+  // Warm LED strip under the upper boards, at the front edge.
+  for (const y of [0.895, 1.315, 1.735, 2.125]) b(w - 0.1, 0.012, 0.014, 0, y - 0.031, d / 2 - 0.035, 'shelfLed');
+  // Closed lower cabinet: three doors with a slim handle each.
+  const doorW = (w - 0.1 - 0.03) / 3;
+  for (let i = 0; i < 3; i++) {
+    const x = (i - 1) * (doorW + 0.015);
+    b(doorW, 0.37, 0.02, x, 0.265, d / 2 - 0.01, 'graphite');
+    b(0.012, 0.09, 0.016, x + (i === 2 ? -1 : 1) * (doorW / 2 - 0.03), 0.3, d / 2 + 0.008, 'metal');
+  }
 };
 
 export const chair: Builder = ({g, b, w, d}) => {

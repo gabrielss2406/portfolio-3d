@@ -119,6 +119,22 @@ export const zzPlant: Builder = ({g}) => {
   }
 };
 
+/** shelf-ivy: three vines hanging down the side of the shelf, pointed leaves drooping along each stem. */
+export const ivy: Builder = ({g, h}) => {
+  const random = lcg(17);
+  for (let s = 0; s < 3; s++) {
+    const length = h * (0.7 + s * 0.15);
+    const top = h - length;
+    const sway = (t: number) => Math.sin(t * 5 + s * 2) * 0.025;
+    cyl(g, 0.004, 0.004, length, sway(0.5), top + length / 2, s * 0.03, 'leafDark');
+    for (let i = 0; i < 20; i++) {
+      const t = i / 19;
+      const size = 0.075 + random() * 0.03;
+      leaf(g, sway(t), h - t * length, s * 0.03, size, size * 0.85, -0.7, random() * Math.PI * 2, GREENS[(i + s) % 3]);
+    }
+  }
+};
+
 /** plant-rack: a peperomia: a tight cushion of round, cupped leaves in layers, in a small lavender pot. */
 export const peperomia: Builder = ({g}) => {
   const potH = 0.09;
