@@ -85,7 +85,8 @@ export default function Office() {
 
   function closePanel() {
     setPanel('');
-    engineRef.current?.home();
+    // Opened from a seat without moving the camera: closing leaves it there too.
+    if (!screen.inPlace) engineRef.current?.home();
   }
 
   /** A solo control (sound, RGB) has the camera zoomed onto its object: leaving it brings the camera back. */
@@ -219,6 +220,8 @@ export default function Office() {
             terminal={terminal}
             hold={screen.focused && !screen.arrived}
             zoomed={screen.focused}
+            fromSeat={screen.inPlace}
+            onReader={open => engineRef.current?.setPaused(open)}
           />
         ))}
       {toast && (

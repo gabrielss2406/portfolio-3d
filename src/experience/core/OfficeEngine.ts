@@ -45,6 +45,7 @@ export class OfficeEngine {
   private windowOpen = true;
   private frame = 0;
   private disposed = false;
+  private paused = false;
 
   constructor(
     private readonly host: HTMLElement,
@@ -155,6 +156,11 @@ export class OfficeEngine {
     this.stage.layer = layer;
   }
 
+  /** True while the camera is in a seat (desk chair or sofa). */
+  get seated(): boolean {
+    return this.cameraCtl.isSeated;
+  }
+
   home() {
     this.turnChair(false);
     this.stage.release();
@@ -192,17 +198,24 @@ export class OfficeEngine {
     this.renderer.domElement.remove();
   }
 
+  /** Stops drawing the scene (it keeps its last frame) while a full-screen reader covers it, so the reader's own animations get the whole frame budget. */
+  setPaused(paused: boolean) {
+    this.paused = paused;
+  }
+
   private resize() {
     const w = this.host.clientWidth;
     const h = this.host.clientHeight;
     if (!w || !h) return;
     this.cameraCtl.resize(w, h);
     this.renderer.setSize(w, h);
+    if (this.paused) this.renderer.render(this.scene, this.cameraCtl.active);
   }
 
   private loop = () => {
     if (this.disposed) return;
     this.frame = requestAnimationFrame(this.loop);
+    if (this.paused) return;
     this.lighting.update(this.object('window')?.getObjectByName('sky') as T.Mesh | undefined);
     this.rain.update();
     this.seasonal.update(performance.now() / 1000);

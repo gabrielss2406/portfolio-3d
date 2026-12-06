@@ -1,5 +1,5 @@
 'use client';
-import {useState, type MouseEvent} from 'react';
+import {useLayoutEffect, useRef, useState, type MouseEvent} from 'react';
 import {profile} from '../../content/profile';
 import {ArrowIcon, CONTACT_ICONS, type ContactIconName} from '../../components/icons';
 
@@ -12,7 +12,6 @@ const entries = (): Entry[] => {
   if (profile.email) list.push({icon: 'mail', label: 'E-mail', text: profile.email, href: `mailto:${profile.email}`});
   if (profile.linkedin) list.push({icon: 'linkedin', label: 'LinkedIn', text: bare(profile.linkedin), href: profile.linkedin});
   if (profile.github) list.push({icon: 'github', label: 'GitHub', text: bare(profile.github), href: profile.github});
-  if (profile.website) list.push({icon: 'site', label: 'Site', text: bare(profile.website), href: profile.website});
   return list;
 };
 
@@ -47,6 +46,14 @@ export function Contact() {
   const [turned, setTurned] = useState(false);
   const [copied, setCopied] = useState(false);
   const list = entries();
+  const card = useRef<HTMLDivElement>(null);
+  // The reader card settles in from the size the desk card had on screen (filling the viewport), so the camera flight hands over to it.
+  useLayoutEffect(() => {
+    const el = card.current;
+    if (!el || !el.offsetWidth) return;
+    const onDesk = Math.min(0.94 * innerWidth, 0.94 * innerHeight * (7 / 4));
+    el.style.setProperty('--from-scale', String(Math.min(3, Math.max(1.1, onDesk / el.offsetWidth))));
+  }, []);
   if (!list.length) return <p className="soon">Contatos ainda não configurados.</p>;
 
   const copyEmail = async () => {
@@ -66,7 +73,7 @@ export function Contact() {
 
   return (
     <div className="contact">
-      <div className="bizcard" data-flipped={flipped || undefined} data-turn={turned ? (flipped ? 'back' : 'front') : undefined} onClick={flip}>
+      <div className="bizcard" ref={card} data-flipped={flipped || undefined} data-turn={turned ? (flipped ? 'back' : 'front') : undefined} onClick={flip}>
         <div className="bizcard-tilt">
           <div className="bizcard-inner">
             <div className="face face-front" inert={flipped}>

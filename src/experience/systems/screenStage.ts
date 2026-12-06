@@ -4,6 +4,8 @@ import {quadMatrix3d} from '../core/homography';
 
 const PULL_DISTANCE = 0.22;
 const GLOW_INTENSITY = 1.1;
+/** Paper and cards seen from above sit 0.35 m under their glow light, which would wash the print out. */
+const FLAT_GLOW_INTENSITY = 0.12;
 
 export type ScreenFocus = {center: T.Vector3; normal: T.Vector3; width: number; height: number};
 
@@ -44,7 +46,7 @@ export class ScreenStage {
     this.screen = {mesh, width: planeW, height: planeH};
     this.glow.color.set(opts.glow);
     this.glow.position.copy(center).addScaledVector(normal, 0.35);
-    gsap.to(this.glow, {intensity: GLOW_INTENSITY, duration: 0.8});
+    gsap.to(this.glow, {intensity: meshName === 'screen-top' ? FLAT_GLOW_INTENSITY : GLOW_INTENSITY, duration: 0.8});
     return {center, normal, width, height};
   }
 

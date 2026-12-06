@@ -10,7 +10,10 @@ type State = {key: string; found: boolean; aspect: number; arrived: boolean};
  * screen. `embedded` is true while that is in effect; false means the caller should use the centred fallback.
  */
 export function useScreenFocus(engineRef: RefObject<OfficeEngine | null>, panel: PanelAction | '', enabled: boolean) {
-  const target = enabled && panel ? screenTargetOf(panel) : null;
+  // Sitting in a chair, a flat object (the résumé, the contact card) is not flown to: its reader just opens where the camera is.
+  const flat = enabled && panel ? screenTargetOf(panel) : null;
+  const inPlace = !!flat && flat.mesh === 'screen-top' && !!engineRef.current?.seated;
+  const target = inPlace ? null : flat;
   const key = target ? `${target.assetId}/${target.mesh}` : '';
   const [state, setState] = useState<State>({key: '', found: false, aspect: 1, arrived: false});
 
@@ -35,5 +38,5 @@ export function useScreenFocus(engineRef: RefObject<OfficeEngine | null>, panel:
 
   // Until the effect has run for this key, assume the screen will embed so the fallback never flashes.
   const focused = !!target && (state.key !== key || state.found);
-  return {focused, embedded: focused && !!target?.embed, aspect: state.aspect, arrived: state.arrived && state.key === key};
+  return {focused, inPlace, embedded: focused && !!target?.embed, aspect: state.aspect, arrived: state.arrived && state.key === key};
 }

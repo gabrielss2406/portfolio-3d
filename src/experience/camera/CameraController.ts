@@ -25,6 +25,7 @@ export class CameraController {
   /** True once the fly-in has finished and the head can be turned. */
   private settled = false;
   private sitTween: gsap.core.Tween | undefined;
+  private zoomTween: gsap.core.Tween | undefined;
   private dragging = false;
   private baseYaw = 0;
   private basePitch = 0;
@@ -79,6 +80,10 @@ export class CameraController {
     if (this.seated) return this.flyOut(position, center, zoom, true);
     this.setScreenMode(true);
     return this.moveTo(center, zoom, position, overhead);
+  }
+
+  get isSeated(): boolean {
+    return this.seated;
   }
 
   /** The camera the scene is rendered and picked with: the seated perspective view, or the orthographic one. */
@@ -200,19 +205,31 @@ export class CameraController {
     c.maxAzimuthAngle = on ? Infinity : 0.15;
   }
 
+  private applyZoom(from: number, to: number, t: number) {
+    this.camera.zoom = from * Math.pow(to / from, t);
+    this.camera.updateProjectionMatrix();
+  }
+
   /** Resolves when the move finishes; never resolves if another move interrupts it. */
   private moveTo(target: T.Vector3, zoom: number, position: T.Vector3, overhead = false): Promise<void> {
     gsap.killTweensOf(this.camera.position);
     gsap.killTweensOf(this.controls.target);
     gsap.killTweensOf(this.camera);
+    this.zoomTween?.kill();
     // Looking straight down at a flat sheet: a slower, eased flight, so it visibly turns upright before the reader opens.
-    const duration = prefersReducedMotion() ? 0 : overhead ? 1.4 : 0.8;
+    const duration = prefersReducedMotion() ? 0 : overhead ? 1.5 : 0.8;
+    const from = this.camera.zoom;
+    const progress = {t: 0};
+    // Overhead: the orbit (azimuth/tilt) finishes early, while the object is still small, and the rest is a straight zoom-in;
+    // turning at 60x would make the card spin across the screen.
     const ease = overhead ? 'power2.inOut' : 'power1.out';
+    const orbitEase = overhead ? 'power3.out' : ease;
     return new Promise(resolve => {
       this.tweens.push(
-        gsap.to(this.camera.position, {x: position.x, y: position.y, z: position.z, duration, ease}),
-        gsap.to(this.controls.target, {x: target.x, y: target.y, z: target.z, duration, ease}),
-        gsap.to(this.camera, {zoom, duration, ease, onUpdate: () => this.camera.updateProjectionMatrix(), onComplete: resolve}),
+        gsap.to(this.camera.position, {x: position.x, y: position.y, z: position.z, duration, ease: orbitEase}),
+        gsap.to(this.controls.target, {x: target.x, y: target.y, z: target.z, duration, ease: orbitEase}),
+        // Zoom is perceived as a ratio: easing the ratio (not the number) keeps a 60x close-up from happening all at the end.
+        (this.zoomTween = gsap.to(progress, {t: 1, duration, ease, onUpdate: () => this.applyZoom(from, zoom, progress.t), onComplete: resolve})),
       );
     });
   }

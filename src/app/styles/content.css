@@ -168,6 +168,36 @@
   margin-top: 6px;
 }
 
+/* Opened from a seat the camera stays put, so the reader comes up as if picked off the desk: it rises from below, tilting upright. */
+.overlay .from-seat.resume-reader,
+.overlay .from-seat .bizcard {
+  animation: pickup 0.65s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+.overlay .from-seat.contact-reader {
+  animation: none;
+}
+@keyframes pickup {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(16vh) rotateX(38deg) scale(0.82);
+  }
+  55% {
+    opacity: 1;
+  }
+  80% {
+    transform: perspective(900px) translateY(-1vh) rotateX(-2deg) scale(1.01);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay .from-seat.resume-reader,
+  .overlay .from-seat .bizcard {
+    animation: none;
+  }
+}
+
 /* contact reader: the card, big, over the dimmed table once the camera is straight above it */
 .contact-reader {
   position: relative;
@@ -181,17 +211,25 @@
 }
 /* the card settles onto the screen from the angle the camera just looked at the desk */
 .contact-reader .bizcard {
-  animation: card-in 0.9s var(--ease) both;
+  animation: card-in 0.9s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+}
+.contact-reader .rr-bar,
+.contact-reader .bc-actions {
+  animation: reader-fade 0.4s ease-out 0.55s both;
 }
 @keyframes reader-fade {
   from {
     opacity: 0;
   }
 }
+/* starts at the size the card had on the desk, seen from above, and settles into place */
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: perspective(1200px) translateY(10vh) rotateX(55deg) scale(0.8);
+    transform: scale(var(--from-scale, 1.6));
+  }
+  30% {
+    opacity: 1;
   }
 }
 .contact-reader .rr-bar {
@@ -241,10 +279,23 @@
   container-type: inline-size;
 }
 /* the hover tilt lives on its own layer so it never fights the flip */
+.bizcard::before {
+  content: '';
+  position: absolute;
+  inset: 8% 2% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000c, transparent);
+  pointer-events: none;
+}
+.bizcard {
+  position: relative;
+}
 .bizcard-tilt {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  will-change: transform;
   transition: transform 0.5s var(--ease);
 }
 .bizcard:hover .bizcard-tilt {
@@ -255,20 +306,26 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 .bizcard[data-flipped] .bizcard-inner {
   transform: rotateY(180deg);
 }
-/* the flip lifts the card toward the viewer while it turns */
+/* The turn is one eased rotation; the lift toward the viewer is a separate animation on the independent translate property,
+   so neither restarts the other and the card never slows down edge-on. Keyframes name both ends: the end state (data-flipped) must not leak in as the start. */
 .bizcard[data-turn='back'] .bizcard-inner {
-  animation: card-flip-back 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  animation:
+    card-flip-back 0.85s cubic-bezier(0.4, 0, 0.2, 1) both,
+    card-lift 0.85s ease-in-out both;
 }
 .bizcard[data-turn='front'] .bizcard-inner {
-  animation: card-flip-front 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  animation:
+    card-flip-front 0.85s cubic-bezier(0.4, 0, 0.2, 1) both,
+    card-lift 0.85s ease-in-out both;
 }
 @keyframes card-flip-back {
-  50% {
-    transform: rotateY(90deg) translateZ(60px);
+  from {
+    transform: rotateY(0deg);
   }
   to {
     transform: rotateY(180deg);
@@ -278,11 +335,19 @@
   from {
     transform: rotateY(180deg);
   }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+@keyframes card-lift {
+  from {
+    translate: 0 0 0;
+  }
   50% {
-    transform: rotateY(90deg) translateZ(60px);
+    translate: 0 0 48px;
   }
   to {
-    transform: rotateY(0);
+    translate: 0 0 0;
   }
 }
 .face {
@@ -298,9 +363,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow:
-    0 22px 44px #000a,
     0 0 0 1px #7c3aed77,
-    0 0 3.5cqw #7c3aed44,
     inset 0 1px 0 #ffffff1a;
 }
 .face-front p {

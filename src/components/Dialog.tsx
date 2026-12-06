@@ -16,13 +16,17 @@ type Props = ContentProps & {
   hold?: boolean;
   /** The camera zoomed onto the object (not a phone): the résumé waits a moment on the straight sheet before opening. */
   zoomed?: boolean;
+  /** Opened from a seat, where the camera does not move: the reader comes up as if picked from the desk instead of zooming in. */
+  fromSeat?: boolean;
+  /** A full-screen reader opened or closed: the 3D scene behind it can pause. */
+  onReader?: (open: boolean) => void;
 };
 
 /** Pause on the object, seen straight from above, before its reader opens. */
 const LOOK_MS = 800;
 
 /** Picks how a clicked object shows its content: drawer, computer screen or rack server. */
-export function Dialog({action, onClose, onOpen, hold, zoomed, ...content}: Props) {
+export function Dialog({action, onClose, onOpen, hold, zoomed, fromSeat, onReader, ...content}: Props) {
   const presentation = presentationOf(action);
   const title = panelTitle(action);
   const body = <PanelContent action={action} {...content} />;
@@ -31,7 +35,7 @@ export function Dialog({action, onClose, onOpen, hold, zoomed, ...content}: Prop
     if (hold) return null;
     const resume = action === 'content.resume';
     return (
-      <Reader label={title} className={resume ? 'resume-reader' : 'contact-reader'} onClose={onClose} delay={zoomed ? LOOK_MS : 0}>
+      <Reader label={title} className={(resume ? 'resume-reader' : 'contact-reader') + (fromSeat ? ' from-seat' : '')} onClose={onClose} delay={zoomed ? LOOK_MS : 0} onOpenChange={onReader}>
         {body}
       </Reader>
     );
