@@ -4,7 +4,7 @@ import {profile} from '../content/profile';
 import {HOUR_DAY, HOUR_NIGHT, SOLO_SECTIONS, type AmbientSection} from '../domain/ambient';
 import {parentOf, presentationOf} from '../domain/presentation';
 import type {Spot} from '../domain/sections';
-import type {PanelAction, ServerKey} from '../domain/types';
+import {isAmbientAction, isPanelAction, type PanelAction, type ServerKey} from '../domain/types';
 import type {OfficeEngine} from '../experience/core/OfficeEngine';
 import {ServerArrows} from '../features/architecture/ServerArrows';
 import {useTerminal} from '../features/terminal/useTerminal';
@@ -44,12 +44,19 @@ export default function Office() {
   const {toast, notify} = useToast();
   const audio = useAmbientAudio({onError: notify, rainOn: settings.rain, windowOpen: settings.window});
 
-  const dispatch = (action: string, id: string) =>
+  const dispatch = (action: string, id: string) => {
+    // Sound and RGB open their own small control with the camera on the object: any other action closes it first, so it never stays
+    // open behind the new panel. Actions that fly the camera themselves (panels, seats) do not need the camera sent home first.
+    if (ambient.open && ambient.section && SOLO_SECTIONS.includes(ambient.section) && !isAmbientAction(action)) {
+      setAmbient({open: false});
+      if (!isPanelAction(action) && !action.startsWith('seat.')) engineRef.current?.home();
+    }
     dispatchAction(
       {engine: engineRef.current, classic, openPanel: setPanel, openAmbient: section => setAmbient({open: true, section}), settings: office, notify},
       action,
       id,
     );
+  };
 
   const terminal = useTerminal({
     open: item => dispatch(item.action, item.assetId),

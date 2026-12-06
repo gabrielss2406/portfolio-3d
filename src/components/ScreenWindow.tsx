@@ -12,16 +12,10 @@ type Props = {
   children: React.ReactNode;
 };
 
-const fileName = (title: string) => title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() + '.md';
-
 /** What each object's screen shows around its content when it is embedded in the 3D model. */
 function EmbeddedChrome({variant, title}: {variant: ScreenVariant; title: string}) {
-  if (variant === 'laptop')
-    return (
-      <div className="os-tabs">
-        <span>{fileName(title)}</span>
-      </div>
-    );
+  // The notebook shows a browser whose own tabs are the experiences, so it needs no chrome of its own.
+  if (variant === 'laptop') return null;
   if (variant === 'dashboard')
     return (
       <div className="os-top">

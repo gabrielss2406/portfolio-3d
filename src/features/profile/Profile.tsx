@@ -1,4 +1,16 @@
+import {useState, type CSSProperties, type KeyboardEvent} from 'react';
 import {profile} from '../../content/profile';
+
+const slug = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** A stable colour per company, so the tabs of one employer look alike. */
+const hue = (text: string) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
 export function About() {
   return (
@@ -10,22 +22,79 @@ export function About() {
   );
 }
 
+/** The work history as a browser: each job is a tab (the company's initial is its favicon) and the page shows that job. */
 export function Experience() {
+  const jobs = profile.experience;
+  const [active, setActive] = useState(0);
+  const job = jobs[active];
+
+  const go = (index: number) => {
+    setActive(index);
+    requestAnimationFrame(() => document.getElementById(`job-tab-${index}`)?.focus());
+  };
+
+  const onKeys = (e: KeyboardEvent) => {
+    const next = e.key === 'ArrowRight' ? active + 1 : e.key === 'ArrowLeft' ? active - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? jobs.length - 1 : active;
+    if (next === active) return;
+    e.preventDefault();
+    go((next + jobs.length) % jobs.length);
+  };
+
+  // The list runs from the newest job to the oldest, so "next" goes back in time.
+  const newer = jobs[active - 1];
+  const older = jobs[active + 1];
+
   return (
-    <div className="timeline">
-      {profile.experience.map(job => (
-        <article key={`${job.company}/${job.role}`}>
-          <h3>
-            {job.role} <span>· {job.company}</span>
-          </h3>
-          <p className="period">{job.period}</p>
-          <ul>
-            {job.bullets.map(b => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
+    <div className="browser">
+      <div className="browser-tabs" role="tablist" aria-label="Experiências" onKeyDown={onKeys}>
+        {jobs.map((j, i) => (
+          <button
+            key={`${j.company}/${j.role}`}
+            id={`job-tab-${i}`}
+            role="tab"
+            aria-selected={i === active}
+            aria-controls="job-page"
+            tabIndex={i === active ? 0 : -1}
+            title={`${j.role} · ${j.company}`}
+            onClick={() => setActive(i)}
+          >
+            <span className="favicon" aria-hidden style={{'--h': hue(j.company)} as CSSProperties}>
+              {j.company[0]}
+            </span>
+            <span className="tab-title">{j.role}</span>
+          </button>
+        ))}
+      </div>
+      <div className="browser-bar">
+        <span className="browser-nav" aria-hidden>
+          ‹ › ↻
+        </span>
+        <span className="address">portfolio / experiencia / {slug(job.company)}</span>
+      </div>
+      <article className="browser-page" id="job-page" role="tabpanel" aria-labelledby={`job-tab-${active}`} key={active}>
+        <h3>{job.role}</h3>
+        <p className="company">{job.company}</p>
+        <p className="period">{job.period}</p>
+        <ul>
+          {job.bullets.map(b => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+        <div className="browser-cta" role="group" aria-label="Outras experiências">
+          {newer ? (
+            <button className="prev" onClick={() => go(active - 1)}>
+              ← <span>{newer.role}</span> <small>· {newer.company}</small>
+            </button>
+          ) : (
+            <span />
+          )}
+          {older && (
+            <button className="next" onClick={() => go(active + 1)}>
+              <span>{older.role}</span> <small>· {older.company}</small> →
+            </button>
+          )}
+        </div>
+      </article>
     </div>
   );
 }

@@ -139,6 +139,178 @@
   white-space: nowrap;
 }
 
+/* experience as a browser: one tab per job (sizes in em, so the notebook screen can scale them with --browser-size) */
+.browser {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  font-size: var(--browser-size, 15px);
+  background: #14101d;
+  border: 1px solid #ffffff14;
+  border-radius: 0.6em;
+  overflow: hidden;
+}
+.browser-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0.55em 0.55em 0;
+  background: #0c0912;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.browser-tabs::-webkit-scrollbar {
+  display: none;
+}
+.browser-tabs button {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 5.2em;
+  max-width: 13em;
+  padding: 0.55em 0.7em;
+  border-radius: 0.6em 0.6em 0 0;
+  color: var(--muted);
+  font: 500 0.82em var(--body, sans-serif);
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.browser-tabs button:hover {
+  background: #1a1526;
+  color: var(--text);
+}
+.browser-tabs button[aria-selected='true'] {
+  flex-grow: 2;
+  background: #14101d;
+  color: var(--text);
+}
+.favicon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: hsl(var(--h) 55% 46%);
+  color: #fff;
+  font: 700 0.7em var(--display);
+}
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.55em 0.9em;
+  border-bottom: 1px solid #ffffff12;
+  background: #14101d;
+}
+.browser-nav {
+  flex: none;
+  color: var(--muted);
+  font-size: 1.1em;
+  letter-spacing: 0.25em;
+}
+.address {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35em 1em;
+  border-radius: 99px;
+  background: #0c0912;
+  color: var(--muted);
+  font: 0.78em var(--mono, monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-page {
+  flex: 1;
+  min-height: 0;
+  padding: 1.4em 1.6em 1.6em;
+  overflow: auto;
+  animation: browser-page-in 0.28s var(--ease);
+}
+.browser-page h3 {
+  margin: 0;
+  font: 700 1.45em / 1.2 var(--display);
+}
+.browser-page .company {
+  margin: 0.25em 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.browser-page .period {
+  margin: 0.15em 0 1em;
+  color: var(--muted);
+  font: 0.8em var(--mono, monospace);
+}
+.browser-page ul {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+.browser-page li + li {
+  margin-top: 0.6em;
+}
+/* plain text links at the end of each page that open the neighbouring job's tab (no card around them) */
+.browser-cta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5em;
+  margin-top: 1.6em;
+}
+.browser-cta button {
+  min-width: 0;
+  max-width: 48%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  transition: color 0.2s;
+}
+.browser-cta .next {
+  margin-left: auto;
+  text-align: right;
+}
+.browser-cta button:hover span {
+  text-decoration: underline;
+}
+.browser-cta button:hover {
+  color: var(--text);
+}
+.browser-cta small {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+@keyframes browser-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .browser-page {
+    animation: none;
+  }
+  .browser-tabs button,
+  .browser-cta button {
+    transition: none;
+  }
+}
+
 /* experience / education timeline */
 .timeline {
   display: grid;
