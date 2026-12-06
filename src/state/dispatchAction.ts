@@ -45,12 +45,7 @@ export function dispatchAction({engine, classic, openPanel, openAmbient, setting
     settings.toggle('window');
     notify(settings.settings.window ? 'Janela fechada' : 'Janela aberta');
   } else if (action === 'plants.water') {
-    const planter = engine?.object('herb-planter');
-    if (planter) {
-      planter.scale.y = 1.15;
-      setTimeout(() => (planter.scale.y = 1), 900);
-    }
-    notify('Plantas regadas!');
+    notify(engine?.waterPlants() === 'busy' ? 'Acabaram de ser regadas' : 'Plantas regadas!');
   } else if (action === 'seat.sofa' || action === 'seat.chair') {
     const seat = action === 'seat.sofa' ? 'sofa' : 'chair';
     if (engine?.sit(seat)) notify(`Sentado ${seat === 'sofa' ? 'no sofá' : 'na cadeira'} · Esc para levantar`);

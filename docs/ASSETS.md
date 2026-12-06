@@ -54,6 +54,7 @@ As coordenadas são uma proposta de blockout, não medidas extraídas da imagem.
 | `window` | Janela e moldura | nature | 1.65 × 1.35 × 0.08 | procedural | `environment.controls` | P1 |
 | `blinds` | Persiana | nature | 1.65 × 0.43 × 0.1 | procedural | — | P1 |
 | `herb-planter` | Jardineira | nature | 1.44 × 0.19 × 0.23 | procedural | `plants.water` | P1 |
+| `watering-can` | Regador (só aparece durante a rega) | nature | 0.18 × 0.21 × 0.39 | procedural | — | P1 |
 | `herb-1` | Hortelã | nature | 0.35 × 0.32 × 0.22 | blender-script | — | P1 |
 | `herb-2` | Manjericão | nature | 0.35 × 0.32 × 0.22 | blender-script | — | P1 |
 | `herb-3` | Cebolinha | nature | 0.35 × 0.32 × 0.22 | blender-script | — | P1 |
@@ -124,7 +125,7 @@ Vidro com transparência controlada; testar ordenação e desempenho. Telas e LE
 | `content.architecture` | Stack e fluxo de arquitetura |
 | `lighting.rgbControls` | Selecionar cor RGB |
 | `environment.controls` | Clima simulado e horário |
-| `plants.water` | Rega e crescimento visual |
+| `plants.water` | Rega das ervas da janela: regador, água, murchar e voltar |
 | `content.education` | Formação |
 | `egg.botafogo` | Modo alvinegro |
 | `content.about` | Sobre mim |

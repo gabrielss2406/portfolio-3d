@@ -22,7 +22,7 @@ O escopo RF-01–RF-20 continua obrigatório. `office-layout.json` é a fonte de
 | `rack` | `content.architecture` | Stack, diagramas e fluxo de dados | Rack |
 | `pc` | `lighting.rgbControls` | Seletor de cor e presets | Gabinete |
 | `window` | `environment.controls` | Horário e clima simulados | Janela |
-| `herb-planter` | `plants.water` | Rega e crescimento temporário | Nenhum |
+| `herb-planter` | `plants.water` | Regador despeja água nas 3 ervas; elas murcham com o tempo e voltam | Nenhum |
 | `diploma` | `content.education` | Formação e conhecimentos | Estante |
 | `botafogo-frame` | `egg.botafogo` | Preset alvinegro reversível | Nenhum |
 | `photo-frame` | `content.about` | Apresentação e hobbies | Estante |
@@ -74,7 +74,7 @@ Preferências locais: RGB, luz principal, luminária, volume, tema e qualidade. 
 |---|---|---|
 | `egg.botafogo` | RGB preto/branco (luz branca visível, preto representado por desligamento de emissores) | Novo clique ou alteração manual |
 | `egg.junimo` | Pequena criatura percorre caminho curto na estante | Termina automaticamente |
-| `plants.water` | Efeito de rega e crescimento estilizado, sem simulação botânica real | Retorna suavemente; cooldown |
+| `plants.water` | O regador (`watering-can`) entra, passa sobre cada erva e despeja gotas; a terra escurece, a erva dá um pulo e volta ao verde. A sede só conta com a aba aberta (murcha a partir de 90 s, total em 10 min) e é guardada em `office.garden.v1`. Sem simulação botânica real | Termina sozinho em cerca de 4 s; novo clique é ignorado por 20 s ou durante a rega. Reduced motion: sem regador, só o estado volta |
 | `egg.gym` | Halter faz breve animação e mostra mensagem discreta | Termina automaticamente |
 | `egg.mug` | Caneca da mesa de centro: 1º clique desliza até a ponta direita, 2º balança, 3º cai no tapete e derrama café | Fica caída até recarregar (estado só de sessão) |
 | `matrix`, `404` | Efeito de monitor ou interface secreta | Esc/clear/tempo limite |

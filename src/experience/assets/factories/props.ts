@@ -217,3 +217,31 @@ export const timeDevice: Builder = ({g, b, w, d}) => {
     ball(g, 0.02, s * 0.1, 0.06, -0.02, 'metal');
   }
 };
+
+/** Spout tip of the watering can in the can's own space (also where the water drops start). */
+export const canTip = (w: number, h: number, d: number) => {
+  const r = w * 0.45;
+  const length = d * 0.55;
+  const lean = 0.6;
+  return new T.Vector3(0, h * 0.25 + length * Math.sin(lean), -r - length * Math.cos(lean));
+};
+
+/** Watering can: a lavender body with a violet rim, a spout leaning up toward -Z with a metal rose, and a handle at the back. */
+export const wateringCan: Builder = ({g, w, h, d}) => {
+  const r = w * 0.45;
+  cyl(g, r, r * 1.05, h * 0.78, 0, h * 0.39, 0, 'lavender');
+  cyl(g, r * 1.03, r * 1.03, 0.012, 0, h * 0.78, 0, 'bookViolet');
+  const length = d * 0.55;
+  const lean = 0.6;
+  const base = new T.Vector3(0, h * 0.25, -r);
+  const direction = new T.Vector3(0, Math.sin(lean), -Math.cos(lean));
+  const middle = base.clone().addScaledVector(direction, length / 2);
+  cyl(g, 0.012, 0.024, length, middle.x, middle.y, middle.z, 'bookViolet').rotation.x = -(Math.PI / 2 - lean);
+  const tip = canTip(w, h, d);
+  cyl(g, 0.034, 0.02, 0.026, tip.x, tip.y, tip.z, 'metal').rotation.x = -(Math.PI / 2 - lean);
+  const handle = new T.Mesh(new T.TorusGeometry(h * 0.27, 0.011, 6, 14), materials.bookViolet);
+  handle.rotation.y = Math.PI / 2;
+  handle.position.set(0, h * 0.46, r * 0.95);
+  handle.castShadow = true;
+  g.add(handle);
+};

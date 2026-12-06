@@ -1207,6 +1207,40 @@
       "notes": ""
     },
     {
+      "id": "watering-can",
+      "name": "Regador",
+      "zone": "nature",
+      "parent": "window",
+      "position": [
+        -0.48,
+        0.42,
+        0.48
+      ],
+      "rotationYDegrees": 0,
+      "dimensions": [
+        0.18,
+        0.21,
+        0.39
+      ],
+      "anchor": "bottom-center",
+      "materials": [
+        "lavender",
+        "bookViolet",
+        "metal"
+      ],
+      "model": {
+        "strategy": "procedural",
+        "path": null,
+        "status": "planned"
+      },
+      "interaction": null,
+      "animations": [
+        "pour"
+      ],
+      "priority": "P1",
+      "notes": "Só aparece durante a rega (o Garden o prende à janela e o solta depois). Esta posição é a pose de despejo sobre a primeira erva; o bico aponta para -Z da janela, para dentro da sala."
+    },
+    {
       "id": "herb-1",
       "name": "Hortelã",
       "zone": "nature",

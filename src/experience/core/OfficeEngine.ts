@@ -10,6 +10,7 @@ import {Picking} from '../input/picking';
 import {Lighting} from '../systems/lighting';
 import {Rain} from '../systems/weather';
 import {Seasonal} from '../systems/seasonal';
+import {Garden} from '../systems/garden';
 import {MugPush} from '../systems/mugPush';
 import {ScreenStage} from '../systems/screenStage';
 import {buildOffice, type OfficeWorld} from '../world/buildOffice';
@@ -35,6 +36,7 @@ export class OfficeEngine {
   private readonly lighting = new Lighting(this.scene);
   private readonly rain = new Rain(this.scene);
   private readonly seasonal = new Seasonal(this.scene);
+  private readonly garden: Garden;
   private readonly stage = new ScreenStage(this.scene);
   private readonly world: OfficeWorld;
   private readonly highlighter = new Highlighter();
@@ -62,6 +64,7 @@ export class OfficeEngine {
 
     this.cameraCtl = new CameraController(r.domElement);
     this.world = buildOffice(this.scene, prefersReducedMotion());
+    this.garden = new Garden(this.scene, this.world);
     const mug = this.world.objects.get('coffee-mug');
     this.mugPush = mug && new MugPush(mug, this.world.tweens);
 
@@ -156,6 +159,11 @@ export class OfficeEngine {
     this.stage.layer = layer;
   }
 
+  /** Waters the window herbs (can, water, soil, leaves); 'busy' while it runs or just ended. */
+  waterPlants(): 'ok' | 'busy' {
+    return this.garden.water();
+  }
+
   /** True while the camera is in a seat (desk chair or sofa). */
   get seated(): boolean {
     return this.cameraCtl.isSeated;
@@ -184,6 +192,7 @@ export class OfficeEngine {
     this.world.tweens.forEach(t => t.kill());
     this.cameraCtl.dispose();
     this.stage.dispose();
+    this.garden.dispose();
     this.lighting.dispose();
     this.picking.dispose();
     this.scene.traverse(o => {
@@ -219,6 +228,7 @@ export class OfficeEngine {
     this.lighting.update(this.object('window')?.getObjectByName('sky') as T.Mesh | undefined);
     this.rain.update();
     this.seasonal.update(performance.now() / 1000);
+    this.garden.update(performance.now());
     this.cameraCtl.update();
     const camera = this.cameraCtl.active;
     camera.updateMatrixWorld();
