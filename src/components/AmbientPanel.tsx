@@ -20,6 +20,8 @@ type Props = {
   office: OfficeSettings;
   audio: AmbientAudio;
   onOverview: () => void;
+  /** A content view is open: it has its own back button, so the overview/ambient buttons go away. */
+  hideButtons?: boolean;
 };
 
 type Tab = Exclude<AmbientSection, 'rgb'>;
@@ -31,7 +33,7 @@ const TABS: {id: Tab; label: string}[] = [
 ];
 
 /** Compact, always-reachable control panel for the room's scenes, light, time/weather and sound, one tab at a time. */
-export function AmbientPanel({open, section, onOpenChange, onSection, office, audio, onOverview}: Props) {
+export function AmbientPanel({open, section, onOpenChange, onSection, office, audio, onOverview, hideButtons}: Props) {
   const [tab, setTab] = useState<Tab>('scenes');
   const tabs = useRef<HTMLDivElement>(null);
   const {settings, set, toggle} = office;
@@ -85,14 +87,16 @@ export function AmbientPanel({open, section, onOpenChange, onSection, office, au
           </button>
         </section>
       )}
-      <div className="ambient-row">
-        <button className="btn" onClick={onOverview}>
-          Visão geral
-        </button>
-        <button className="btn" aria-expanded={full} onClick={() => (full ? onOpenChange(false) : onSection())}>
-          Ambiente
-        </button>
-      </div>
+      {!hideButtons && (
+        <div className="ambient-row">
+          <button className="btn" onClick={onOverview}>
+            Visão geral
+          </button>
+          <button className="btn" aria-expanded={full} onClick={() => (full ? onOpenChange(false) : onSection())}>
+            Ambiente
+          </button>
+        </div>
+      )}
     </div>
   );
 }

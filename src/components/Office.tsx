@@ -196,6 +196,7 @@ export default function Office() {
         office={office}
         audio={audio}
         onOverview={closePanel}
+        hideButtons={!!panel}
       />
       {!focus && <QuickNav onSelect={item => dispatch(item.action, item.assetId)} />}
       {!focus && <Footer eggs={office.eggs.length} />}
