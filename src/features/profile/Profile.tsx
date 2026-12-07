@@ -59,8 +59,8 @@ export function Experience() {
             title={`${j.role} · ${j.company}`}
             onClick={() => setActive(i)}
           >
-            <span className="favicon" aria-hidden style={{'--h': hue(j.company)} as CSSProperties}>
-              {j.company[0]}
+            <span className={j.logo ? 'favicon logo' : 'favicon'} aria-hidden style={{'--h': hue(j.company)} as CSSProperties}>
+              {j.logo ? <img src={j.logo} alt="" /> : j.company[0]}
             </span>
             <span className="tab-title">{j.role}</span>
           </button>
@@ -74,7 +74,10 @@ export function Experience() {
       </div>
       <article className="browser-page" id="job-page" role="tabpanel" aria-labelledby={`job-tab-${active}`} key={active}>
         <h3>{job.role}</h3>
-        <p className="company">{job.company}</p>
+        <p className="company">
+          {job.logo && <img className="company-logo" src={job.logo} alt="" />}
+          {job.company}
+        </p>
         <p className="summary">{job.summary}</p>
         <p className="period">
           {job.period}

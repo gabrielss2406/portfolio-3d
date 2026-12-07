@@ -14,6 +14,8 @@ export type Job = {
   company: string;
   role: string;
   period: string;
+  /** Company logo under public/, e.g. '/images/companies/upvox.png'; without it the UI shows the company initial. */
+  logo?: string;
   /** What the company does, one line. */
   summary: string;
   /** "YYYY-MM" of the first month in `period`; orders the Experience view (the résumé keeps the PDF order). */
@@ -80,6 +82,7 @@ export const profile: Profile = {
       period: 'set/2026 - atual',
       display: ["Participo das decisões de arquitetura, da escolha de tecnologias e do planejamento técnico, faço code review e mentoro 1 desenvolvedor, com interface direta com produto.", "Lidero tecnicamente a evolução do backend de uma plataforma com ~800 mil usuárias históricas e 15 mil ativas por mês."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
+      logo: '/images/companies/mulher-em-forma.png',
       start: '2026-09',
       metrics: [
         {value: '~800 mil', label: 'usuárias históricas'},
@@ -106,6 +109,7 @@ export const profile: Profile = {
       period: 'mai/2025 - set/2026',
       display: ["Reconstruí o backend da plataforma, migrando do legado em PHP/WordPress para uma arquitetura com BFF, voltada a escalabilidade, manutenibilidade, segurança e integração entre serviços.", "Reduzi a latência de operações críticas de ~3 s para 200 ms (~93%), com cache em Redis, filas e GraphQL.", "Construí o backoffice do time de Customer Success, que centralizou operações antes espalhadas entre Monday, Jira e a plataforma legada e reduziu a dependência de ferramentas externas.", "Cortei 50% do custo dos serviços de IA escolhendo modelos (OpenAI e Gemini), reduzindo tokens e criando algoritmos próprios de otimização, incluindo algoritmos genéticos.", "Apliquei análise de dados, automações em n8n e análises periódicas por cron, e otimizei continuamente o fluxo de desenvolvimento."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
+      logo: '/images/companies/mulher-em-forma.png',
       start: '2025-05',
       metrics: [
         {value: '3 s → 200 ms', label: 'latência (~93% menor)'},
@@ -133,6 +137,7 @@ export const profile: Profile = {
       period: 'ago/2024 - abr/2025',
       display: ["Desenvolvi funcionalidades do app em React Native e participei da implantação da arquitetura de microsserviços com BFF.", "Criei agentes de IA no n8n (incluindo um de nutrição com RAG) e os serviços de notificações e de rede social, apoiando a escalabilidade da plataforma."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
+      logo: '/images/companies/mulher-em-forma.png',
       start: '2024-08',
       stack: [
         {label: 'Mobile', items: ['React Native', 'Expo', 'Expo Notifications', 'Firebase']},
@@ -151,6 +156,7 @@ export const profile: Profile = {
       period: 'ago/2026 - atual',
       display: ["Transformo uma plataforma single-tenant em multi-tenant, para que vários experts operem e vendam cursos de forma independente, cada um com domínio próprio ou subdomínio automático.", "Reorganizo e refatoro o backend para padronizar o código e ganhar escalabilidade e manutenibilidade."],
       summary: 'Plataforma para experts criarem e venderem cursos com marca e domínio próprios, com ferramentas de IA personalizadas.',
+      logo: '/images/companies/upvox.png',
       start: '2026-08',
       stack: [
         {label: 'Backend', items: ['Node.js', 'TypeScript', 'Fastify', 'BullMQ']},
@@ -186,6 +192,7 @@ export const profile: Profile = {
       period: 'ago/2022 - dez/2025',
       display: ["Fui monitor de Banco de Dados 2, Cálculo Numérico, Paradigmas de Programação e Algoritmos e Estruturas de Dados 1 e 2, apoiando estudantes em programação, dados e resolução de problemas."],
       summary: 'Instituto de ensino e pesquisa em engenharia e telecomunicações, em Santa Rita do Sapucaí - MG.',
+      logo: '/images/companies/inatel.png',
       start: '2022-08',
       stack: [
         {
@@ -207,6 +214,7 @@ export const profile: Profile = {
       role: 'Estagiário - NMAA',
       period: 'dez/2021 - dez/2023',
       summary: 'Núcleo de Métodos Ativos de Aprendizagem do Inatel, com projetos em Moodle, PHP e Django.',
+      logo: '/images/companies/inatel.png',
       start: '2021-12',
       stack: [{label: 'Plataformas', items: ['Moodle', 'PHP', 'Django', 'Python']}],
       bullets: ['Atuei no desenvolvimento, implementação, manutenção e suporte de métodos de aprendizagem ativa.'],
