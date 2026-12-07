@@ -491,15 +491,17 @@
   align-items: center;
   gap: 10px;
   padding: 6px 12px 6px 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--text);
   border-radius: 999px;
-  background: #0e0b14;
+  background: var(--text);
+  color: var(--bg);
   box-shadow: 0 8px 24px #0009;
   font-weight: 600;
-  transition: border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 .back:hover {
-  border-color: var(--accent);
+  border-color: #fff;
+  background: #fff;
 }
 .back-icon {
   display: grid;
@@ -516,10 +518,10 @@
 }
 .back kbd {
   padding: 2px 7px;
-  border: 1px solid var(--line);
+  border: 1px solid #0e0b1433;
   border-radius: 6px;
-  background: var(--surface-2);
-  color: var(--muted);
+  background: #0e0b141a;
+  color: #4a3f66;
   font: 500 11px var(--mono);
 }
 .spot[hidden] {
