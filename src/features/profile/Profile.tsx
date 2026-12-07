@@ -91,7 +91,7 @@ export function Experience() {
           </dl>
         )}
         <ul>
-          {job.bullets.map(b => (
+          {(job.display ?? job.bullets).map(b => (
             <li key={b}>{b}</li>
           ))}
         </ul>

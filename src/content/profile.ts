@@ -20,6 +20,8 @@ export type Job = {
   start: string;
   /** Exact bullets of the résumé PDF. */
   bullets: string[];
+  /** Reworded bullets for the screen (same facts plus details given by the author); falls back to `bullets`. */
+  display?: string[];
   /** Highlighted figures, only ones stated in `bullets`. */
   metrics?: {value: string; label: string}[];
   /** Technologies grouped by area; an item with `hint` shows a short explanation next to its name. */
@@ -76,6 +78,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Engenheiro de Software Sênior',
       period: 'set/2026 - atual',
+      display: ["Participo das decisões de arquitetura, da escolha de tecnologias e do planejamento técnico, faço code review e mentoro 1 desenvolvedor, com interface direta com produto.", "Lidero tecnicamente a evolução do backend de uma plataforma com ~800 mil usuárias históricas e 15 mil ativas por mês."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2026-09',
       metrics: [
@@ -101,6 +104,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Desenvolvedor Backend Pleno',
       period: 'mai/2025 - set/2026',
+      display: ["Reconstruí o backend da plataforma, migrando do legado em PHP/WordPress para uma arquitetura com BFF, voltada a escalabilidade, manutenibilidade, segurança e integração entre serviços.", "Reduzi a latência de operações críticas de ~3 s para 200 ms (~93%), com cache em Redis, filas e GraphQL.", "Construí o backoffice do time de Customer Success, que centralizou operações antes espalhadas entre Monday, Jira e a plataforma legada e reduziu a dependência de ferramentas externas.", "Cortei 50% do custo dos serviços de IA escolhendo modelos (OpenAI e Gemini), reduzindo tokens e criando algoritmos próprios de otimização, incluindo algoritmos genéticos.", "Apliquei análise de dados, automações em n8n e análises periódicas por cron, e otimizei continuamente o fluxo de desenvolvimento."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2025-05',
       metrics: [
@@ -127,6 +131,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Estagiário Full-stack',
       period: 'ago/2024 - abr/2025',
+      display: ["Desenvolvi funcionalidades do app em React Native e participei da implantação da arquitetura de microsserviços com BFF.", "Criei agentes de IA no n8n (incluindo um de nutrição com RAG) e os serviços de notificações e de rede social, apoiando a escalabilidade da plataforma."],
       summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2024-08',
       stack: [
@@ -144,6 +149,7 @@ export const profile: Profile = {
       company: 'Upvox',
       role: 'Desenvolvedor Backend Sênior',
       period: 'ago/2026 - atual',
+      display: ["Transformo uma plataforma single-tenant em multi-tenant, para que vários experts operem e vendam cursos de forma independente, cada um com domínio próprio ou subdomínio automático.", "Reorganizo e refatoro o backend para padronizar o código e ganhar escalabilidade e manutenibilidade."],
       summary: 'Plataforma para experts criarem e venderem cursos com marca e domínio próprios, com ferramentas de IA personalizadas.',
       start: '2026-08',
       stack: [
@@ -162,6 +168,7 @@ export const profile: Profile = {
       company: 'Fluxo',
       role: 'Estagiário de Desenvolvimento',
       period: 'jan/2024 - jul/2024',
+      display: ["Atuei como full-stack: API de análise de dados em Python com FastAPI, frontend em React/Next.js e apoio em deploy, configuração de ambientes e operação da aplicação."],
       summary: 'Empresa de people analytics.',
       start: '2024-01',
       stack: [
@@ -177,6 +184,7 @@ export const profile: Profile = {
       company: 'Instituto Nacional de Telecomunicações - Inatel',
       role: 'Monitor de Graduação',
       period: 'ago/2022 - dez/2025',
+      display: ["Fui monitor de Banco de Dados 2, Cálculo Numérico, Paradigmas de Programação e Algoritmos e Estruturas de Dados 1 e 2, apoiando estudantes em programação, dados e resolução de problemas."],
       summary: 'Instituto de ensino e pesquisa em engenharia e telecomunicações, em Santa Rita do Sapucaí - MG.',
       start: '2022-08',
       stack: [
