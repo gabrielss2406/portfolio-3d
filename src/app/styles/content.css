@@ -246,7 +246,7 @@
   font-weight: 600;
 }
 .browser-page .summary {
-  margin: 0.2em 0 0;
+  margin: 0.2em 0 0.45em;
   color: var(--muted);
   font-size: 0.88em;
   max-width: 65ch;
