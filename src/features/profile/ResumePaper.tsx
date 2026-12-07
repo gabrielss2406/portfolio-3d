@@ -1,4 +1,4 @@
-import {profile, type Job} from '../../content/profile';
+import {highlightText, profile, type Job} from '../../content/profile';
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
@@ -112,7 +112,7 @@ export function ResumePaper() {
         <Section title="Certificações e destaques">
           {p.highlights.map(h => (
             <p key={h.label} className="rp-skill">
-              <b>{h.label}:</b> {h.items.join('; ')}.
+              <b>{h.label}:</b> {h.items.map(highlightText).join('; ')}.
             </p>
           ))}
         </Section>

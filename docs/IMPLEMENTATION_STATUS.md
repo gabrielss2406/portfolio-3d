@@ -109,3 +109,9 @@ Divergências restantes:
 3. Ajustar src/config/office-layout.json e src/experience/models.ts.
 4. Validar interações com docs/INTERACTIONS.md.
 5. Completar conteúdo e recursos pendentes conforme docs/ROADMAP.md.
+
+## Formação (apresentação)
+- `Education` (Profile.tsx) agora usa cartões por curso (logo/inicial, escola, período, selo) e listas de destaques com chips de emissor/ano.
+- Dados: `Degree` ganhou `logo?`, `status?`, `summary?`; `Highlight.items` virou `{title, issuer?, year?}`; `highlightText` mantém o texto do currículo (`ResumePaper`).
+- Pendente (usuário fornece): logo do SENAI e `summary` de cada curso. Sem eles, cai na inicial colorida e sem resumo.
+- Verificado: `npm run build`. Inspeção visual (drawer, clássico, mobile) ainda não feita.

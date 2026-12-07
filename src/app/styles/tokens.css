@@ -10,5 +10,5 @@
   --accent-strong: #7c3aed;
   --warm: #ffb067;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --panel-w: min(480px, 100vw);
+  --panel-w: min(580px, 100vw);
 }

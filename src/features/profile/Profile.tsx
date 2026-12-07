@@ -142,24 +142,46 @@ export function Experience() {
 
 export function Education() {
   return (
-    <div className="timeline">
+    <div className="education">
       {profile.education.map(d => (
-        <article key={d.school}>
-          <h3>
-            {d.course} <span>· {d.school}</span>
-          </h3>
-          <p className="period">{d.period}</p>
+        <article className="degree" key={d.school}>
+          <span className={d.logo ? 'favicon logo' : 'favicon'} aria-hidden style={{'--h': hue(d.school)} as CSSProperties}>
+            {d.logo ? <img src={d.logo} alt="" /> : d.school[0]}
+          </span>
+          <div>
+            <h3>{d.course}</h3>
+            <p className="school">{d.school}</p>
+            <p className="period">
+              {d.period}
+              {d.status && <span className="now">{d.status}</span>}
+            </p>
+            {d.badge && <p className="badge">★ {d.badge}</p>}
+            {d.summary && <p className="summary">{d.summary}</p>}
+          </div>
         </article>
       ))}
       {profile.highlights.map(h => (
-        <article key={h.label}>
-          <h3>{h.label}</h3>
+        <section key={h.label}>
+          <h4>{h.label}</h4>
           <ul>
             {h.items.map(i => (
-              <li key={i}>{i}</li>
+              <li key={`${i.title}/${i.year}`}>
+                <span>{i.title}</span>
+                {(i.issuer || i.year || i.url) && (
+                  <span className="chips">
+                    {i.issuer && <b>{i.issuer}</b>}
+                    {i.year && <b>{i.year}</b>}
+                    {i.url && (
+                      <a href={i.url} target="_blank" rel="noopener noreferrer">
+                        Material ↗
+                      </a>
+                    )}
+                  </span>
+                )}
+              </li>
             ))}
           </ul>
-        </article>
+        </section>
       ))}
     </div>
   );

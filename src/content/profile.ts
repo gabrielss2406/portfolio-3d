@@ -37,8 +37,15 @@ export type Job = {
 };
 export type StackItem = string | {name: string; hint: string};
 export type StackGroup = {label: string; items: StackItem[]};
-export type Degree = { school: string; course: string; period: string };
-export type Highlight = { label: string; items: string[] };
+export type Degree = { school: string; course: string; period: string; logo?: string; status?: string; badge?: string; summary?: string };
+/** `url` is an optional link to the talk's material or the certificate. */
+export type HighlightItem = { title: string; issuer?: string; year?: string; url?: string };
+export type Highlight = { label: string; items: HighlightItem[] };
+/** Plain-text form of a highlight, as in the résumé: `title (issuer, year)`. */
+export const highlightText = ({title, issuer, year}: HighlightItem) => {
+  const by = [issuer, year].filter(Boolean).join(', ');
+  return by ? `${title} (${by})` : title;
+};
 export type SkillGroup = { label: string; items: string };
 
 export type Profile = {
@@ -227,34 +234,37 @@ export const profile: Profile = {
     },
   ],
   education: [
-    { school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025' },
-    { school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019' },
+    { school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025', logo: '/images/companies/inatel.png', status: 'Concluído', badge: 'Melhor aluno da turma' },
+    { school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019', status: 'Concluído' },
   ],
   highlights: [
     {
       label: 'IA & Engenharia',
       items: [
-        'Claude Academy: Claude Code in Action (Anthropic, 2026)',
-        'Claude Academy: Claude Code 101 (Anthropic, 2026)',
-        'Claude Academy: Claude 101 (Anthropic, 2026)',
-        'Generative AI Fundamentals (Databricks, 2025)',
-        'Python - Advanced Module (Huawei, 2025)',
-        'Mastering Prometheus and Grafana Stack (Udemy, 2026)',
+        {title: 'Claude Academy: Claude Code in Action', issuer: 'Anthropic', year: '2026'},
+        {title: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', year: '2026'},
+        {title: 'Claude Academy: Claude 101', issuer: 'Anthropic', year: '2026'},
+        {title: 'Generative AI Fundamentals', issuer: 'Databricks', year: '2025'},
+        {title: 'Python - Advanced Module', issuer: 'Huawei', year: '2025'},
+        {title: 'Mastering Prometheus and Grafana Stack', issuer: 'Udemy', year: '2026'},
       ],
     },
     {
       label: 'Reconhecimentos acadêmicos',
       items: [
-        'Certificado de Mérito Acadêmico - 1º Lugar do Curso (Inatel, 2026)',
-        'Excelência de Desempenho Acadêmico da Graduação - 2º/2025',
-        'Excelência de Desempenho Acadêmico da Graduação - 1º/2025',
-        'Excelência de Desempenho Acadêmico - 2º/2024',
-        'Excelência de Desempenho Acadêmico - 2º/2022',
+        {title: 'Certificado de Mérito Acadêmico - 1º Lugar do Curso', issuer: 'Inatel', year: '2026'},
+        {title: 'Excelência de Desempenho Acadêmico da Graduação', issuer: 'Inatel', year: '1º/2025'},
+        {title: 'Excelência de Desempenho Acadêmico da Graduação', issuer: 'Inatel', year: '2º/2025'},
+        {title: 'Excelência de Desempenho Acadêmico', issuer: 'Inatel', year: '2º/2024'},
+        {title: 'Excelência de Desempenho Acadêmico', issuer: 'Inatel', year: '2º/2022'},
       ],
     },
     {
       label: 'Eventos',
-      items: ['Hacktown Speaker 2026 - palestra “A IA te ajudou a construir a coisa errada duas vezes mais rápido”', 'Campus Mobile 2025 - Participação'],
+      items: [
+        {title: 'Palestra “A IA te ajudou a construir a coisa errada duas vezes mais rápido”', issuer: 'Hacktown (Speaker)', year: '2026', url: 'https://portfolio.hubproject.space/links?page=hacktown2026'},
+        {title: 'Participação Campus Mobile', issuer: 'Claro', year: '2025'},
+      ],
     },
   ],
   skills: [
