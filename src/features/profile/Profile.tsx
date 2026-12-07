@@ -75,6 +75,7 @@ export function Experience() {
       <article className="browser-page" id="job-page" role="tabpanel" aria-labelledby={`job-tab-${active}`} key={active}>
         <h3>{job.role}</h3>
         <p className="company">{job.company}</p>
+        <p className="summary">{job.summary}</p>
         <p className="period">
           {job.period}
           {job.period.endsWith('atual') && <span className="now">atual</span>}

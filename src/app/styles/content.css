@@ -245,6 +245,12 @@
   color: var(--accent);
   font-weight: 600;
 }
+.browser-page .summary {
+  margin: 0.2em 0 0;
+  color: var(--muted);
+  font-size: 0.88em;
+  max-width: 65ch;
+}
 .browser-page .period {
   margin: 0.15em 0 1em;
   color: var(--muted);

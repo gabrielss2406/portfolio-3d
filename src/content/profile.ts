@@ -14,6 +14,8 @@ export type Job = {
   company: string;
   role: string;
   period: string;
+  /** What the company does, one line. */
+  summary: string;
   /** "YYYY-MM" of the first month in `period`; orders the Experience view (the résumé keeps the PDF order). */
   start: string;
   /** Exact bullets of the résumé PDF. */
@@ -74,6 +76,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Engenheiro de Software Sênior',
       period: 'set/2026 - atual',
+      summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2026-09',
       metrics: [
         {value: '~800 mil', label: 'usuárias históricas'},
@@ -98,6 +101,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Desenvolvedor Backend Pleno',
       period: 'mai/2025 - set/2026',
+      summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2025-05',
       metrics: [
         {value: '3 s → 200 ms', label: 'latência (~93% menor)'},
@@ -123,6 +127,7 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Estagiário Full-stack',
       period: 'ago/2024 - abr/2025',
+      summary: 'App de treino e nutrição personalizados para mulheres, com planejamento de refeições por IA e comunidade.',
       start: '2024-08',
       stack: [
         {label: 'Mobile', items: ['React Native', 'Expo', 'Expo Notifications', 'Firebase']},
@@ -139,6 +144,7 @@ export const profile: Profile = {
       company: 'Upvox',
       role: 'Desenvolvedor Backend Sênior',
       period: 'ago/2026 - atual',
+      summary: 'Plataforma para experts criarem e venderem cursos com marca e domínio próprios, com ferramentas de IA personalizadas.',
       start: '2026-08',
       stack: [
         {label: 'Backend', items: ['Node.js', 'TypeScript', 'Fastify', 'BullMQ']},
@@ -156,6 +162,7 @@ export const profile: Profile = {
       company: 'Fluxo',
       role: 'Estagiário de Desenvolvimento',
       period: 'jan/2024 - jul/2024',
+      summary: 'Empresa de people analytics.',
       start: '2024-01',
       stack: [
         {label: 'Dados', items: ['Python', 'FastAPI', 'Pandas', 'SQL', 'Supabase']},
@@ -170,6 +177,7 @@ export const profile: Profile = {
       company: 'Instituto Nacional de Telecomunicações - Inatel',
       role: 'Monitor de Graduação',
       period: 'ago/2022 - dez/2025',
+      summary: 'Instituto de ensino e pesquisa em engenharia e telecomunicações, em Santa Rita do Sapucaí - MG.',
       start: '2022-08',
       stack: [
         {
@@ -190,6 +198,7 @@ export const profile: Profile = {
       company: 'Instituto Nacional de Telecomunicações - Inatel',
       role: 'Estagiário - NMAA',
       period: 'dez/2021 - dez/2023',
+      summary: 'Núcleo de Métodos Ativos de Aprendizagem do Inatel, com projetos em Moodle, PHP e Django.',
       start: '2021-12',
       stack: [{label: 'Plataformas', items: ['Moodle', 'PHP', 'Django', 'Python']}],
       bullets: ['Atuei no desenvolvimento, implementação, manutenção e suporte de métodos de aprendizagem ativa.'],
