@@ -250,6 +250,78 @@
   color: var(--muted);
   font: 0.8em var(--mono, monospace);
 }
+.browser-page .now {
+  margin-left: 0.7em;
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  color: var(--accent);
+  font-size: 0.85em;
+}
+.browser-page .metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  margin: 0 0 1em;
+}
+.browser-page .metrics div {
+  padding: 0.55em 0.9em;
+  border: 1px solid var(--line, #ffffff1f);
+  border-radius: 0.5em;
+}
+.browser-page .metrics dt {
+  color: var(--accent);
+  font: 700 1.3em / 1.2 var(--display);
+}
+.browser-page .metrics dd {
+  margin: 0.1em 0 0;
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.browser-page .stack {
+  margin: 1.2em 0 0;
+  max-width: 65ch;
+}
+.browser-page .stack summary {
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.browser-page .stack dl {
+  display: grid;
+  gap: 0.5em;
+  margin: 0.7em 0 0;
+  font-size: 0.88em;
+}
+.browser-page .stack dl > div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 0.8em;
+}
+.browser-page .stack dt {
+  color: var(--muted);
+  font: 0.85em var(--mono, monospace);
+}
+.browser-page .stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7em;
+  margin: 0;
+  line-height: 1.5;
+}
+.browser-page .stack dd span:not(:last-child):not(.with-hint)::after {
+  margin-left: 0.7em;
+  color: var(--muted);
+  content: '·';
+}
+.browser-page .stack dd .with-hint {
+  flex-basis: 100%;
+}
+.browser-page .stack small {
+  color: var(--muted);
+  font-size: 0.9em;
+}
 .browser-page ul {
   margin: 0;
   padding-left: 1.2em;

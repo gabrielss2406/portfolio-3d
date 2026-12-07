@@ -10,7 +10,21 @@ export type Project = {
   icon?: string;
 };
 
-export type Job = { company: string; role: string; period: string; bullets: string[] };
+export type Job = {
+  company: string;
+  role: string;
+  period: string;
+  /** "YYYY-MM" of the first month in `period`; orders the Experience view (the résumé keeps the PDF order). */
+  start: string;
+  /** Exact bullets of the résumé PDF. */
+  bullets: string[];
+  /** Highlighted figures, only ones stated in `bullets`. */
+  metrics?: {value: string; label: string}[];
+  /** Technologies grouped by area; an item with `hint` shows a short explanation next to its name. */
+  stack?: StackGroup[];
+};
+export type StackItem = string | {name: string; hint: string};
+export type StackGroup = {label: string; items: StackItem[]};
 export type Degree = { school: string; course: string; period: string };
 export type Highlight = { label: string; items: string[] };
 export type SkillGroup = { label: string; items: string };
@@ -60,6 +74,21 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Engenheiro de Software Sênior',
       period: 'set/2026 - atual',
+      start: '2026-09',
+      metrics: [
+        {value: '~800 mil', label: 'usuárias históricas'},
+        {value: '~15 mil', label: 'usuárias ativas por mês'},
+      ],
+      stack: [
+        {label: 'Backend', items: ['Node.js', 'TypeScript', 'Apollo GraphQL', 'Fastify', 'Python', 'FastAPI', 'Temporal', 'BullMQ', 'Strapi']},
+        {label: 'IA', items: ['AI Agents', 'MCP', 'IA/LLMs']},
+        {label: 'Dados', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Qdrant']},
+        {label: 'Front e mobile', items: ['React', 'Next.js', 'React Native', 'Expo', 'Firebase']},
+        {label: 'Arquitetura', items: ['BFF', 'Microsserviços', 'Eventos', 'Criptografia', 'Hashing', 'E-mail', 'Push']},
+        {label: 'Infra', items: ['Cloudflare', 'Linux', 'VPS', 'CI/CD']},
+        {label: 'Observabilidade', items: ['Grafana', 'Uptime Kuma', 'Amplitude']},
+        {label: 'Qualidade', items: ['Vitest', 'Testes']},
+      ],
       bullets: [
         'Responsável por decisões de arquitetura, definição de tecnologias, priorização e planejamento técnico, code review e mentoria de 1 desenvolvedor, mantendo interface direta com produto.',
         'Lidero tecnicamente a evolução do backend de uma plataforma com aproximadamente 800 mil usuárias históricas e 15 mil usuárias ativas por mês.',
@@ -69,6 +98,19 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Desenvolvedor Backend Pleno',
       period: 'mai/2025 - set/2026',
+      start: '2025-05',
+      metrics: [
+        {value: '3 s → 200 ms', label: 'latência (~93% menor)'},
+        {value: '-50%', label: 'custo de serviços de IA'},
+      ],
+      stack: [
+        {label: 'Backend', items: ['Node.js', 'TypeScript', 'GraphQL', 'Fastify', 'BullMQ', 'Strapi']},
+        {label: 'Arquitetura', items: ['BFF', 'Microsserviços', 'Eventos']},
+        {label: 'Performance', items: ['Redis (cache)']},
+        {label: 'Backoffice', items: ['React', 'Next.js', 'Firebase Auth', 'Unleash']},
+        {label: 'IA', items: ['OpenAI', 'Gemini', 'Algoritmos genéticos', 'Otimização de tokens']},
+        {label: 'Automação', items: ['n8n', 'Amplitude', 'Dashboards', 'Cron']},
+      ],
       bullets: [
         'Reconstruí a arquitetura de backend da plataforma e implementei o padrão BFF, com foco em escalabilidade, manutenibilidade, segurança e integração entre serviços.',
         'Otimizei operações críticas, reduzindo a latência de aproximadamente 3 s para 200 ms - melhoria de cerca de 93%.',
@@ -81,6 +123,13 @@ export const profile: Profile = {
       company: 'Mulher em Forma',
       role: 'Estagiário Full-stack',
       period: 'ago/2024 - abr/2025',
+      start: '2024-08',
+      stack: [
+        {label: 'Mobile', items: ['React Native', 'Expo', 'Expo Notifications', 'Firebase']},
+        {label: 'Backend', items: ['Node.js', 'TypeScript', 'GraphQL', 'Fastify']},
+        {label: 'Arquitetura', items: ['Microsserviços', 'BFF', 'Notificações', 'Rede social']},
+        {label: 'IA', items: ['n8n', 'OpenAI', 'RAG', 'Qdrant']},
+      ],
       bullets: [
         'Desenvolvi funcionalidades do aplicativo em React Native e participei da implantação de arquitetura de microsserviços com BFF.',
         'Criei agentes de IA com n8n e serviços de notificações e rede social, contribuindo para escalabilidade e evolução da plataforma.',
@@ -90,6 +139,14 @@ export const profile: Profile = {
       company: 'Upvox',
       role: 'Desenvolvedor Backend Sênior',
       period: 'ago/2026 - atual',
+      start: '2026-08',
+      stack: [
+        {label: 'Backend', items: ['Node.js', 'TypeScript', 'Fastify', 'BullMQ']},
+        {label: 'Multi-tenant', items: ['PostgreSQL', 'RLS', 'Domínio personalizado', 'Subdomínio automático']},
+        {label: 'Pagamentos e vídeo', items: ['Asaas', 'Bunny']},
+        {label: 'IA', items: ['Agentes de IA']},
+        {label: 'Qualidade e infra', items: ['Testes', 'Lint', 'CI/CD', 'VPS']},
+      ],
       bullets: [
         'Atuo na transformação de uma plataforma originalmente single-tenant para arquitetura multi-tenant, permitindo que múltiplos experts operem e comercializem cursos de forma independente.',
         'Realizo organização e refatoração do backend, buscando maior padronização, escalabilidade e manutenibilidade.',
@@ -99,6 +156,12 @@ export const profile: Profile = {
       company: 'Fluxo',
       role: 'Estagiário de Desenvolvimento',
       period: 'jan/2024 - jul/2024',
+      start: '2024-01',
+      stack: [
+        {label: 'Dados', items: ['Python', 'FastAPI', 'Pandas', 'SQL', 'Supabase']},
+        {label: 'Frontend', items: ['React', 'Next.js', 'shadcn/ui']},
+        {label: 'Deploy', items: ['Vercel']},
+      ],
       bullets: [
         'Atuei como desenvolvedor full-stack em diferentes frentes do projeto, incluindo o desenvolvimento de uma API de análise de dados em Python com FastAPI, frontend em React/Next.js e apoio em implantação, configuração de ambientes e operação da aplicação.',
       ],
@@ -107,6 +170,18 @@ export const profile: Profile = {
       company: 'Instituto Nacional de Telecomunicações - Inatel',
       role: 'Monitor de Graduação',
       period: 'ago/2022 - dez/2025',
+      start: '2022-08',
+      stack: [
+        {
+          label: 'Disciplinas',
+          items: [
+            {name: 'Banco de Dados 2', hint: 'SQL avançado, transações e otimização de consultas'},
+            {name: 'Cálculo Numérico', hint: 'métodos numéricos para resolver problemas matemáticos por computador'},
+            {name: 'Paradigmas de Programação', hint: '12 linguagens de paradigmas diferentes'},
+            {name: 'Algoritmos e Estruturas de Dados 1 e 2', hint: 'listas, árvores, grafos e análise de complexidade'},
+          ],
+        },
+      ],
       bullets: [
         'Atuei como monitor nas disciplinas Banco de Dados 2, Cálculo Numérico, Paradigmas de Programação e Algoritmos e Estruturas de Dados 1 e 2, apoiando estudantes em conceitos de programação, dados e resolução de problemas.',
       ],
@@ -115,6 +190,8 @@ export const profile: Profile = {
       company: 'Instituto Nacional de Telecomunicações - Inatel',
       role: 'Estagiário - NMAA',
       period: 'dez/2021 - dez/2023',
+      start: '2021-12',
+      stack: [{label: 'Plataformas', items: ['Moodle', 'PHP', 'Django', 'Python']}],
       bullets: ['Atuei no desenvolvimento, implementação, manutenção e suporte de métodos de aprendizagem ativa.'],
     },
   ],

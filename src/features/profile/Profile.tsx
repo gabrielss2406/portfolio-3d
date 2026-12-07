@@ -1,4 +1,4 @@
-import {useState, type CSSProperties, type KeyboardEvent} from 'react';
+import {useMemo, useState, type CSSProperties, type KeyboardEvent} from 'react';
 import {profile} from '../../content/profile';
 
 const slug = (text: string) =>
@@ -24,7 +24,8 @@ export function About() {
 
 /** The work history as a browser: each job is a tab (the company's initial is its favicon) and the page shows that job. */
 export function Experience() {
-  const jobs = profile.experience;
+  // The résumé keeps the PDF order; here the newest start comes first (current jobs can overlap).
+  const jobs = useMemo(() => [...profile.experience].sort((a, b) => b.start.localeCompare(a.start)), []);
   const [active, setActive] = useState(0);
   const job = jobs[active];
 
@@ -74,12 +75,48 @@ export function Experience() {
       <article className="browser-page" id="job-page" role="tabpanel" aria-labelledby={`job-tab-${active}`} key={active}>
         <h3>{job.role}</h3>
         <p className="company">{job.company}</p>
-        <p className="period">{job.period}</p>
+        <p className="period">
+          {job.period}
+          {job.period.endsWith('atual') && <span className="now">atual</span>}
+        </p>
+        {job.metrics && (
+          <dl className="metrics">
+            {job.metrics.map(m => (
+              <div key={m.label}>
+                <dt>{m.value}</dt>
+                <dd>{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <ul>
           {job.bullets.map(b => (
             <li key={b}>{b}</li>
           ))}
         </ul>
+        {job.stack && (
+          <details className="stack">
+            <summary>Tecnologias · {job.stack.reduce((n, g) => n + g.items.length, 0)}</summary>
+            <dl>
+              {job.stack.map(g => (
+                <div key={g.label}>
+                  <dt>{g.label}</dt>
+                  <dd>
+                    {g.items.map(it => {
+                      const {name, hint} = typeof it === 'string' ? {name: it, hint: ''} : it;
+                      return (
+                        <span key={name} className={hint ? 'with-hint' : undefined}>
+                          {name}
+                          {hint && <small> - {hint}</small>}
+                        </span>
+                      );
+                    })}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
         <div className="browser-cta" role="group" aria-label="Outras experiências">
           {newer ? (
             <button className="prev" onClick={() => go(active - 1)}>
