@@ -112,7 +112,7 @@
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 0 28px;
 }
-.screen-dashboard .projects li:last-child {
+.screen-dashboard .projects > li:last-child {
   border-bottom: 0;
 }
 
@@ -294,7 +294,7 @@
 .screen-layer .projects h3 {
   font-size: 22px;
 }
-.screen-layer .projects li {
+.screen-layer .projects > li {
   padding: 14px 0;
 }
 /* a rack unit is a thin strip: tabs on top, name on the left, services in a row */

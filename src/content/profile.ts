@@ -8,6 +8,12 @@ export type Project = {
   url: string;
   /** Optional icon, e.g. '/images/projects/trembao.png'. Without it the UI falls back to a generic folder. */
   icon?: string;
+  /** Technologies grouped by area; same shape as `Job.stack`. */
+  stack?: StackGroup[];
+  /** Detail blocks (features, architecture, ...), only with facts taken from the repos or given by the author. */
+  sections?: {title: string; items: string[]}[];
+  /** Extra links besides `url` (source, docs); only ones that were checked to exist. */
+  links?: {label: string; href: string}[];
 };
 
 export type Job = {
@@ -285,7 +291,9 @@ export const profile: Profile = {
     {
       name: 'Gestão Dezem Transportes',
       description: 'Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.',
-      url: '',
+      url: 'https://github.com/gabrielss2406/dezem-transportes',
+      icon: '/images/projects/dezem-transportes.png',
+      stack: [{label: 'Desktop', items: ['Electron', 'SQLite']}],
       resume: {
         title: 'Gestão Dezem Transportes - Aplicação desktop para gestão de frota',
         bullets: ['Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.'],
@@ -303,7 +311,128 @@ export const profile: Profile = {
         ],
       },
     },
-    { name: 'PlugMusic', description: 'Gerenciamento de músicas em pendrives.', url: '' },
-    { name: 'Heart Rate Collective Monitor', description: 'Monitoramento coletivo de frequência cardíaca.', url: '' },
+    // Entries below are not in the résumé PDF; facts come from the public GitHub repos (READMEs, package.json, source).
+    {
+      name: 'Planejador de Férias',
+      description:
+        'Sugere os melhores períodos de férias emendando fins de semana e feriados, dentro das regras da CLT. Exporta para o calendário (.ics) e tem férias em grupo com código compartilhado.',
+      url: 'https://github.com/gabrielss2406/planejador-ferias',
+      icon: '/images/projects/planejador-ferias.png',
+      sections: [
+        {
+          title: 'Funcionalidades',
+          items: [
+            'Busca os melhores períodos respeitando a CLT: até 3 períodos, o menor com 5 dias ou mais e o maior com 14 dias ou mais.',
+            'Considera feriados nacionais, estaduais e municipais, estes a partir de uma base aberta.',
+            'Copia o resumo do plano, baixa um ticket de viagem em PNG e exporta eventos .ics para Google Agenda, Outlook e Apple Calendário.',
+            'Guarda até 12 planos no navegador e marca o plano escolhido.',
+            'Férias em grupo: um código de 5 números reúne colegas, e cada um vê numa régua do ano o plano escolhido dos outros.',
+          ],
+        },
+        {
+          title: 'Como foi feito',
+          items: [
+            'O cálculo roda inteiro no navegador; só as férias em grupo usam um servidor Node com SQLite embutido.',
+            'Lógica de datas, feriados e validação do plano compartilhada entre navegador e servidor.',
+            'Empacotado em Docker, com páginas estáticas para SEO geradas no build.',
+          ],
+        },
+      ],
+      stack: [
+        {label: 'Frontend', items: ['React', 'TypeScript', 'Vite']},
+        {label: 'Servidor', items: ['Node.js', 'SQLite']},
+        {label: 'Infra', items: ['Docker', 'VPS']},
+      ],
+    },
+    {
+      name: 'FM Moneyball Scout',
+      description:
+        'Aplica a filosofia Moneyball ao Football Manager: importa listas de jogadores (.html), mostra os atributos em tabela interativa, salva visões e gera análise de perfil com IA. Em português, inglês e espanhol.',
+      url: 'https://github.com/gabrielss2406/FM-Moneyball-Scout',
+      icon: '/images/projects/fm-moneyball-scout.png',
+      sections: [
+        {
+          title: 'Ideia',
+          items: [
+            'Inspirado no Moneyball: em vez de estrelas e fama, usa estatísticas para achar jogadores bons e subvalorizados e montar um elenco competitivo com orçamento limitado.',
+          ],
+        },
+        {
+          title: 'Funcionalidades',
+          items: [
+            'Importa listas de jogadores exportadas do jogo (.html) e as mostra em tabela interativa.',
+            'Análise por IA do perfil, pontos fortes, fracos e potencial do jogador.',
+            'Visões salvas, com configurações de colunas e filtros.',
+            'Conta de usuário para guardar visões e histórico; interface em português, inglês e espanhol.',
+          ],
+        },
+      ],
+      stack: [
+        {label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Zustand', 'TanStack Query']},
+        {label: 'Formulários', items: ['React Hook Form', 'Zod']},
+        {label: 'Plataforma', items: ['Firebase Auth', 'Unleash', 'Tolgee']},
+      ],
+    },
+    {
+      name: 'ConnectFarm',
+      description:
+        'Projeto apresentado na Fetin 2024: a API coleta e disponibiliza dados ao app e faz as análises do painel web. Trabalho em equipe; minha parte foi a API, o painel web e o sistema de localização.',
+      url: 'https://connect-farm-web-app.vercel.app',
+      icon: '/images/projects/connectfarm.png',
+      links: [
+        {label: 'Código da API', href: 'https://github.com/gabrielss2406/ConnectFarm-API'},
+        {label: 'Código do painel', href: 'https://github.com/gabrielss2406/ConnectFarm-WebAPP'},
+      ],
+      sections: [
+        {
+          title: 'Partes do sistema',
+          items: [
+            'API em Python que coleta e disponibiliza dados ao aplicativo e faz as análises exibidas no painel web.',
+            'Painel web em Next.js, no ar na Vercel.',
+            'Sistema de localização: simulador e painel da balança.',
+            'Aplicativo móvel, feito por outra pessoa da equipe.',
+          ],
+        },
+        {title: 'Como foi feito', items: ['API com notificações push (OneSignal), autenticação por token e testes com Pytest.']},
+      ],
+      stack: [
+        {label: 'API', items: ['Python', 'FastAPI', 'Supabase', 'MongoDB', 'OneSignal', 'Pytest']},
+        {label: 'Painel web', items: ['Next.js', 'TypeScript']},
+        {label: 'Deploy', items: ['Vercel', 'Railway']},
+      ],
+    },
+    {
+      name: 'EloDrinks',
+      description: 'Painel web de um projeto da disciplina de Tópicos Especiais, em Next.js. Trabalho em equipe: o backend e o app são de colegas.',
+      url: 'https://elo-drinks-web.vercel.app',
+      icon: '/images/projects/elodrinks.png',
+      links: [{label: 'Código do painel', href: 'https://github.com/gabrielss2406/EloDrinksWeb'}],
+      stack: [
+        {label: 'Frontend', items: ['Next.js', 'TypeScript', 'React Query']},
+        {label: 'Deploy', items: ['Vercel']},
+      ],
+    },
+    {
+      name: 'Horta Inteligente',
+      description: 'Projeto pessoal para a horta de casa: um ESP publica leituras por MQTT e um servidor Node.js as expõe por API e painel.',
+      url: 'https://personal-api-horta-inteligente.6v8shu.easypanel.host',
+      links: [{label: 'Código', href: 'https://github.com/gabrielss2406/mqtt-horta-inteligente'}],
+      sections: [
+        {
+          title: 'Como funciona',
+          items: [
+            'Um microcontrolador ESP conversa com o servidor por MQTT.',
+            'O servidor Node.js oferece login, envio de comandos à horta, histórico e uma rota de saúde, além de um painel web.',
+            'Comandos e histórico exigem token JWT.',
+          ],
+        },
+        {title: 'Segurança', items: ['Helmet, limite de 100 requisições por IP a cada 15 minutos e CORS restrito aos domínios do projeto.']},
+      ],
+      stack: [
+        {label: 'Dispositivo', items: ['ESP (Arduino)', 'MQTT']},
+        {label: 'Servidor', items: ['Node.js', 'Express', 'Redis', 'JWT', 'Helmet']},
+        {label: 'Infra', items: ['Docker']},
+      ],
+    },
   ],
 };

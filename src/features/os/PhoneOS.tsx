@@ -4,6 +4,7 @@ import {ArrowIcon} from '../../components/icons';
 import {Contact} from '../contact/Contact';
 import {BatteryIcon, ChevronIcon, FolderIcon, MailIcon, SignalIcon, UserIcon, WifiIcon} from './icons';
 import {ProjectIcon} from './ProjectIcon';
+import {ProjectDetails} from '../projects/ProjectDetails';
 import {clockTime, useClock} from './useClock';
 
 type App = 'projects' | 'about' | 'contact';
@@ -22,6 +23,7 @@ function ProjectList({project, onOpen}: {project: number | null; onOpen: (i: num
         <ProjectIcon project={current} size={72} />
         <h2>{current.name}</h2>
         <p>{current.description}</p>
+        <ProjectDetails project={current} />
         {current.url ? (
           <a className="cta" href={current.url} target="_blank" rel="noreferrer">
             Visitar projeto <ArrowIcon />

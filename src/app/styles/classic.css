@@ -97,7 +97,7 @@
 .classic section p {
   font-size: 18px;
 }
-.classic .projects li:first-child {
+.classic .projects > li:first-child {
   padding-top: 0;
   border-top: 0;
 }

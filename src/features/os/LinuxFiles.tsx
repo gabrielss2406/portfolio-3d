@@ -2,6 +2,7 @@ import {profile} from '../../content/profile';
 import {ArrowIcon} from '../../components/icons';
 import {ChevronIcon, FolderIcon} from './icons';
 import {ProjectIcon} from './ProjectIcon';
+import {ProjectDetails} from '../projects/ProjectDetails';
 
 type Props = {project: number | null; onOpen: (index: number | null) => void};
 
@@ -29,6 +30,7 @@ export function LinuxFiles({project, onOpen}: Props) {
             <ProjectIcon project={current} size={64} />
             <h2>{current.name}</h2>
             <p>{current.description}</p>
+            <ProjectDetails project={current} />
             {current.url ? (
               <a className="cta" href={current.url} target="_blank" rel="noreferrer">
                 Visitar projeto <ArrowIcon />
