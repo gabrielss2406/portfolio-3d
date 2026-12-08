@@ -235,7 +235,7 @@ export const profile: Profile = {
   ],
   education: [
     { school: 'Instituto Nacional de Telecomunicações - Inatel', course: 'Bacharelado em Engenharia de Software', period: 'fev/2021 - dez/2025', logo: '/images/companies/inatel.png', status: 'Concluído', badge: 'Melhor aluno da turma' },
-    { school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019', status: 'Concluído' },
+    { school: 'SENAI Barbacena', course: 'Ensino Técnico em Tecnologia da Informação', period: 'mar/2017 - dez/2019', logo: '/images/companies/senai.png', status: 'Concluído' },
   ],
   highlights: [
     {
