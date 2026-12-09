@@ -18,9 +18,18 @@ const display = Bricolage_Grotesque({subsets: ['latin'], variable: '--display', 
 const body = Instrument_Sans({subsets: ['latin'], variable: '--body', display: 'swap'});
 const mono = JetBrains_Mono({subsets: ['latin'], variable: '--mono', display: 'swap'});
 
+const SITE = 'https://gabrielsiqueira.dev.br';
+const TITLE = 'Gabriel Siqueira | Engenheiro de Software Fullstack';
+const DESCRIPTION =
+  'Portfólio de Gabriel Siqueira, engenheiro de software fullstack (Node.js, TypeScript, Python, arquitetura de sistemas). Explore o escritório virtual em 3D e conheça os projetos.';
+
 export const metadata: Metadata = {
-  title: 'Gabriel Siqueira | Interactive Office',
-  description: 'Explore meu escritório virtual e conheça meus projetos de engenharia de software.',
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {canonical: '/'},
+  openGraph: {type: 'website', url: SITE, siteName: 'Gabriel Siqueira', title: TITLE, description: DESCRIPTION, locale: 'pt_BR'},
+  twitter: {card: 'summary', title: TITLE, description: DESCRIPTION},
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
