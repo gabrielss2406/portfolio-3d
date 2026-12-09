@@ -328,6 +328,7 @@ export const profile: Profile = {
         'Sugere os melhores períodos de férias emendando fins de semana e feriados, dentro das regras da CLT. Exporta para o calendário (.ics) e tem férias em grupo com código compartilhado.',
       url: 'https://github.com/gabrielss2406/planejador-ferias',
       icon: '/images/projects/planejador-ferias.png',
+      links: [{label: 'Site', href: 'https://planejadordeferias.gabrielsiqueira.dev.br'}],
       sections: [
         {
           title: 'Funcionalidades',
