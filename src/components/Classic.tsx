@@ -3,7 +3,7 @@ import {Projects} from '../features/projects/Projects';
 import {Stack} from '../features/architecture/Stack';
 import Github from '../features/github/Github';
 import {Contact, Resume} from '../features/contact/Contact';
-import {Education, Experience} from '../features/profile/Profile';
+import {About, Education, Experience} from '../features/profile/Profile';
 
 const SECTIONS = [
   ['sobre', 'Sobre'],
@@ -38,7 +38,7 @@ export default function Classic({onExit}: {onExit: () => void}) {
           <span>.</span>
         </h1>
         <p className="c-role">{profile.role}</p>
-        <p className="c-lede">{profile.about}</p>
+        <About />
       </header>
       <section id="projetos">
         <h2>Projetos</h2>

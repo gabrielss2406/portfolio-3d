@@ -12,15 +12,7 @@ const slug = (text: string) =>
 /** A stable colour per company, so the tabs of one employer look alike. */
 const hue = (text: string) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
-export function About() {
-  return (
-    <>
-      <p>{profile.about}</p>
-      <p>{profile.interests}</p>
-      <p>{profile.languages.join(' · ')}</p>
-    </>
-  );
-}
+export {About} from './About';
 
 /** The work history as a browser: each job is a tab (the company's initial is its favicon) and the page shows that job. */
 export function Experience() {

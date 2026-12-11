@@ -4,6 +4,7 @@ import type {PanelAction, ServerKey} from '../domain/types';
 import {ServerScreen} from '../features/architecture/ServerScreen';
 import {Overlay} from './Overlay';
 import {Panel} from './Panel';
+import {AboutDialog} from './AboutDialog';
 import {Reader} from './Reader';
 import {PanelContent, type ContentProps} from './PanelContent';
 import {ScreenWindow} from './ScreenWindow';
@@ -30,6 +31,11 @@ export function Dialog({action, onClose, onOpen, hold, zoomed, fromSeat, onReade
   const presentation = presentationOf(action);
   const title = panelTitle(action);
   const body = <PanelContent action={action} {...content} />;
+
+  if (action === 'content.about') {
+    if (hold) return null;
+    return <AboutDialog title={title} onClose={onClose}>{body}</AboutDialog>;
+  }
 
   if (action === 'content.resume' || action === 'content.contact') {
     if (hold) return null;
