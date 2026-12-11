@@ -74,7 +74,7 @@ export default function Classic({onExit}: {onExit: () => void}) {
         <h2>Contato</h2>
         <div>
           <Contact />
-          <Resume />
+          <div id="curriculo"><Resume /></div>
         </div>
       </section>
     </div>

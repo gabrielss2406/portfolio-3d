@@ -3,7 +3,8 @@ import {useEffect, useRef, useState} from 'react';
 import {profile} from '../content/profile';
 import {HOUR_DAY, HOUR_NIGHT, SOLO_SECTIONS, type AmbientSection} from '../domain/ambient';
 import {parentOf, presentationOf} from '../domain/presentation';
-import type {Spot} from '../domain/sections';
+import {NAV, type Spot} from '../domain/sections';
+import {actionFromHash, SECTION_LINKS} from '../domain/sectionLinks';
 import {isAmbientAction, isPanelAction, type PanelAction, type ServerKey} from '../domain/types';
 import type {OfficeEngine} from '../experience/core/OfficeEngine';
 import {ServerArrows} from '../features/architecture/ServerArrows';
@@ -45,6 +46,8 @@ export default function Office() {
   const audio = useAmbientAudio({onError: notify, rainOn: settings.rain, windowOpen: settings.window});
 
   const dispatch = (action: string, id: string) => {
+    const section = Object.entries(SECTION_LINKS).find(([, target]) => target === action)?.[0];
+    if (section && !classic) window.history.replaceState(window.history.state, '', `#${section}`);
     // Sound and RGB open their own small control with the camera on the object: any other action closes it first, so it never stays
     // open behind the new panel. Actions that fly the camera themselves (panels, seats) do not need the camera sent home first.
     if (ambient.open && ambient.section && SOLO_SECTIONS.includes(ambient.section) && !isAmbientAction(action)) {
@@ -92,6 +95,9 @@ export default function Office() {
 
   function closePanel() {
     setPanel('');
+    if (actionFromHash(window.location.hash)) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
     // Opened from a seat without moving the camera: closing leaves it there too.
     if (!screen.inPlace) engineRef.current?.home();
   }
@@ -114,6 +120,37 @@ export default function Office() {
   }
   const backRef = useRef(back);
   backRef.current = back;
+
+  const dispatchRef = useRef(dispatch);
+  dispatchRef.current = dispatch;
+  useEffect(() => {
+    if (!ready && !classic) return;
+    let frame = 0;
+    const openHash = (event?: Event) => {
+      cancelAnimationFrame(frame);
+      const action = actionFromHash(window.location.hash);
+      if (classic) {
+        // Classic mode uses the same section anchors, without loading a camera.
+        if (action) frame = requestAnimationFrame(() => {
+          const anchor = action === 'content.resume' ? 'curriculo' :
+            Object.keys(SECTION_LINKS).find(key => SECTION_LINKS[key as keyof typeof SECTION_LINKS] === action);
+          if (anchor) document.getElementById(anchor)?.scrollIntoView();
+        });
+        return;
+      }
+      if (!window.location.hash) { if (event) backRef.current(); return; }
+      if (!action) return;
+      setFocus(false);
+      const item = NAV.find(item => item.action === action);
+      dispatchRef.current(action, item?.assetId ?? 'resume-folder');
+    };
+    openHash();
+    window.addEventListener('hashchange', openHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', openHash);
+    };
+  }, [ready, classic]);
 
   function toggleClassic() {
     setClassic(v => !v);
