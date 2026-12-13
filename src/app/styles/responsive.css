@@ -78,11 +78,11 @@
   .c-brand {
     display: none;
   }
-  .classic section {
+  .classic > section {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .classic section > h2 {
+  .classic > section > h2 {
     position: static;
   }
 }
@@ -127,4 +127,40 @@
     top: 22px;
     right: 18px;
   }
+}
+
+/* Touch navigation and full-width reading on small screens. */
+.mobile-project-view {position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;max-height:100%}
+.mobile-project-close {align-self:flex-end;margin-bottom:10px;min-height:44px}
+@media (max-width: 700px) {
+  nav[aria-label="Navegação rápida"] {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 20px);max-width:480px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;gap:2px}
+  nav[aria-label="Navegação rápida"] button {min-height:44px;padding:8px 3px;font-size:12px;color:var(--text)}
+  .ambient {bottom:calc(122px + env(safe-area-inset-bottom))}
+  main > footer {display:none}
+  .top-actions .btn {min-height:44px}
+  .hint {max-width:calc(100vw - 36px);pointer-events:none}
+  .overlay {padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .mobile-project-view {width:100%;height:100%}
+  .mobile-project-view .phone {width:100%;height:auto;flex:1;min-height:0;padding:0;border-radius:16px}
+  .mobile-project-view .phone::before {display:none}
+  .mobile-project-view .ph-screen {border-radius:16px}
+  .mobile-project-view .ph-status {display:none}
+  .ph-bar button {min-width:44px;min-height:44px}
+  .ph-body {min-height:0;overscroll-behavior:contain}
+  .ph-list button {min-height:72px}
+  .ph-list button > span {min-width:0;flex:1}
+  .ph-list svg, .ph-list img {flex-shrink:0}
+  .ph-detail {overflow-wrap:anywhere}
+  .ph-nav {min-height:44px}
+  .panel {max-height:85dvh}
+  .panel-head button, .titlebar button, .server-close {min-width:44px;min-height:44px}
+  .c-bar {bottom:auto;display:flex;flex-wrap:wrap;gap:8px;width:auto;padding:10px 18px;max-width:none}
+  .c-bar .btn {order:-1;min-height:44px}
+  .c-links {flex:1 1 100%;min-width:0;gap:0}
+  .c-links a {display:flex;align-items:center;min-height:44px;padding:8px 12px}
+  .c-hero {padding:48px 0 36px;scroll-margin-top:130px}
+  .c-hero h1 {font-size:clamp(42px,12vw,72px)}
+  .classic > section {scroll-margin-top:132px;padding:30px 0}
+  .classic > section p {font-size:16px}
+  .classic .projects > li, .classic .projects > li:first-child {padding:18px}
 }

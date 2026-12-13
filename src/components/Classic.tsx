@@ -38,6 +38,11 @@ export default function Classic({onExit}: {onExit: () => void}) {
           <span>.</span>
         </h1>
         <p className="c-role">{profile.role}</p>
+        <div className="c-hero-actions">
+          <a className="btn" href="#projetos">Ver projetos</a>
+          <a className="btn" href="#contato">Entrar em contato</a>
+          <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">Currículo PDF</a>
+        </div>
         <About />
       </header>
       <section id="projetos">

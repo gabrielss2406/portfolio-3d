@@ -54,7 +54,7 @@ function ProjectList({project, onOpen}: {project: string | null; onOpen: (i: str
 
 /** A phone: home screen with apps, each with an app bar and a back button; the bottom pill goes home. */
 export function PhoneOS() {
-  const [app, setApp] = useState<App | null>(null);
+  const [app, setApp] = useState<App | null>('projects');
   const [project, setProject] = useState<string | null>(null);
   const now = useClock();
   const current = APPS.find(a => a.id === app);

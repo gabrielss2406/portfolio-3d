@@ -143,3 +143,8 @@ Divergências restantes:
 - Catálogo compartilhado ordenado com IDs estáveis, resumos e destaques (TremBão, Planejador, ConnectFarm). Linux preservado, pastas informativas, tecnologias, caminho clicável e retorno com foco/rolagem restaurados. Celular usa IDs e resumos; clássico usa detalhes expansíveis. Links distinguem site e código. Stack de TremBão e MySQL do TCC registrados a partir dos fatos existentes.
 - npm run check passou após os ajustes finais; npm run build passou antes do último ajuste de foco e conteúdo. Pendentes: inspeção visual e capturas, validação online dos links e revisão aprofundada de contexto/participação. Nenhuma fase concluída.
 - Antes do envio: npm run check e npm run build passaram novamente com os ajustes finais.
+
+## Usabilidade mobile e modo clássico
+- Atalhos mobile em grade 4x2 com alvos de 44px; navegação oculta ao abrir conteúdo, controles elevados e margens de safe area. Projetos abrem direto na lista, com botão explícito de retorno e área de leitura ampliada. Desktop Linux preservado.
+- Clássico: corrigido vazamento de grid para seções internas; menu responsivo em duas linhas, ações diretas para projetos/contato/PDF, cards e espaçamentos de leitura.
+- npm run check e npm run build passaram. Captura por Chrome headless tentada; inspeção em dispositivo físico pendente. Nenhuma fase concluída.

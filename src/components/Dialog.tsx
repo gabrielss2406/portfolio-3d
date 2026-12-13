@@ -49,7 +49,7 @@ export function Dialog({action, onClose, onOpen, hold, zoomed, fromSeat, onReade
 
   switch (presentation.kind) {
     case 'screen':
-      if (action === 'content.projects') return <Overlay onClose={onClose}>{body}</Overlay>;
+      if (action === 'content.projects') return <Overlay onClose={onClose}><div className="mobile-project-view"><button className="mobile-project-close btn" onClick={onClose}>Voltar ao escritório</button>{body}</div></Overlay>;
       return (
         <ScreenWindow variant={presentation.variant} title={title} onClose={onClose}>
           {body}

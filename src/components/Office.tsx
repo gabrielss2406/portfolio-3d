@@ -218,7 +218,7 @@ export default function Office() {
         onGlow={id => engineRef.current?.highlight(id)}
       />
       {!ready && <div className="loading">Montando escritório…</div>}
-      {!focus && !panel && <aside className="hint">{hover || DEFAULT_HINT}</aside>}
+      {!focus && !panel && <aside className="hint">{hover || (wide ? DEFAULT_HINT : 'Toque nos atalhos abaixo para explorar')}</aside>}
       <AmbientPanel
         open={ambient.open}
         section={ambient.section}
@@ -235,7 +235,7 @@ export default function Office() {
         onOverview={closePanel}
         hideButtons={!!panel}
       />
-      {!focus && <QuickNav onSelect={item => dispatch(item.action, item.assetId)} />}
+      {!focus && !panel && <QuickNav onSelect={item => dispatch(item.action, item.assetId)} />}
       {!focus && <Footer eggs={office.eggs.length} />}
       {panel?.startsWith('server.') && screen.embedded && <ServerArrows active={panel.slice(7) as ServerKey} onSelect={setPanel} />}
       {panel && screen.focused && (
