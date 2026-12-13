@@ -50,6 +50,7 @@ export class OfficeEngine {
   private paused = false;
   private season: SceneSettings['season'] = 'auto';
   private nextThemeCheck = 0;
+  private gymTween: gsap.core.Tween | undefined;
 
   constructor(
     private readonly host: HTMLElement,
@@ -113,6 +114,31 @@ export class OfficeEngine {
   /** Pushes the coffee-table mug one step; true once it has fallen. */
   pushMug(): boolean {
     return this.mugPush?.push() ?? false;
+  }
+
+  /** Small settling wobble, keeping the lowest point on the floor. */
+  nudgeDumbbell(id: string) {
+    const dumbbell = this.object(id);
+    if (!dumbbell || this.gymTween?.isActive() || prefersReducedMotion()) return;
+    const restY = dumbbell.position.y;
+    const restZ = dumbbell.rotation.z;
+    const bounds = new T.Box3().setFromObject(dumbbell);
+    const floorY = bounds.min.y;
+    const motion = {angle: 0};
+    this.gymTween = gsap.to(motion, {
+      keyframes: [{angle: 0.1, duration: 0.12}, {angle: -0.045, duration: 0.18}, {angle: 0.018, duration: 0.16}, {angle: 0, duration: 0.18}],
+      ease: 'power1.inOut',
+      onUpdate: () => {
+        dumbbell.rotation.z = restZ + motion.angle;
+        dumbbell.position.y = restY;
+        bounds.setFromObject(dumbbell);
+        dumbbell.position.y += floorY - bounds.min.y;
+      },
+      onComplete: () => {
+        dumbbell.position.y = restY;
+        dumbbell.rotation.z = restZ;
+      },
+    });
   }
 
   /** Flies the camera onto a seat; the desk chair also swivels to face the desk. Returns false if the seat is missing. */
@@ -189,6 +215,7 @@ export class OfficeEngine {
 
   dispose() {
     this.disposed = true;
+    this.gymTween?.kill();
     this.highlighter.clear();
     cancelAnimationFrame(this.frame);
     this.observer.disconnect();

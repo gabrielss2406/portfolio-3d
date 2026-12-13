@@ -19,7 +19,7 @@ const APPS: {id: App; label: string; Icon: typeof FolderIcon}[] = [
 /** A GNOME-style Linux desktop: top bar, dock, and one window at a time (Files or Terminal). */
 export function LinuxDesktop({terminal, framed}: Props) {
   const [app, setApp] = useState<App | null>('files');
-  const [project, setProject] = useState<number | null>(null);
+  const [project, setProject] = useState<string | null>(null);
   const now = useClock();
   const title = APPS.find(a => a.id === app)?.label;
 

@@ -132,3 +132,14 @@ Divergências restantes:
 - Dados: `Degree` ganhou `logo?`, `status?`, `summary?`; `Highlight.items` virou `{title, issuer?, year?}`; `highlightText` mantém o texto do currículo (`ResumePaper`).
 - Pendente (usuário fornece): logo do SENAI e `summary` de cada curso. Sem eles, cai na inicial colorida e sem resumo.
 - Verificado: `npm run build`. Inspeção visual (drawer, clássico, mobile) ainda não feita.
+
+## Correção do halter interativo
+- A ação egg.gym agora chama OfficeEngine.liftDumbbell: duas elevações breves e retorno à altura original, sem acumular animações em cliques repetidos; tween cancelado no dispose. Reduced motion mantém somente a mensagem. dumbbell-2 continua decorativo conforme INTERACTIONS.md.
+- npm run check passou (66 assets, 22 interativos; 4 cenas de ambiente). Inspeção visual no navegador pendente; nenhuma fase marcada como concluída.
+- npm run build também passou. A animação ainda requer conferência visual.
+- Ajuste após feedback: elevação substituída por balanço amortecido de ~0,64 s (nudgeDumbbell), mantendo o ponto inferior na altura de repouso e restaurando a pose original. npm run check passou; inspeção visual pendente.
+
+## Projetos: primeira rodada de apresentação
+- Catálogo compartilhado ordenado com IDs estáveis, resumos e destaques (TremBão, Planejador, ConnectFarm). Linux preservado, pastas informativas, tecnologias, caminho clicável e retorno com foco/rolagem restaurados. Celular usa IDs e resumos; clássico usa detalhes expansíveis. Links distinguem site e código. Stack de TremBão e MySQL do TCC registrados a partir dos fatos existentes.
+- npm run check passou após os ajustes finais; npm run build passou antes do último ajuste de foco e conteúdo. Pendentes: inspeção visual e capturas, validação online dos links e revisão aprofundada de contexto/participação. Nenhuma fase concluída.
+- Antes do envio: npm run check e npm run build passaram novamente com os ajustes finais.

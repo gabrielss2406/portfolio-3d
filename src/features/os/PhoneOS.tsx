@@ -1,3 +1,4 @@
+import {projects, projectLinkLabel} from '../projects/catalog';
 import {useState} from 'react';
 import {profile} from '../../content/profile';
 import {ArrowIcon} from '../../components/icons';
@@ -15,8 +16,8 @@ const APPS: {id: App; label: string; Icon: typeof FolderIcon}[] = [
   {id: 'contact', label: 'Contato', Icon: MailIcon},
 ];
 
-function ProjectList({project, onOpen}: {project: number | null; onOpen: (i: number) => void}) {
-  const current = project === null ? null : profile.projects[project];
+function ProjectList({project, onOpen}: {project: string | null; onOpen: (i: string) => void}) {
+  const current = project === null ? null : projects.find(p => p.id === project);
   if (current)
     return (
       <article className="ph-detail">
@@ -26,7 +27,7 @@ function ProjectList({project, onOpen}: {project: number | null; onOpen: (i: num
         <ProjectDetails project={current} />
         {current.url ? (
           <a className="cta" href={current.url} target="_blank" rel="noreferrer">
-            Visitar projeto <ArrowIcon />
+            {projectLinkLabel(current.url)} <ArrowIcon />
           </a>
         ) : (
           <p className="soon">Link ainda não disponível</p>
@@ -35,13 +36,13 @@ function ProjectList({project, onOpen}: {project: number | null; onOpen: (i: num
     );
   return (
     <ul className="ph-list">
-      {profile.projects.map((p, i) => (
-        <li key={p.name}>
-          <button onClick={() => onOpen(i)}>
+      {projects.map((p, i) => (
+        <li key={p.id}>
+          <button onClick={() => onOpen(p.id)}>
             <ProjectIcon project={p} size={44} />
             <span>
               <strong>{p.name}</strong>
-              <small>{p.description}</small>
+              <small>{p.summary}</small>
             </span>
             <ChevronIcon dir="right" />
           </button>
@@ -54,7 +55,7 @@ function ProjectList({project, onOpen}: {project: number | null; onOpen: (i: num
 /** A phone: home screen with apps, each with an app bar and a back button; the bottom pill goes home. */
 export function PhoneOS() {
   const [app, setApp] = useState<App | null>(null);
-  const [project, setProject] = useState<number | null>(null);
+  const [project, setProject] = useState<string | null>(null);
   const now = useClock();
   const current = APPS.find(a => a.id === app);
 

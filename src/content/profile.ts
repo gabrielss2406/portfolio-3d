@@ -1,6 +1,11 @@
 import type { ServerKey } from '../domain/types';
 
 export type Project = {
+  id: string;
+  summary: string;
+  featured?: boolean;
+  context?: string;
+  participation?: string;
   name: string;
   /** Exact heading and bullets of the project in the résumé PDF; only the projects listed there have it. */
   resume?: { title: string; bullets: string[] };
@@ -286,6 +291,8 @@ export const profile: Profile = {
   resume: '/curriculo-gabriel-siqueira.pdf',
   projects: [
     {
+      stack: [{label: 'Aplicação', items: ['Next.js', 'Fastify']}],
+      id: 'trembao', summary: 'SaaS de pedidos e cardápio digital', featured: true,
       name: 'TremBão',
       description:
         'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Next.js e Fastify, arquitetura multi-tenant e PWA individualizada para cada cliente. Em operação com 5 clientes reais.',
@@ -299,6 +306,7 @@ export const profile: Profile = {
       },
     },
     {
+      id: 'dezem', summary: 'Gestão de frota no desktop', featured: false,
       name: 'Gestão Dezem Transportes',
       description: 'Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.',
       url: 'https://github.com/gabrielss2406/dezem-transportes',
@@ -310,6 +318,8 @@ export const profile: Profile = {
       },
     },
     {
+      stack: [{label: 'Dados', items: ['MySQL']}],
+      id: 'tcc', summary: 'IA aplicada a consultas MySQL', featured: false,
       name: 'TCC: otimização de consultas MySQL com IA',
       description:
         'Abordagem baseada em IA para propor índices e reescritas de consultas MySQL, com execução comparativa e análise de métricas de performance.',
@@ -323,6 +333,7 @@ export const profile: Profile = {
     },
     // Entries below are not in the résumé PDF; facts come from the public GitHub repos (READMEs, package.json, source).
     {
+      id: 'ferias', summary: 'Planejamento de férias individual e em grupo', featured: true,
       name: 'Planejador de Férias',
       description:
         'Sugere os melhores períodos de férias emendando fins de semana e feriados, dentro das regras da CLT. Exporta para o calendário (.ics) e tem férias em grupo com código compartilhado.',
@@ -356,6 +367,9 @@ export const profile: Profile = {
       ],
     },
     {
+      id: 'moneyball',
+      summary: 'Dados e IA para explorar jogadores no Football Manager.',
+      featured: false,
       name: 'FM Moneyball Scout',
       description:
         'Aplica a filosofia Moneyball ao Football Manager: importa listas de jogadores (.html), mostra os atributos em tabela interativa, salva visões e gera análise de perfil com IA. Em português, inglês e espanhol.',
@@ -385,6 +399,9 @@ export const profile: Profile = {
       ],
     },
     {
+      id: 'connectfarm',
+      summary: 'API, painel e localização para um projeto de agricultura.',
+      featured: true,
       name: 'ConnectFarm',
       description:
         'Projeto apresentado na Fetin 2024: a API coleta e disponibiliza dados ao app e faz as análises do painel web. Trabalho em equipe; minha parte foi a API, o painel web e o sistema de localização.',
@@ -413,6 +430,9 @@ export const profile: Profile = {
       ],
     },
     {
+      id: 'elodrinks',
+      summary: 'Painel web desenvolvido em equipe na faculdade.',
+      featured: false,
       name: 'EloDrinks',
       description: 'Painel web de um projeto da disciplina de Tópicos Especiais, em Next.js. Trabalho em equipe: o backend e o app são de colegas.',
       url: 'https://elo-drinks-web.vercel.app',
@@ -424,6 +444,9 @@ export const profile: Profile = {
       ],
     },
     {
+      id: 'horta',
+      summary: 'Monitoramento e comandos para a horta de casa via MQTT.',
+      featured: false,
       name: 'Horta Inteligente',
       description: 'Projeto pessoal para a horta de casa: um ESP publica leituras por MQTT e um servidor Node.js as expõe por API e painel.',
       url: 'https://personal-api-horta-inteligente.6v8shu.easypanel.host',

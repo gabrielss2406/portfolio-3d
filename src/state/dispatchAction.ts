@@ -52,6 +52,7 @@ export function dispatchAction({engine, classic, openPanel, openAmbient, setting
   } else if (action.startsWith('egg.')) {
     settings.discover(action);
     if (action === 'egg.botafogo') settings.set({rgb: '#eeeeee'});
+    if (action === 'egg.gym' && !classic) engine?.nudgeDumbbell(id);
     if (action === 'egg.junimo') {
       const junimo = engine?.object('junimo');
       if (junimo) {
