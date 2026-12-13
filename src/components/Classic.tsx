@@ -1,3 +1,4 @@
+import {DesktopNotice} from './DesktopNotice';
 import {profile} from '../content/profile';
 import {Projects} from '../features/projects/Projects';
 import {Stack} from '../features/architecture/Stack';
@@ -43,6 +44,7 @@ export default function Classic({onExit}: {onExit: () => void}) {
           <a className="btn" href="#contato">Entrar em contato</a>
           <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">Currículo PDF</a>
         </div>
+        <DesktopNotice />
         <About />
       </header>
       <section id="projetos">

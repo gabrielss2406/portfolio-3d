@@ -1,4 +1,5 @@
 'use client';
+import {DesktopNotice} from './DesktopNotice';
 import {useEffect, useRef, useState} from 'react';
 import {profile} from '../content/profile';
 import {HOUR_DAY, HOUR_NIGHT, SOLO_SECTIONS, type AmbientSection} from '../domain/ambient';
@@ -203,6 +204,7 @@ export default function Office() {
             {focus ? 'Sair do foco' : 'Modo foco'}
           </button>
         </div>
+        <DesktopNotice />
       </header>
       {error && (
         <p role="alert" className="error">

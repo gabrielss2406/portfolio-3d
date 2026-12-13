@@ -148,3 +148,10 @@ Divergências restantes:
 - Atalhos mobile em grade 4x2 com alvos de 44px; navegação oculta ao abrir conteúdo, controles elevados e margens de safe area. Projetos abrem direto na lista, com botão explícito de retorno e área de leitura ampliada. Desktop Linux preservado.
 - Clássico: corrigido vazamento de grid para seções internas; menu responsivo em duas linhas, ações diretas para projetos/contato/PDF, cards e espaçamentos de leitura.
 - npm run check e npm run build passaram. Captura por Chrome headless tentada; inspeção em dispositivo físico pendente. Nenhuma fase concluída.
+
+## Terminal e currículo no celular
+- Terminal com saída rolável, campo separado, fonte de entrada 16px, autocorreção desligada, atalhos de comandos e histórico por setas; janela expandida no mobile mantendo o visual do PC. Captura em 390px apontou corte horizontal, corrigido limitando a largura da janela e usando input flexível.
+- Download do currículo fixo no canto inferior direito do leitor (também desktop), com atributo download e espaço reservado no final. Mesmo documento do PC, sem alteração profissional.
+- Aviso mobile de navegação pelo escritório no computador, tanto na cena quanto no modo clássico.
+- npm run check passou após a correção final de CSS. npm run build passou antes dessa última correção de CSS. Teclado virtual e download em dispositivo físico pendentes.
+- Build final antes do envio: npm run build passou com todos os ajustes de CSS.

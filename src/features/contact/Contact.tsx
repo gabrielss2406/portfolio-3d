@@ -157,7 +157,7 @@ export function Contact() {
 
 export function Resume() {
   return profile.resume ? (
-    <a className="cta" href={profile.resume}>
+    <a className="cta resume-download" href={profile.resume} download>
       Baixar currículo <ArrowIcon />
     </a>
   ) : (

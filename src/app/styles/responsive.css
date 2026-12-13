@@ -164,3 +164,42 @@
   .classic > section p {font-size:16px}
   .classic .projects > li, .classic .projects > li:first-child {padding:18px}
 }
+
+.desktop-notice {display:none}
+.terminal {display:flex;flex-direction:column;min-height:0}
+.terminal-output {overflow:auto;overscroll-behavior:contain;max-height:50dvh;white-space:pre-wrap}
+.terminal-shortcuts {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.terminal-shortcuts button {min-height:36px;padding:4px 10px;border:1px solid #9ce9b533;border-radius:6px;font:inherit}
+.terminal-shortcuts button:hover {background:#9ce9b514}
+.terminal form {flex-shrink:0;align-items:center}
+.resume-reader {padding-bottom:90px}
+.resume-reader .resume-download {position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0005;text-decoration:none}
+@media (max-width: 899px) {
+  .desktop-notice {display:block;font-size:12px;line-height:1.5;color:var(--muted);max-width:42ch;margin:10px 0 0}
+  main > header .desktop-notice {flex:1 1 100%;margin-top:8px;font-size:12px}
+  .classic .desktop-notice {padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+  .screen-terminal {display:flex;flex-direction:column;width:100%;height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:100%}
+  .screen-terminal .titlebar {flex-shrink:0}
+  .screen-terminal .screen-body {flex:1;min-height:0;display:flex;padding:14px;overflow:hidden}
+  .screen-terminal .terminal {flex:1;min-width:0;font-size:14px}
+  .screen-terminal .terminal-output {flex:1;max-height:none;min-height:0}
+  .screen-terminal .terminal input {font-size:16px;min-height:44px}
+  .screen-terminal .terminal .btn {min-height:44px;padding:8px}
+  .terminal-shortcuts {gap:6px}
+  .terminal-shortcuts button {min-height:44px}
+  .resume-reader {padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .resume-reader .rp-sheet {overflow-wrap:anywhere}
+  .hint {display:none}
+}
+
+@media (max-width: 899px) {
+  .screen-terminal {min-width:0;max-width:calc(100vw - 20px)}
+  .screen-terminal .screen-body {min-width:0}
+  .screen-terminal .terminal {width:100%;max-width:100%}
+  .screen-terminal .terminal input {flex:1;width:0}
+  .screen-terminal .terminal-shortcuts {min-width:0;max-width:100%}
+}
+
+.overlay {min-width:0;grid-template-columns:minmax(0,1fr)}
+.resume-paper {grid-template-columns:minmax(0,1fr);min-width:0}
+.rp-sheet {min-width:0;overflow-wrap:anywhere}
