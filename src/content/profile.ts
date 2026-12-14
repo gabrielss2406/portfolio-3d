@@ -291,6 +291,19 @@ export const profile: Profile = {
   resume: '/curriculo-gabriel-siqueira.pdf',
   projects: [
     {
+      id: 'notachef',
+      name: 'NotaChef',
+      summary: 'Gestão de NFC-e com automação de WhatsApp e IA.',
+      description: 'Sistema para gestão e auditoria de NFC-e. Desenvolvi o backend/API e as automações em n8n com IA para automatizar o atendimento pelo WhatsApp.',
+      featured: false,
+      url: '',
+      stack: [
+        {label: 'Backend', items: ['Node.js', 'TypeScript', 'Fastify']},
+        {label: 'Dados', items: ['PostgreSQL', 'Drizzle ORM']},
+        {label: 'Automação', items: ['n8n', 'IA', 'WhatsApp']},
+      ],
+    },
+    {
       stack: [{label: 'Aplicação', items: ['Next.js', 'Fastify']}],
       id: 'trembao', summary: 'SaaS de pedidos e cardápio digital', featured: true,
       name: 'TremBão',
