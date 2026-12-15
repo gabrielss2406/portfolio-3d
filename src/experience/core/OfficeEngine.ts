@@ -39,6 +39,7 @@ export class OfficeEngine {
   private readonly garden: Garden;
   private readonly stage = new ScreenStage(this.scene);
   private readonly world: OfficeWorld;
+  private readonly introTweens: gsap.core.Tween[];
   private readonly highlighter = new Highlighter();
   private readonly hotspots = new Hotspots();
   private readonly picking: Picking;
@@ -67,6 +68,7 @@ export class OfficeEngine {
 
     this.cameraCtl = new CameraController(r.domElement);
     this.world = buildOffice(this.scene, prefersReducedMotion());
+    this.introTweens = [...this.world.tweens];
     this.garden = new Garden(this.scene, this.world);
     const mug = this.world.objects.get('coffee-mug');
     this.mugPush = mug && new MugPush(mug, this.world.tweens);
@@ -174,6 +176,8 @@ export class OfficeEngine {
    * it. Returns the screen's aspect ratio and a promise for the end of the camera move, or null if there is no such plane.
    */
   focusScreen(assetId: string, meshName: string, opts: {pull?: number; glow: number; fill?: number}): {aspect: number; done: Promise<void>} | null {
+    // Deep links can focus before the drop-in ends; measure the screen at its final position.
+    this.introTweens.splice(0).forEach(tween => tween.progress(1));
     const root = this.object(assetId);
     const focus = root && this.stage.focus(root, meshName, opts);
     if (!focus) return null;

@@ -294,14 +294,37 @@ export const profile: Profile = {
       id: 'notachef',
       name: 'NotaChef',
       icon: '/images/projects/notachef.png',
-      summary: 'Gestão de NFC-e com automação de WhatsApp e IA.',
-      description: 'Sistema para gestão e auditoria de NFC-e. Desenvolvi o backend/API e as automações em n8n com IA para automatizar o atendimento pelo WhatsApp.',
+      summary: 'Gestão e auditoria de NFC-e',
+      description: 'Sistema para gestão e auditoria de notas fiscais de consumidor eletrônicas (NFC-e), com atendimento pelo WhatsApp automatizado por fluxos em n8n integrados a IA.',
       featured: false,
       url: '',
       stack: [
         {label: 'Backend', items: ['Node.js', 'TypeScript', 'Fastify']},
         {label: 'Dados', items: ['PostgreSQL', 'Drizzle ORM']},
         {label: 'Automação', items: ['n8n', 'IA', 'WhatsApp']},
+      ],
+      sections: [
+        {
+          title: 'Funcionalidades',
+          items: [
+            'Gestão e auditoria de NFC-e.',
+            'Atendimento automatizado pelo WhatsApp com IA.',
+          ],
+        },
+        {
+          title: 'Arquitetura',
+          items: [
+            'Backend e API desenvolvidos com Node.js, TypeScript e Fastify.',
+            'Banco PostgreSQL com Drizzle ORM.',
+            'Fluxos de automação em n8n integrados a IA para o atendimento pelo WhatsApp.',
+          ],
+        },
+        {
+          title: 'Minha contribuição',
+          items: [
+            'Desenvolvimento do backend, da API e das automações de atendimento em n8n com IA.',
+          ],
+        },
       ],
     },
     {
