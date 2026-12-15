@@ -1,5 +1,13 @@
 # Estado da implementação — 0.1.0
 
+## Revisão conjunta de quatro projetos
+- EloDrinks: descrição de gestão de serviços de bar, funcionalidades do painel, arquitetura e contribuição em equipe; sem anunciar receita ou edição de orçamento como concluídas.
+- TCC: APIs de otimização e agentes, comparação de consultas e stack detalhadas a partir dos repositórios públicos `TCC-Xico-Gabz-Markin-Mathz/DBStructureAPI`, `Agents-API` e `user_interface`; links adicionados, sem atribuição individual de módulos ou ganhos numéricos.
+- Horta: corrigida alegação de leituras de sensores para controle temporizado de saída no ESP via MQTT, comando de parada e histórico de acionamentos.
+- Moneyball: arquitetura frontend detalhada, distinguindo upload e solicitação de IA do processamento feito pela API.
+- Fontes adicionais: código de `gabrielss2406/EloDrinksWeb`, `mqtt-horta-inteligente` e `FM-Moneyball-Scout` (rotas, formulários, hooks, schemas, firmware e dependências). Textos do currículo preservados.
+- Validação: `npm run check` e `git diff --check` passaram. Não houve inspeção visual no monitor, celular ou modo clássico nesta revisão, nem execução dos projetos externos ou teste em hardware.
+
 ## Revisão do conteúdo do ConnectFarm
 - Cadastro compartilhado atualizado com resumo, descrição, funcionalidades, arquitetura e contribuição individual, no padrão de Dezem e TremBão.
 - Fontes: código público de `gabrielss2406/ConnectFarm-API`, `ConnectFarm-WebAPP` e `ConnectFarm-LocalizationSystem` (rotas de análise, projeções, mapa, dependências e painel de pesagens). Incluído link do terceiro repositório e stack de gráficos, mapas e serviço de localização.

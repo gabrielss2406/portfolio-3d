@@ -421,12 +421,36 @@ export const profile: Profile = {
       },
     },
     {
-      stack: [{label: 'Dados', items: ['MySQL']}],
-      id: 'tcc', summary: 'IA aplicada a consultas MySQL', featured: false,
+      stack: [
+        {label: 'Backend', items: ['Python', 'FastAPI']},
+        {label: 'Dados e contexto', items: ['MySQL', 'MongoDB', 'Redis', 'Qdrant']},
+        {label: 'IA', items: ['Groq', 'RAG']},
+        {label: 'Interface', items: ['Next.js', 'TypeScript', 'TanStack Query']},
+        {label: 'Infra', items: ['Docker']},
+      ],
+      id: 'tcc', summary: 'Otimização de consultas MySQL com IA', featured: false,
       name: 'TCC: otimização de consultas MySQL com IA',
       description:
-        'Abordagem baseada em IA para propor índices e reescritas de consultas MySQL, com execução comparativa e análise de métricas de performance.',
+        'Projeto de TCC desenvolvido em equipe para otimizar consultas MySQL com IA. Usa a estrutura do banco como contexto para sugerir índices e reescrever consultas, executa as versões original e otimizada e compara suas métricas de desempenho.',
       url: '',
+      links: [
+        {label: 'Código da API de otimização', href: 'https://github.com/TCC-Xico-Gabz-Markin-Mathz/DBStructureAPI'},
+        {label: 'Código dos agentes', href: 'https://github.com/TCC-Xico-Gabz-Markin-Mathz/Agents-API'},
+        {label: 'Código da interface', href: 'https://github.com/TCC-Xico-Gabz-Markin-Mathz/user_interface'},
+      ],
+      sections: [
+        {title: 'Funcionalidades', items: [
+          'Sugestão de índices e reescrita de consultas a partir da estrutura do banco.',
+          'Execução das consultas original e otimizada, com coleta e comparação de métricas.',
+          'Análise dos efeitos das otimizações com modelos de linguagem.',
+        ]},
+        {title: 'Arquitetura', items: [
+          'APIs em Python e FastAPI para estrutura do banco, execução de consultas e agentes de IA.',
+          'MySQL para execução, MongoDB para estrutura e registros, e Redis para cache.',
+          'Serviço de agentes com contexto via Qdrant e integração com modelos via Groq.',
+          'Interface em Next.js e TypeScript, com TanStack Query; serviços conteinerizados com Docker.',
+        ]},
+      ],
       resume: {
         title: 'TCC - Otimização de consultas MySQL com Inteligência Artificial',
         bullets: [
@@ -471,7 +495,7 @@ export const profile: Profile = {
     },
     {
       id: 'moneyball',
-      summary: 'Dados e IA para explorar jogadores no Football Manager.',
+      summary: 'Dados e IA para explorar jogadores no Football Manager',
       featured: false,
       name: 'FM Moneyball Scout',
       description:
@@ -494,6 +518,11 @@ export const profile: Profile = {
             'Conta de usuário para guardar visões e histórico; interface em português, inglês e espanhol.',
           ],
         },
+        {title: 'Arquitetura', items: [
+          'Frontend em React, TypeScript e Vite, com estado em Zustand e consultas e mutações em TanStack Query.',
+          'Arquivos HTML enviados à API para processamento; análises de IA solicitadas ao backend.',
+          'Autenticação Firebase, interface multilíngue com Tolgee e controle de funcionalidades com Unleash.',
+        ]},
       ],
       stack: [
         {label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Zustand', 'TanStack Query']},
@@ -551,36 +580,54 @@ export const profile: Profile = {
     },
     {
       id: 'elodrinks',
-      summary: 'Painel web desenvolvido em equipe na faculdade.',
+      summary: 'Gestão de pedidos e orçamentos para serviços de bar',
       featured: false,
       name: 'EloDrinks',
-      description: 'Painel web de um projeto da disciplina de Tópicos Especiais, em Next.js. Trabalho em equipe: o backend e o app são de colegas.',
+      description: 'Projeto acadêmico da disciplina de Tópicos Especiais para gestão de serviços de bar em eventos. O painel reúne produtos, pacotes, estruturas, clientes e pedidos com seus orçamentos.',
       url: 'https://elo-drinks-web.vercel.app',
       icon: '/images/projects/elodrinks.png',
       links: [{label: 'Código do painel', href: 'https://github.com/gabrielss2406/EloDrinksWeb'}],
+      sections: [
+        {title: 'Funcionalidades', items: [
+          'Cadastro de produtos, pacotes, promoções, estruturas de bar e clientes.',
+          'Consulta de pedidos, com datas do evento, local, número de convidados e orçamento.',
+          'Confirmação e cancelamento de pedidos, com notificações ao cliente.',
+        ]},
+        {title: 'Arquitetura', items: [
+          'Painel em Next.js e TypeScript integrado à API do projeto.',
+          'Consultas e mutações com TanStack Query; formulários com React Hook Form e validação Zod.',
+        ]},
+        {title: 'Minha contribuição', items: ['Desenvolvimento do painel web em um trabalho em equipe; backend e aplicativo desenvolvidos por colegas.']},
+      ],
       stack: [
-        {label: 'Frontend', items: ['Next.js', 'TypeScript', 'React Query']},
+        {label: 'Frontend', items: ['Next.js', 'TypeScript', 'TanStack Query']},
+        {label: 'Formulários', items: ['React Hook Form', 'Zod']},
         {label: 'Deploy', items: ['Vercel']},
       ],
     },
     {
       id: 'horta',
-      summary: 'Monitoramento e comandos para a horta de casa via MQTT.',
+      summary: 'Controle de irrigação via MQTT',
       featured: false,
       name: 'Horta Inteligente',
-      description: 'Projeto pessoal para a horta de casa: um ESP publica leituras por MQTT e um servidor Node.js as expõe por API e painel.',
+      description: 'Projeto pessoal para controlar a irrigação da horta de casa por um painel web. O servidor envia comandos por MQTT ao ESP, que aciona uma saída pelo tempo definido e a desliga automaticamente ao final.',
       url: 'https://personal-api-horta-inteligente.6v8shu.easypanel.host',
       links: [{label: 'Código', href: 'https://github.com/gabrielss2406/mqtt-horta-inteligente'}],
       sections: [
         {
-          title: 'Como funciona',
+          title: 'Funcionalidades',
           items: [
-            'Um microcontrolador ESP conversa com o servidor por MQTT.',
-            'O servidor Node.js oferece login, envio de comandos à horta, histórico e uma rota de saúde, além de um painel web.',
-            'Comandos e histórico exigem token JWT.',
+            'Acionamento por duração definida, com desligamento automático no ESP.',
+            'Comando de parada para interromper a execução.',
+            'Painel web com login e consulta ao histórico de acionamentos.',
           ],
         },
-        {title: 'Segurança', items: ['Helmet, limite de 100 requisições por IP a cada 15 minutos e CORS restrito aos domínios do projeto.']},
+        {title: 'Arquitetura', items: [
+          'API e painel servidos por Node.js e Express, com comandos enviados ao ESP via MQTT.',
+          'Histórico de acionamentos no Redis; comandos e histórico protegidos por JWT.',
+          'Helmet, limite de requisições por IP e CORS restrito aos domínios do projeto.',
+          'Servidor empacotado em Docker.',
+        ]},
       ],
       stack: [
         {label: 'Dispositivo', items: ['ESP (Arduino)', 'MQTT']},
