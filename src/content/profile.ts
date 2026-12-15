@@ -305,13 +305,50 @@ export const profile: Profile = {
       ],
     },
     {
-      stack: [{label: 'Aplicação', items: ['Next.js', 'Fastify']}],
+      stack: [
+        {label: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query']},
+        {label: 'Backend', items: ['Node.js', 'Fastify', 'Zod', 'Firebase Auth']},
+        {label: 'Dados', items: ['PostgreSQL', 'Drizzle ORM', 'S3 (Garage)']},
+        {label: 'Infra', items: ['Docker', 'Coolify', 'GitHub Actions']},
+      ],
       id: 'trembao', summary: 'SaaS de pedidos e cardápio digital', featured: true,
       name: 'TremBão',
       icon: '/images/projects/trembao.png',
       description:
-        'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Next.js e Fastify, arquitetura multi-tenant e PWA individualizada para cada cliente. Em operação com 5 clientes reais.',
+        'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Cada loja ganha subdomínio e app instalável (PWA) com a própria marca; o lojista recebe os pedidos num painel e o cliente pede pelo celular. Em operação com 5 clientes reais.',
       url: 'https://trembao.app/landing',
+      sections: [
+        {
+          title: 'Para o lojista',
+          items: [
+            'Pedidos em kanban, do recebimento à entrega, com notificação push e impressão de comanda em impressora térmica.',
+            'PDV para balcão e mesa.',
+            'Emissão de nota fiscal (NFC-e).',
+            'Cardápio com categorias, complementos, ingredientes, adicionais e controle de disponibilidade.',
+            'Cupons percentuais, de valor fixo ou de frete grátis.',
+            'Horário de funcionamento, taxa de entrega única ou por zonas, chave PIX e aparência da loja.',
+            'Painel de métricas.',
+          ],
+        },
+        {
+          title: 'Para o cliente',
+          items: [
+            'Cardápio com busca e carrinho, entrega ou retirada.',
+            'Pagamento por PIX com QR Code, ou dinheiro e cartão na entrega.',
+            'Acompanhamento do pedido, com notificação push a cada mudança de status, e envio pelo WhatsApp.',
+          ],
+        },
+        {
+          title: 'Arquitetura',
+          items: [
+            'Multi-tenant por subdomínio: cada loja é identificada pelo slug e os dados ficam isolados por loja no PostgreSQL.',
+            'Manifest do PWA gerado por loja, com nome, cor e ícone próprios.',
+            'API Fastify organizada em módulos, validada com Zod e documentada em OpenAPI.',
+            'Imagens de produto comprimidas no upload e guardadas em storage S3.',
+            'Testes com Vitest e banco em memória (PGlite), CI no GitHub Actions e deploy em Docker.',
+          ],
+        },
+      ],
       resume: {
         title: 'TremBão - Plataforma SaaS de cardápio e gestão de pedidos',
         bullets: [
