@@ -1,5 +1,11 @@
 # Estado da implementação — 0.1.0
 
+## Revisão do conteúdo do ConnectFarm
+- Cadastro compartilhado atualizado com resumo, descrição, funcionalidades, arquitetura e contribuição individual, no padrão de Dezem e TremBão.
+- Fontes: código público de `gabrielss2406/ConnectFarm-API`, `ConnectFarm-WebAPP` e `ConnectFarm-LocalizationSystem` (rotas de análise, projeções, mapa, dependências e painel de pesagens). Incluído link do terceiro repositório e stack de gráficos, mapas e serviço de localização.
+- Preservados ID, ícone, destaque e URL do painel. Localização descrita como simulação; sem alegações de operação comercial, métricas ou hardware validado.
+- Validação: `npm run check` passou (TypeScript, 66 assets/22 interativos e 4 cenas de ambiente). Não houve inspeção visual no monitor, celular ou modo clássico nesta revisão; serviços externos não foram executados.
+
 Este documento prevalece sobre expectativas futuras nos documentos de planejamento. O escopo original e as imagens aprovadas foram preservados integralmente.
 
 ## Entregue no código

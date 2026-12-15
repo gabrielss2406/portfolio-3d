@@ -503,32 +503,49 @@ export const profile: Profile = {
     },
     {
       id: 'connectfarm',
-      summary: 'API, painel e localização para um projeto de agricultura.',
+      summary: 'Gestão de rebanho com análises e localização',
       featured: true,
       name: 'ConnectFarm',
       description:
-        'Projeto apresentado na Fetin 2024: a API coleta e disponibiliza dados ao app e faz as análises do painel web. Trabalho em equipe; minha parte foi a API, o painel web e o sistema de localização.',
+        'Projeto acadêmico apresentado na Fetin 2024 para gestão de rebanho bovino, com acompanhamento de peso, saúde, vacinação, finanças e localização dos animais. Reúne aplicativo móvel, API, painel de análises e um sistema de simulação de localização e visualização de pesagens.',
       url: 'https://connect-farm-web-app.vercel.app',
       icon: '/images/projects/connectfarm.png',
       links: [
         {label: 'Código da API', href: 'https://github.com/gabrielss2406/ConnectFarm-API'},
         {label: 'Código do painel', href: 'https://github.com/gabrielss2406/ConnectFarm-WebAPP'},
+        {label: 'Código de localização e pesagens', href: 'https://github.com/gabrielss2406/ConnectFarm-LocalizationSystem'},
       ],
       sections: [
         {
-          title: 'Partes do sistema',
+          title: 'Funcionalidades',
           items: [
-            'API em Python que coleta e disponibiliza dados ao aplicativo e faz as análises exibidas no painel web.',
-            'Painel web em Next.js, no ar na Vercel.',
-            'Sistema de localização: simulador e painel da balança.',
-            'Aplicativo móvel, feito por outra pessoa da equipe.',
+            'Registro de animais e bezerros, com acompanhamento de peso, saúde e vacinação.',
+            'Análises financeiras e projeções estatísticas de receitas, despesas e crescimento dos bezerros.',
+            'Mapa de localização dos animais, com identificação dos que estão fora dos limites definidos.',
+            'Simulador de localização e painel de pesagem atualizado via Socket.IO.',
           ],
         },
-        {title: 'Como foi feito', items: ['API com notificações push (OneSignal), autenticação por token e testes com Pytest.']},
+        {
+          title: 'Arquitetura',
+          items: [
+            'API em Python com FastAPI, Supabase e MongoDB, compartilhada pelo aplicativo e pelo painel web.',
+            'Painel em Next.js e TypeScript, com gráficos ApexCharts e mapas Leaflet.',
+            'Serviço de localização e pesagens em Node.js e Express, com MongoDB e Socket.IO.',
+            'API com autenticação por token, notificações push via OneSignal e testes com Pytest.',
+          ],
+        },
+        {
+          title: 'Minha contribuição',
+          items: [
+            'Desenvolvimento da API, do painel web e do sistema de localização e pesagens.',
+            'Trabalho em equipe; o aplicativo móvel foi desenvolvido por outra integrante.',
+          ],
+        },
       ],
       stack: [
         {label: 'API', items: ['Python', 'FastAPI', 'Supabase', 'MongoDB', 'OneSignal', 'Pytest']},
-        {label: 'Painel web', items: ['Next.js', 'TypeScript']},
+        {label: 'Painel web', items: ['Next.js', 'TypeScript', 'ApexCharts', 'Leaflet']},
+        {label: 'Localização e pesagens', items: ['Node.js', 'TypeScript', 'Express', 'MongoDB', 'Socket.IO']},
         {label: 'Deploy', items: ['Vercel', 'Railway']},
       ],
     },
