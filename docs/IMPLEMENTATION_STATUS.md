@@ -158,6 +158,11 @@ Divergências restantes:
 
 ## NotaChef
 - Incluído no catálogo compartilhado do desktop Linux, celular e modo clássico, após EloDrinks, sem destaque. Participação confirmada pelo autor: backend/API e automações n8n com IA para WhatsApp. Stack conferida nos repositórios privados da organização NotachefApp.
-- Sem site público, links privados, ícone ou inclusão no currículo.
+- Sem site público, links privados ou inclusão no currículo. Ícone oficial copiado de public/android-chrome-512x512.png do repositório NotachefApp/app (512 × 512 PNG), sem alterações.
 - `npm run check`: passou (TypeScript, layout e ambiente). Inspeção visual das três telas não realizada nesta alteração.
 - `npm run build`: passou (build de producao Next.js).
+
+## Logos dos projetos
+- TremBão: ícone oficial de TremBao-app/trembao-web, public/brand/icon-512.png, copiado sem alterações. NotaChef também usa o ícone oficial do próprio repositório.
+- Horta Inteligente: repositório sem imagens de marca. TCC: interface contém apenas assets genéricos do Next.js; mantido sem ícone.
+- npm run check passou após cadastrar os ícones. Inspeção dos PNGs realizada; telas do aplicativo não inspecionadas.

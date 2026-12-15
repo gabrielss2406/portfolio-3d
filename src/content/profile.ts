@@ -293,6 +293,7 @@ export const profile: Profile = {
     {
       id: 'notachef',
       name: 'NotaChef',
+      icon: '/images/projects/notachef.png',
       summary: 'Gestão de NFC-e com automação de WhatsApp e IA.',
       description: 'Sistema para gestão e auditoria de NFC-e. Desenvolvi o backend/API e as automações em n8n com IA para automatizar o atendimento pelo WhatsApp.',
       featured: false,
@@ -307,6 +308,7 @@ export const profile: Profile = {
       stack: [{label: 'Aplicação', items: ['Next.js', 'Fastify']}],
       id: 'trembao', summary: 'SaaS de pedidos e cardápio digital', featured: true,
       name: 'TremBão',
+      icon: '/images/projects/trembao.png',
       description:
         'Plataforma SaaS de cardápio digital e gestão de pedidos, sem comissão por venda. Next.js e Fastify, arquitetura multi-tenant e PWA individualizada para cada cliente. Em operação com 5 clientes reais.',
       url: 'https://trembao.app/landing',
