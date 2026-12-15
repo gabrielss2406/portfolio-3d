@@ -61,7 +61,7 @@ export function LinuxFiles({project, onOpen}: Props) {
               <li key={p.id}>
                 <button className="lx-folder" data-project={p.id} onClick={() => open(p.id)}>
                   <ProjectIcon project={p} size={52} fallback={<FolderIcon size={52} />} />
-                  <span>{p.name}</span><small>{p.summary}</small><small className="project-tech">{p.stack?.flatMap(g => g.items).slice(0, 3).map(t => typeof t === "string" ? t : t.name).join(" ? ")}</small>
+                  <span>{p.name}</span><small>{p.summary}</small><small className="project-tech">{p.stack?.flatMap(g => g.items).slice(0, 3).map(t => typeof t === "string" ? t : t.name).join(" · ")}</small>
                 </button>
               </li>
             ))}

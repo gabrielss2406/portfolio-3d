@@ -360,10 +360,38 @@ export const profile: Profile = {
     {
       id: 'dezem', summary: 'Gestão de frota no desktop', featured: false,
       name: 'Gestão Dezem Transportes',
-      description: 'Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.',
+      description:
+        'Aplicação desktop para gestão de pequena frota de caminhões de frete: viagens, custos, manutenção, contas a receber e acertos, tudo offline num banco SQLite local, com backup na nuvem e atualização automática.',
       url: 'https://github.com/gabrielss2406/dezem-transportes',
       icon: '/images/projects/dezem-transportes.png',
-      stack: [{label: 'Desktop', items: ['Electron', 'SQLite']}],
+      stack: [
+        {label: 'Desktop', items: ['Electron', 'React', 'TypeScript', 'Tailwind CSS']},
+        {label: 'Dados', items: ['SQLite (better-sqlite3)', 'Cloudflare R2']},
+        {label: 'Distribuição', items: ['electron-builder', 'electron-updater', 'GitHub Actions']},
+      ],
+      sections: [
+        {
+          title: 'Funcionalidades',
+          items: [
+            'Cadastro de caminhões, motoristas, clientes, produtos, fornecedores e terceiros.',
+            'Viagens com paradas de abastecimento, tabela de preço por cliente e acertos com terceiros.',
+            'Custos por categoria, contas a receber e saldo bancário.',
+            'Manutenção com aviso por quilometragem e controle de créditos de óleo.',
+            'Cálculo de salário dos motoristas.',
+            'Relatórios em PDF de viagens, custos, recebíveis, preços e acertos.',
+          ],
+        },
+        {
+          title: 'Arquitetura',
+          items: [
+            'Processos main, preload e renderer separados; o renderer só acessa o banco por IPC, com handlers organizados por domínio.',
+            'Banco SQLite local em modo WAL, com login protegido por hash de senha.',
+            'Backup semanal compactado no Cloudflare R2, com restauração pelo app.',
+            'Instaladores para Windows e Linux gerados no GitHub Actions a cada tag e atualização pelo GitHub Releases, instalada só quando o usuário confirma.',
+            'Modo demonstração com dados fictícios em pasta isolada.',
+          ],
+        },
+      ],
       resume: {
         title: 'Gestão Dezem Transportes - Aplicação desktop para gestão de frota',
         bullets: ['Aplicação desktop para gestão de pequena frota de caminhões de frete, desenvolvida com Electron e SQLite.'],
